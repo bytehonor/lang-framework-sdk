@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.query;
 import java.util.Collection;
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.constant.JavaValueTypes;
+import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.field.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
@@ -29,7 +29,7 @@ public class QueryFilterColumn {
     private final Object value;
 
     /**
-     * java type
+     * base type
      */
     private final String type;
 
@@ -43,7 +43,7 @@ public class QueryFilterColumn {
     }
 
     public static QueryFilterColumn non() {
-        return new QueryFilterColumn("", "", JavaValueTypes.STRING, SqlOperator.EQ);
+        return new QueryFilterColumn("", "", BaseType.STRING, SqlOperator.EQ);
     }
 
     public static QueryFilterColumn of(String key, Object value, String type, SqlOperator operator) {
@@ -55,7 +55,7 @@ public class QueryFilterColumn {
     }
 
     private static void validateOperatorType(String key, String type, SqlOperator operator) {
-        if (isLikeOperator(operator) && !JavaValueTypes.STRING.equals(type)) {
+        if (isLikeOperator(operator) && !BaseType.STRING.equals(type)) {
             throw new SpringLangException(key + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + type);
         }
     }
@@ -375,23 +375,23 @@ public class QueryFilterColumn {
     }
 
     private static QueryFilterColumn ofString(String key, String value, SqlOperator operator) {
-        return ofType(key, value, JavaValueTypes.STRING, operator);
+        return ofType(key, value, BaseType.STRING, operator);
     }
 
     private static QueryFilterColumn ofLong(String key, Long value, SqlOperator operator) {
-        return ofType(key, value, JavaValueTypes.LONG, operator);
+        return ofType(key, value, BaseType.LONG, operator);
     }
 
     private static QueryFilterColumn ofInteger(String key, Integer value, SqlOperator operator) {
-        return ofType(key, value, JavaValueTypes.INTEGER, operator);
+        return ofType(key, value, BaseType.INTEGER, operator);
     }
 
     private static QueryFilterColumn ofBoolean(String key, Boolean value, SqlOperator operator) {
-        return ofType(key, value, JavaValueTypes.BOOLEAN, operator);
+        return ofType(key, value, BaseType.BOOLEAN, operator);
     }
 
     private static QueryFilterColumn ofDouble(String key, Double value, SqlOperator operator) {
-        return ofType(key, value, JavaValueTypes.DOUBLE, operator);
+        return ofType(key, value, BaseType.DOUBLE, operator);
     }
 
     private static QueryFilterColumn ofType(String key, Object value, String type, SqlOperator operator) {

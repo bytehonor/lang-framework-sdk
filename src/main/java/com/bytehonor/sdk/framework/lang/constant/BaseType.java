@@ -5,7 +5,7 @@ package com.bytehonor.sdk.framework.lang.constant;
  *
  * @author lijianqiang
  */
-public class JavaValueTypes {
+public final class BaseType {
 
     public static final String STRING = String.class.getName();
 
