@@ -56,12 +56,35 @@ public class TextMatcher {
      * 满足的条件, 满足一组就可以 or
      */
     private final List<WordMatcher> includers;
+    
+    private TextMatcher() {
+        this.excluders = new ArrayList<WordMatcher>();
+        this.includers = new ArrayList<WordMatcher>();
+    }
 
     public TextMatcher(List<WordMatcher> excluders, List<WordMatcher> includers) {
         Objects.requireNonNull(excluders, "excluders");
         Objects.requireNonNull(includers, "includers");
         this.excluders = List.copyOf(excluders);
         this.includers = List.copyOf(includers);
+    }
+    
+    public static TextMatcher plain() {
+        return new TextMatcher();
+    }
+    
+    public TextMatcher exclude(String... words) {
+        Objects.requireNonNull(words, "words");
+
+        this.excluders.add(WordMatcher.of(words));
+        return this;
+    }
+
+    public TextMatcher include(String... words) {
+        Objects.requireNonNull(words, "words");
+
+        this.includers.add(WordMatcher.of(words));
+        return this;
     }
 
     public boolean match(String text) {
@@ -240,39 +263,5 @@ public class TextMatcher {
             }
         }
         return false;
-    }
-
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    public static class Builder {
-
-        private final List<WordMatcher> excluders;
-
-        private final List<WordMatcher> includers;
-
-        private Builder() {
-            this.excluders = new ArrayList<WordMatcher>();
-            this.includers = new ArrayList<WordMatcher>();
-        }
-
-        public Builder exclude(String... words) {
-            Objects.requireNonNull(words, "words");
-
-            this.excluders.add(WordMatcher.of(words));
-            return this;
-        }
-
-        public Builder include(String... words) {
-            Objects.requireNonNull(words, "words");
-
-            this.includers.add(WordMatcher.of(words));
-            return this;
-        }
-
-        public TextMatcher build() {
-            return new TextMatcher(excluders, includers);
-        }
     }
 }

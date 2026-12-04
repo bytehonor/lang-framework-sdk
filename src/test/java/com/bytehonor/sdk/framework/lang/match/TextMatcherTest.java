@@ -16,8 +16,8 @@ public class TextMatcherTest {
 
     @Test
     public void test1() {
-        TextMatcher matcher = TextMatcher.builder().exclude("one").exclude("two").include("three")
-                .include("four", "five").build();
+        TextMatcher matcher = TextMatcher.plain().exclude("one").exclude("two").include("three")
+                .include("four", "five");
         LOG.info("test1 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -40,8 +40,8 @@ public class TextMatcherTest {
 
     @Test
     public void test2() {
-        TextMatcher matcher = TextMatcher.builder().exclude("one").exclude("two").exclude("three", "four")
-                .include("five").build();
+        TextMatcher matcher = TextMatcher.plain().exclude("one").exclude("two").exclude("three", "four")
+                .include("five");
         LOG.info("test2 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -66,7 +66,7 @@ public class TextMatcherTest {
     @Test
     public void test3() {
 
-        TextMatcher matcher = TextMatcher.builder().exclude("拒绝").exclude("双否", "双拒").include("满足").build();
+        TextMatcher matcher = TextMatcher.plain().exclude("拒绝").exclude("双否", "双拒").include("满足");
         LOG.info("test3 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -128,7 +128,7 @@ public class TextMatcherTest {
 
     @Test
     public void test9() {
-        TextMatcher matcher = TextMatcher.builder().include("web3").build();
+        TextMatcher matcher = TextMatcher.plain().include("web3");
         LOG.info("test9 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -157,7 +157,7 @@ public class TextMatcherTest {
 
     @Test
     public void test11() {
-        TextMatcher matcher = TextMatcher.builder().exclude("one").build();
+        TextMatcher matcher = TextMatcher.plain().exclude("one");
         LOG.info("test11 matcher:{}", matcher);
         assertTrue(matcher.match("one two three") == false, "test11");
     }
