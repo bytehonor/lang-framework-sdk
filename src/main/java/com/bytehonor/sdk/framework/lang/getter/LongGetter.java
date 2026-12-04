@@ -56,7 +56,7 @@ public class LongGetter {
         }
     }
 
-    public static Long optional(Long val, Long def) {
+    public static Long safe(Long val, Long def) {
         return val != null ? val : def;
     }
 }

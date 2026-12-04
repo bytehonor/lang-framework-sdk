@@ -56,7 +56,7 @@ public class DoubleGetter {
         }
     }
 
-    public static Double optional(Double val, Double def) {
+    public static Double safe(Double val, Double def) {
         return val != null ? val : def;
     }
 }

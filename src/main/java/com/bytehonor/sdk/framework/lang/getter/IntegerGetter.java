@@ -50,7 +50,7 @@ public class IntegerGetter {
         }
     }
 
-    public static Integer optional(Integer src, Integer def) {
+    public static Integer safe(Integer src, Integer def) {
         return src != null ? src : def;
     }
 }

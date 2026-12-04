@@ -60,7 +60,7 @@ public class BooleanGetter {
         return defVal;
     }
 
-    public static Boolean optional(Boolean src, Boolean def) {
+    public static Boolean safe(Boolean src, Boolean def) {
         return src != null ? src : def;
     }
 
