@@ -8,8 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
@@ -57,7 +56,7 @@ public final class QueryFilter {
     }
 
     public boolean canFilter() {
-        return !CollectionUtils.isEmpty(columns);
+        return !CollectionKit.isEmpty(columns);
     }
 
     public String getString(String key, String operator) {

@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
@@ -51,7 +50,7 @@ public final class QueryOrder {
     }
 
     public boolean canOrder() {
-        return !CollectionUtils.isEmpty(columns);
+        return !CollectionKit.isEmpty(columns);
     }
 
 }

@@ -6,11 +6,10 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiFunction;
 
-import org.springframework.util.CollectionUtils;
-
 import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
 import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.field.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.function.Getters;
@@ -86,7 +85,7 @@ public final class QueryCondition {
     }
 
     public QueryCondition filters(List<QueryFilterColumn> list) {
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return this;
         }
         for (QueryFilterColumn item : list) {
@@ -339,7 +338,7 @@ public final class QueryCondition {
     }
 
     public QueryCondition orders(List<QueryOrderColumn> list) {
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return this;
         }
         for (QueryOrderColumn item : list) {

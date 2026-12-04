@@ -8,8 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 
 /**
@@ -74,7 +73,7 @@ public class MetaModel {
     }
 
     public void check() {
-        if (CollectionUtils.isEmpty(fields)) {
+        if (CollectionKit.isEmpty(fields)) {
             throw new SpringLangException("no fields");
         }
     }

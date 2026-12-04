@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.util.CollectionUtils;
+
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 
 @Tag("slow")
 public class LinkedBatchThreadTest {
@@ -24,7 +25,7 @@ public class LinkedBatchThreadTest {
 
             @Override
             public void consume(List<Integer> payloads) {
-                if (CollectionUtils.isEmpty(payloads)) {
+                if (CollectionKit.isEmpty(payloads)) {
                     LOG.info("payloads empty");
                     return;
                 }
@@ -62,7 +63,7 @@ public class LinkedBatchThreadTest {
 //
 //                    @Override
 //                    public void consume(List<Integer> payloads) {
-//                        if (CollectionUtils.isEmpty(payloads)) {
+//                        if (CollectionKit.isEmpty(payloads)) {
 //                            LOG.info("payloads empty");
 //                            return;
 //                        }
