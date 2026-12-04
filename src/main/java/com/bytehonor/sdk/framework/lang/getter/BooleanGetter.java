@@ -6,18 +6,7 @@ import java.util.Set;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
- * 从字符串等原始输入安全解析 {@link Boolean} 的工具类。
- * <p>
- * 认两组字面量（忽略大小写与首尾空白）：
- * </p>
- * <ul>
- * <li>{@code TRUE}：{@code true / yes / y / 1 / on}</li>
- * <li>{@code FALSE}：{@code false / no / n / 0 / off}</li>
- * </ul>
- * <p>
- * <b>其余输入一律视为「无法解析」并回落默认值</b>，不再像旧实现那样统一返回 {@code false}——否则
- * {@code "abc"} 与 {@code "false"} 无法区分，脏数据会被当成明确的否定。
- * </p>
+ * 解析布尔：{@code true/yes/y/1/on} 为真，{@code false/no/n/0/off} 为假，忽略大小写与首尾空白。
  *
  * @author lijianqiang
  *

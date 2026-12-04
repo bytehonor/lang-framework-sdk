@@ -3,11 +3,7 @@ package com.bytehonor.sdk.framework.lang.getter;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
- * 从字符串等原始输入安全解析 {@link Integer} 的工具类。
- * <p>
- * 三个取值口统一抛 {@link IllegalArgumentException}：{@code require} / {@code parse} 解析失败即抛，
- * {@code optional} 失败回落默认值。解析前先 {@code trim}，避免 {@code " 12 "} 这类上游带空白的输入被误判为脏值。
- * </p>
+ * 解析整数：允许首尾空白，解析前 {@code trim}。
  *
  * @author lijianqiang
  *

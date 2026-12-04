@@ -4,18 +4,14 @@ import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
- * 从字符串等原始输入安全解析 {@link Long} 的工具类。
- * <p>
- * 三个取值口统一抛 {@link IllegalArgumentException}：{@code require} / {@code parse} 解析失败即抛，
- * {@code optional} 失败回落默认值。解析前先 {@code trim}，避免 {@code " 12 "} 这类上游带空白的输入被误判为脏值。
- * </p>
+ * 解析长整数：允许首尾空白，解析前 {@code trim}。
  *
  * @author lijianqiang
  *
  */
 public class LongGetter {
 
-    /** 非零断言：{@code null} 与 {@code 0} 同义，均为非法主键 / 时点。 */
+    /** 非零断言，{@code null} 与 {@code 0} 均视为非法。 */
     public static void requireNonzero(Long value, String name) {
         Tools.require(value != null && value.longValue() != 0L, name + " must be nonzero");
     }
