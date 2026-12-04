@@ -17,14 +17,14 @@ public class WordFilterTest {
 
     @Test
     public void test1() {
-        WordFilter matcher = WordFilter.of("one    ", "     two");
-        LOG.info("matcher:{}", matcher);
+        WordFilter filter = WordFilter.of("one    ", "     two");
+        LOG.info("filter:{}", filter);
 
-        boolean isOk1 = matcher.match(Sets.newHashSet("one", "two"));
-        boolean isOk2 = matcher.match(Sets.newHashSet("one")) == false;
-        boolean isOk3 = matcher.match(Sets.newHashSet("two")) == false;
-        boolean isOk4 = matcher.match(Sets.newHashSet("one", "two", "three"));
-        boolean isOk5 = matcher.match(Sets.newHashSet("one1", "two", "three")) == false;
+        boolean isOk1 = filter.match(Sets.newHashSet("one", "two"));
+        boolean isOk2 = filter.match(Sets.newHashSet("one")) == false;
+        boolean isOk3 = filter.match(Sets.newHashSet("two")) == false;
+        boolean isOk4 = filter.match(Sets.newHashSet("one", "two", "three"));
+        boolean isOk5 = filter.match(Sets.newHashSet("one1", "two", "three")) == false;
 
         LOG.info("test1 {}, {}, {}, {}, {}", isOk1, isOk2, isOk3, isOk4, isOk5);
         assertTrue(isOk1 && isOk2 && isOk3 && isOk4 && isOk5, "test1");
@@ -34,8 +34,8 @@ public class WordFilterTest {
     public void test2() {
         boolean isOk = true;
         try {
-            WordFilter matcher = WordFilter.of("", "asdfasf");
-            LOG.info("test2 matcher:{}", matcher);
+            WordFilter filter = WordFilter.of("", "asdfasf");
+            LOG.info("test2 filter:{}", filter);
         } catch (Exception e) {
             isOk = false;
             LOG.error("test2", e);
