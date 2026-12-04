@@ -1,7 +1,5 @@
 package com.bytehonor.sdk.framework.lang.getter;
 
-import java.util.Objects;
-
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
@@ -18,10 +16,15 @@ public class LongGetter {
         Tools.require(value != null && value.longValue() != 0L, name + " must be nonzero");
     }
     
+    /**
+     * 解析长整数：无法解析时抛 {@link SpringLangException}，消息带原始输入。
+     * <p>
+     * 旧实现是 {@code optional(src, null) + requireNonNull}：非法输入被 {@code optional} 吞掉后只留一个
+     * {@code NullPointerException("Long")}，原始值丢失、异常类型也不对。这里直接走 {@link #parse(String)}。
+     * </p>
+     */
     public static Long require(String src) {
-        Long val = optional(src, null);
-        Objects.requireNonNull(val, "Long");
-        return val;
+        return parse(src);
     }
 
     public static Long parse(String src) {
