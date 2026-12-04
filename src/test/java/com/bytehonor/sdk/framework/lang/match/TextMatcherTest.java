@@ -161,4 +161,14 @@ public class TextMatcherTest {
         LOG.info("test11 matcher:{}", matcher);
         assertTrue(matcher.match("one two three") == false, "test11");
     }
+    
+    @Test
+    public void test12() {
+        String text = "这是中文English还有123456789夹杂 在一起的tEXt";
+        Set<String> words = TextMatcher.plain(1, 1).words(text);
+        LOG.info("test12 words:({})", words);
+        assertTrue(words.contains("english") && words.contains("123456789"), "test12");
+        assertTrue(words.contains("这"));
+        assertTrue(words.contains("text"));
+    }
 }
