@@ -43,9 +43,10 @@ public class TextMatcher {
     }
 
     private static final int WORD_MIN_LENGTH = 2;
-
     private static final int CHINESE_MAX_LENGTH = 4;
 
+    private final int wordMinLength;
+    private final int chineseMaxLength;
     /**
      * 排除的条件, 满足一组就排除 or
      */
@@ -56,13 +57,19 @@ public class TextMatcher {
      */
     private final List<WordFilter> includers;
     
-    private TextMatcher() {
+    private TextMatcher(int wordMinLength, int chineseMaxLength) {
+        this.wordMinLength = wordMinLength;
+        this.chineseMaxLength = chineseMaxLength;
         this.excluders = new ArrayList<WordFilter>();
         this.includers = new ArrayList<WordFilter>();
     }
 
     public static TextMatcher plain() {
-        return new TextMatcher();
+        return plain(WORD_MIN_LENGTH, CHINESE_MAX_LENGTH);
+    }
+    
+    public static TextMatcher plain(int wordMinLength, int chineseMaxLength) {
+        return new TextMatcher(wordMinLength, chineseMaxLength);
     }
     
     public TextMatcher exclude(String... words) {
@@ -122,7 +129,7 @@ public class TextMatcher {
      * @param text
      * @return
      */
-    public static Set<String> words(String text) {
+    public Set<String> words(String text) {
         // 只保留 英文,数字,汉字,空格
         text = prepare(text);
         if (StringKit.isEmpty(text)) {
@@ -133,7 +140,7 @@ public class TextMatcher {
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         for (String raw : raws) {
-            if (raw.length() < WORD_MIN_LENGTH) {
+            if (raw.length() < wordMinLength) {
                 continue;
             }
             TokenType type = tokenType(raw);
@@ -191,8 +198,8 @@ public class TextMatcher {
         return TokenType.INVALID;
     }
 
-    private static void addChineseParts(String chinese, Set<String> result) {
-        Set<String> parts = StringSliceUtils.slice(chinese, CHINESE_MAX_LENGTH);
+    private void addChineseParts(String chinese, Set<String> result) {
+        Set<String> parts = StringSliceUtils.slice(chinese, chineseMaxLength);
         for (String part : parts) {
             if (part.length() < WORD_MIN_LENGTH) {
                 continue;

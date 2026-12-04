@@ -95,7 +95,7 @@ public class TextMatcherTest {
     @Test
     public void test5() {
         String text = "这是中文english夹杂 在一起的text";
-        Set<String> words = TextMatcher.words(text);
+        Set<String> words = TextMatcher.plain().words(text);
         LOG.info("test5 words:({})", words);
         assertTrue(words.contains("english") && words.contains("中文"), "test5");
     }
@@ -112,7 +112,7 @@ public class TextMatcherTest {
     @Test
     public void test7() {
         String text = "这是中文English还有123456789夹杂 在一起的tEXt";
-        Set<String> words = TextMatcher.words(text);
+        Set<String> words = TextMatcher.plain(2, 3).words(text);
         LOG.info("test7 words:({})", words);
         assertTrue(words.contains("english") && words.contains("123456789"), "test7");
     }
