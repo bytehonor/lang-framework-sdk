@@ -1,15 +1,13 @@
 package com.bytehonor.sdk.framework.lang.match;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.ListKit;
+import com.bytehonor.sdk.framework.lang.core.SetKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 import com.bytehonor.sdk.framework.lang.util.JoinUtils;
@@ -27,9 +25,9 @@ import com.bytehonor.sdk.framework.lang.util.JoinUtils;
 public class WordMatcher {
 
     private final Set<String> targets;
-
-    private WordMatcher(Set<String> targets) {
-        this.targets = targets;
+    
+    private WordMatcher() {
+        this.targets = new HashSet<String>();
     }
 
     public static WordMatcher of(String... words) {
@@ -43,37 +41,28 @@ public class WordMatcher {
      * @return
      */
     public static WordMatcher of(List<String> words) {
-        Objects.requireNonNull(words, "words");
-        if (CollectionUtils.isEmpty(words)) {
+        if (ListKit.isEmpty(words)) {
             throw new SpringLangException("words cannt be empty");
         }
 
-        Set<String> formats = new HashSet<String>(words.size());
+        WordMatcher matcher = new WordMatcher();
         for (String word : words) {
-            if (StringKit.isEmpty(word)) {
-                continue;
-            }
-            formats.add(format(word));
+            matcher.add(format(word));
         }
-        if (CollectionUtils.isEmpty(formats)) {
+        if (matcher.isEmpty()) {
             throw new SpringLangException("words cannt be empty");
         }
 
-        return new WordMatcher(Collections.unmodifiableSet(formats));
+        return matcher;
     }
 
     public static String format(String word) {
-        Objects.requireNonNull(word, "word");
-
-        String val = word.trim();
-        if (StringKit.isEmpty(val)) {
-            throw new SpringLangException("word cannt be empty");
-        }
-        return val.toLowerCase(Locale.ROOT);
+        StringKit.requireText(word, "word");
+        return word.trim().toLowerCase(Locale.ROOT);
     }
 
     public boolean match(Set<String> words) {
-        if (CollectionUtils.isEmpty(words) || CollectionUtils.isEmpty(targets)) {
+        if (SetKit.isEmpty(words) || isEmpty()) {
             return false;
         }
 
@@ -88,7 +77,18 @@ public class WordMatcher {
     public Set<String> getWords() {
         return targets;
     }
-
+    
+    private void add(String target) {
+        if (StringKit.isEmpty(target)) {
+            return;
+        }
+        targets.add(target);
+    }
+    
+    public boolean isEmpty() {
+        return targets.isEmpty();
+    }
+    
     @Override
     public String toString() {
         return JoinUtils.strings(targets);
