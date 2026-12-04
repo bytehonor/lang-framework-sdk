@@ -6,21 +6,20 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
-
 public class LongGetterTest {
 
     @Test
     public void requireParsesValue() {
         assertEquals(Long.valueOf(1700000000000L), LongGetter.require("1700000000000"));
+        assertEquals(Long.valueOf(1700000000000L), LongGetter.require(" 1700000000000 "));
     }
 
     @Test
     public void requireThrowsWithSourceOnDirtyInput() {
         try {
             LongGetter.require("12L");
-            fail("expect SpringLangException");
-        } catch (SpringLangException e) {
+            fail("expect IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
             assertTrue(e.getMessage().contains("src:12L"));
         }
     }
@@ -49,5 +48,7 @@ public class LongGetterTest {
         assertEquals(Long.valueOf(0L), LongGetter.optional("", 0L));
         assertEquals(Long.valueOf(0L), LongGetter.optional("x", 0L));
         assertEquals(Long.valueOf(9L), LongGetter.optional("9", 0L));
+        // trim 生效
+        assertEquals(Long.valueOf(9L), LongGetter.optional(" 9 ", 0L));
     }
 }

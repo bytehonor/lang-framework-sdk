@@ -6,14 +6,13 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
-
 public class DoubleGetterTest {
 
     @Test
     public void requireParsesValue() {
         assertEquals(Double.valueOf(1.5), DoubleGetter.require("1.5"));
         assertEquals(Double.valueOf(-0.25), DoubleGetter.require("-0.25"));
+        assertEquals(Double.valueOf(1.5), DoubleGetter.require(" 1.5 "));
     }
 
     @Test
@@ -22,8 +21,8 @@ public class DoubleGetterTest {
         for (String src : new String[] { "NaN", "Infinity", "-Infinity" }) {
             try {
                 DoubleGetter.parse(src);
-                fail("expect SpringLangException: " + src);
-            } catch (SpringLangException e) {
+                fail("expect IllegalArgumentException: " + src);
+            } catch (IllegalArgumentException e) {
                 assertTrue(e.getMessage().contains("not finite"));
                 assertTrue(e.getMessage().contains("src:" + src));
             }
@@ -34,15 +33,15 @@ public class DoubleGetterTest {
     public void parseRejectsDirtyAndNull() {
         try {
             DoubleGetter.parse("1.5x");
-            fail("expect SpringLangException");
-        } catch (SpringLangException e) {
+            fail("expect IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
             assertTrue(e.getMessage().contains("src:1.5x"));
         }
 
         try {
             DoubleGetter.parse(null);
-            fail("expect SpringLangException");
-        } catch (SpringLangException e) {
+            fail("expect IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
             assertTrue(e.getMessage().contains("not Double"));
         }
     }
@@ -52,5 +51,7 @@ public class DoubleGetterTest {
         assertEquals(Double.valueOf(0.0), DoubleGetter.optional("NaN", 0.0));
         assertEquals(Double.valueOf(0.0), DoubleGetter.optional("abc", 0.0));
         assertEquals(Double.valueOf(2.5), DoubleGetter.optional("2.5", 0.0));
+        // trim 生效
+        assertEquals(Double.valueOf(2.5), DoubleGetter.optional(" 2.5 ", 0.0));
     }
 }
