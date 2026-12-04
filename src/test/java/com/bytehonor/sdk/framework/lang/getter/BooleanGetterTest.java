@@ -7,36 +7,36 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
-
 public class BooleanGetterTest {
 
     @Test
-    public void requireAcceptsTrueAndFalseTokens() {
-        assertEquals(Boolean.TRUE, BooleanGetter.require("true"));
-        assertEquals(Boolean.TRUE, BooleanGetter.require("YES"));
-        assertEquals(Boolean.FALSE, BooleanGetter.require("false"));
-        assertEquals(Boolean.FALSE, BooleanGetter.require("No"));
+    public void requireAcceptsAllTrueTokens() {
+        String[] tokens = new String[] { "true", "TRUE", "yes", "Yes", "y", "1", "on", " on ", "\t1\n" };
+        for (String token : tokens) {
+            assertEquals("token:" + token, Boolean.TRUE, BooleanGetter.require(token));
+        }
     }
 
     @Test
-    public void requireTrimsBeforeMatch() {
-        assertEquals(Boolean.TRUE, BooleanGetter.require("  true  "));
-        assertEquals(Boolean.FALSE, BooleanGetter.require("\tno\n"));
+    public void requireAcceptsAllFalseTokens() {
+        String[] tokens = new String[] { "false", "FALSE", "no", "No", "n", "0", "off", " OFF ", " 0 " };
+        for (String token : tokens) {
+            assertEquals("token:" + token, Boolean.FALSE, BooleanGetter.require(token));
+        }
     }
 
     @Test
-    public void requireRejectsUnparsableWithSource() {
+    public void requireRejectsUnknownWithSource() {
         try {
             BooleanGetter.require("maybe");
-            fail("expect SpringLangException");
-        } catch (SpringLangException e) {
+            fail("expect IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
             assertTrue(e.getMessage().contains("src:maybe"));
         }
     }
 
     @Test
-    public void optionalFallsBackForBlankAndUnparsable() {
+    public void optionalFallsBackForBlankAndUnknown() {
         // 空输入：回落调用方给的默认值
         assertEquals(Boolean.TRUE, BooleanGetter.optional("", Boolean.TRUE));
         assertNull(BooleanGetter.optional(null));
@@ -45,7 +45,8 @@ public class BooleanGetterTest {
         assertNull(BooleanGetter.optional("maybe"));
         assertEquals(Boolean.FALSE, BooleanGetter.optional("maybe", Boolean.FALSE));
 
-        // 明确的 false 仍然返回 FALSE
-        assertEquals(Boolean.FALSE, BooleanGetter.optional("no"));
+        // 大小写与空白不影响识别
+        assertEquals(Boolean.TRUE, BooleanGetter.optional("  ON  ", Boolean.FALSE));
+        assertEquals(Boolean.FALSE, BooleanGetter.optional(" 0 ", Boolean.TRUE));
     }
 }
