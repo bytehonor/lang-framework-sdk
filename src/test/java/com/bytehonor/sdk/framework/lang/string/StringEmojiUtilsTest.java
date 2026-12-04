@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,7 +18,7 @@ public class StringEmojiUtilsTest {
     public void testContainsEmoji() {
         boolean has = StringEmojiUtils.containsEmoji(TEXT2);
 
-        assertTrue("*testContainsEmoji*", has);
+        assertTrue(has, "*testContainsEmoji*");
     }
 
     @Test
@@ -26,7 +26,7 @@ public class StringEmojiUtilsTest {
         String target = "下班途中遇火情，辅警变身“消防员”救火";
         String clear = StringEmojiUtils.removeEmoji(TEXT2);
         LOG.info("clear:{}", clear);
-        assertTrue("*testRemoveEmoji*", target.equals(clear));
+        assertTrue(target.equals(clear), "*testRemoveEmoji*");
     }
 
 }

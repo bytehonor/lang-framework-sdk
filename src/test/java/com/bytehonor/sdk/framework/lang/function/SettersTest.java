@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.function;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,7 +28,7 @@ public class SettersTest {
 
         LOG.info("{}", Setters.field(setter));
 
-        assertTrue("test", age == student.getAge());
+        assertTrue(age == student.getAge(), "test");
     }
 
 }

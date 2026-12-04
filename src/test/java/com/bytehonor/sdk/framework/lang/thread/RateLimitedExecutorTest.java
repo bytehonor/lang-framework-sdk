@@ -1,9 +1,11 @@
 package com.bytehonor.sdk.framework.lang.thread;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.constant.TimeConstants;
 
+@Tag("slow")
 public class RateLimitedExecutorTest {
 
     @Test

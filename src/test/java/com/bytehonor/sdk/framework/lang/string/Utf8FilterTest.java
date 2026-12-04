@@ -1,12 +1,12 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -65,7 +65,7 @@ public class Utf8FilterTest {
         }
         long cost1 = System.nanoTime() - start;
         LOG.info("cost1:{}", cost1);
-        assertTrue("*testFilterOffUtf8Mb4*", true);
+        assertTrue(true, "*testFilterOffUtf8Mb4*");
     }
 
     @Test
@@ -73,7 +73,7 @@ public class Utf8FilterTest {
         String src = "🔥讲解 Samsung 第二代折叠机 Galaxy Z Flip 🔥";
         String clear = StringEmojiUtils.removeEmoji(src);
         LOG.info("clear:({})", clear);
-        assertTrue("*testFilterOffUtf8Mb4*", true);
+        assertTrue(true, "*testFilterOffUtf8Mb4*");
     }
 
 }

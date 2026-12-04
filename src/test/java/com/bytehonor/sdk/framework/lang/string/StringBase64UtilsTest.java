@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +20,7 @@ public class StringBase64UtilsTest {
         String dec = StringBase64Utils.decode(enc);
 
         LOG.info("dec:{}", dec);
-        assertTrue("test", target.equals(dec));
+        assertTrue(target.equals(dec), "test");
     }
 
     @Test
@@ -29,7 +29,7 @@ public class StringBase64UtilsTest {
         String base = StringBase64Utils.encodeSafe(word);
         String word1 = StringBase64Utils.decodeSafe(base);
         LOG.info("test2: {}, {}, {}", word, base, word1);
-        assertTrue("test2", word.equals(word1));
+        assertTrue(word.equals(word1), "test2");
     }
 
     @Test
@@ -53,6 +53,6 @@ public class StringBase64UtilsTest {
             }
         }
 
-        assertTrue("test", words.size() == success);
+        assertTrue(words.size() == success, "test");
     }
 }

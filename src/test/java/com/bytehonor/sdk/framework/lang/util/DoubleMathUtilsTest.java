@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +19,7 @@ public class DoubleMathUtilsTest {
         Double res = DoubleMathUtils.add(DOU1, DOU2);
         LOG.info("testAdd {} + {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
-        assertTrue("*testAdd*", isOk);
+        assertTrue(isOk, "*testAdd*");
     }
 
     @Test
@@ -27,7 +27,7 @@ public class DoubleMathUtilsTest {
         Double res = DoubleMathUtils.sub(DOU1, DOU2);
         LOG.info("testSub {} - {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
-        assertTrue("*testSub*", isOk);
+        assertTrue(isOk, "*testSub*");
     }
 
     @Test
@@ -35,7 +35,7 @@ public class DoubleMathUtilsTest {
         Double res = DoubleMathUtils.mul(DOU1, DOU2);
         LOG.info("testMul {} * {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
-        assertTrue("*testMul*", isOk);
+        assertTrue(isOk, "*testMul*");
     }
 
     @Test
@@ -43,7 +43,7 @@ public class DoubleMathUtilsTest {
         Double res = DoubleMathUtils.divide(DOU1, DOU2);
         LOG.info("testDivide {} / {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
-        assertTrue("*testDivideDoubleDouble*", isOk);
+        assertTrue(isOk, "*testDivideDoubleDouble*");
     }
 
     @Test
@@ -52,7 +52,7 @@ public class DoubleMathUtilsTest {
         Double res = DoubleMathUtils.divide(DOU1, DOU2, scale);
         LOG.info("testDivide {} / {} = {}, scale:{}", DOU1, DOU2, res, scale);
         boolean isOk = true;
-        assertTrue("*testDivideDoubleDoubleInteger*", isOk);
+        assertTrue(isOk, "*testDivideDoubleDoubleInteger*");
     }
 
     @Test
@@ -61,7 +61,7 @@ public class DoubleMathUtilsTest {
         LOG.info("testRound {} round:{}, scale:{}", DOU1, DoubleMathUtils.round(DOU1, 2), 2);
         LOG.info("testRound {} round:{}, scale:{}", DOU1, DoubleMathUtils.round(DOU1, 3), 3);
         boolean isOk = true;
-        assertTrue("*testRound*", isOk);
+        assertTrue(isOk, "*testRound*");
     }
 
 }

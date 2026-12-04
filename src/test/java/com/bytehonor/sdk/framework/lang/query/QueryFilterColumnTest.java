@@ -1,38 +1,43 @@
 package com.bytehonor.sdk.framework.lang.query;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.Collections;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 
 public class QueryFilterColumnTest {
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void of_shouldRejectNullKey() {
-        QueryFilterColumn.of(null, "v", String.class.getName(), SqlOperator.EQ);
+        assertThrows(NullPointerException.class,
+                () -> QueryFilterColumn.of(null, "v", String.class.getName(), SqlOperator.EQ));
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void of_shouldRejectNullType() {
-        QueryFilterColumn.of("name", "v", null, SqlOperator.EQ);
+        assertThrows(NullPointerException.class,
+                () -> QueryFilterColumn.of("name", "v", null, SqlOperator.EQ));
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void of_shouldRejectNullOperator() {
-        QueryFilterColumn.of("name", "v", String.class.getName(), null);
+        assertThrows(NullPointerException.class,
+                () -> QueryFilterColumn.of("name", "v", String.class.getName(), null));
     }
 
-    @Test(expected = SpringLangException.class)
+    @Test
     public void of_shouldRejectLikeOnNonString() {
-        QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE);
+        assertThrows(SpringLangException.class,
+                () -> QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE));
     }
 
     @Test

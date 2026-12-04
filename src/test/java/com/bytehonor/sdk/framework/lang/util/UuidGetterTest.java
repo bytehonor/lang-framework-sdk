@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class UuidGetterTest {
 
@@ -10,14 +10,14 @@ public class UuidGetterTest {
 	public void testGetSimple() {
 		String src = UuidGetter.getSimple();
 		boolean isOk = src != null && src.length() == 32;
-		assertTrue("testGetSimple", isOk);
+		assertTrue(isOk, "testGetSimple");
 	}
 
 	@Test
 	public void testGetFull() {
 		String src = UuidGetter.getFull();
 		boolean isOk = src != null && src.length() == 36;
-		assertTrue("testGetFull", isOk);
+		assertTrue(isOk, "testGetFull");
 	}
 
 	public void testTime() {

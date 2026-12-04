@@ -1,10 +1,10 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.UnsupportedEncodingException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,7 +26,7 @@ public class StringCodeUtilsTest {
         } catch (UnsupportedEncodingException e) {
             e.printStackTrace();
         }
-        assertTrue("testUrlDecode", isOk);
+        assertTrue(isOk, "testUrlDecode");
     }
 
 }

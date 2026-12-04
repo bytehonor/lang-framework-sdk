@@ -1,12 +1,12 @@
 package com.bytehonor.sdk.framework.lang.core;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.getter.LongGetter;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
@@ -24,7 +24,7 @@ public class ToolsTest {
             Tools.require(false, "order id required");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("order id required", e.getMessage());
+            assertEquals(e.getMessage(), "order id required");
         }
     }
 
@@ -36,14 +36,14 @@ public class ToolsTest {
             StringKit.requireText("   ", "name");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("name required", e.getMessage());
+            assertEquals(e.getMessage(), "name required");
         }
 
         try {
             StringKit.requireText(null, "name");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("name required", e.getMessage());
+            assertEquals(e.getMessage(), "name required");
         }
     }
 
@@ -55,14 +55,14 @@ public class ToolsTest {
             LongGetter.requireNonzero(Long.valueOf(0L), "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("markAt must be nonzero", e.getMessage());
+            assertEquals(e.getMessage(), "markAt must be nonzero");
         }
 
         try {
             LongGetter.requireNonzero(null, "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("markAt must be nonzero", e.getMessage());
+            assertEquals(e.getMessage(), "markAt must be nonzero");
         }
     }
 
@@ -72,8 +72,8 @@ public class ToolsTest {
         assertFalse(Tools.equals("a", null));
         assertTrue(Tools.isNull(null));
         assertTrue(Tools.nonNull("a"));
-        assertEquals("null", Tools.toString(null, "null"));
-        assertEquals("null", Tools.toString(null));
+        assertEquals(Tools.toString(null, "null"), "null");
+        assertEquals(Tools.toString(null), "null");
         assertEquals(0, Tools.compare("a", "a", String::compareTo));
 
         Object obj = new Object();
@@ -86,7 +86,7 @@ public class ToolsTest {
             Tools.requireNonNull(null, "body");
             fail("expect NullPointerException");
         } catch (NullPointerException e) {
-            assertEquals("body", e.getMessage());
+            assertEquals(e.getMessage(), "body");
         }
     }
 }

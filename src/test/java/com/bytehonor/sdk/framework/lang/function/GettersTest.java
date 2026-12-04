@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.function;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,7 +29,7 @@ public class GettersTest {
         LOG.info("test {}", Getters.get(Student::getAge, student));
         LOG.info("test {}", Getters.get(getter, student));
 
-        assertTrue("test", student.getNickname().equals(nickname));
+        assertTrue(student.getNickname().equals(nickname), "test");
     }
 
     @Test
@@ -47,6 +47,6 @@ public class GettersTest {
         LOG.info("nickname:{}", nickname);
         LOG.info("id:{}", Getters.get(student::getId));
         LOG.info("age:{}", Getters.get(student::getAge));
-        assertTrue("test2", student.getNickname().equals(nickname));
+        assertTrue(student.getNickname().equals(nickname), "test2");
     }
 }

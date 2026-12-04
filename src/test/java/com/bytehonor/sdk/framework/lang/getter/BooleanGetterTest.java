@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.framework.lang.getter;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class BooleanGetterTest {
 
@@ -13,7 +13,7 @@ public class BooleanGetterTest {
     public void requireAcceptsAllTrueTokens() {
         String[] tokens = new String[] { "true", "TRUE", "yes", "Yes", "y", "1", "on", " on ", "\t1\n" };
         for (String token : tokens) {
-            assertEquals("token:" + token, Boolean.TRUE, BooleanGetter.require(token));
+            assertEquals(Boolean.TRUE, BooleanGetter.require(token), "token:" + token);
         }
     }
 
@@ -21,7 +21,7 @@ public class BooleanGetterTest {
     public void requireAcceptsAllFalseTokens() {
         String[] tokens = new String[] { "false", "FALSE", "no", "No", "n", "0", "off", " OFF ", " 0 " };
         for (String token : tokens) {
-            assertEquals("token:" + token, Boolean.FALSE, BooleanGetter.require(token));
+            assertEquals(Boolean.FALSE, BooleanGetter.require(token), "token:" + token);
         }
     }
 

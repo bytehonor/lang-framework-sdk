@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -63,35 +63,35 @@ public class StringRemoveUtilsTest {
         LOG.info("isOk8:{}, remove:{}", isOk8, remove);
 
         boolean isOk = isOk1 && isOk2 && isOk3 && isOk4 && isOk5 && isOk6 && isOk7 && isOk8;
-        assertTrue("*testRemove*", isOk);
+        assertTrue(isOk, "*testRemove*");
     }
 
     @Test
     public void testReplaceNonChineseWithBlank() {
         LOG.info("replaceNonChineseWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL1));
         LOG.info("replaceNonChineseWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL2));
-        assertTrue("*testReplaceNonChineseWithBlank*", true);
+        assertTrue(true, "*testReplaceNonChineseWithBlank*");
     }
 
     @Test
     public void testRemoveNonChinese() {
         LOG.info("removeNonChinese SPECIAL1:({})", StringRemoveUtils.removeNonChinese(SPECIAL1));
         LOG.info("removeNonChinese SPECIAL2:({})", StringRemoveUtils.removeNonChinese(SPECIAL2));
-        assertTrue("*testRemoveNonChinese*", true);
+        assertTrue(true, "*testRemoveNonChinese*");
     }
 
     @Test
     public void testReplaceNonNormalWithBlank() {
         LOG.info("replaceNonNormalWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL1));
         LOG.info("replaceNonNormalWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL2));
-        assertTrue("*testReplaceNonChineseWithBlank*", true);
+        assertTrue(true, "*testReplaceNonChineseWithBlank*");
     }
 
     @Test
     public void testRemoveNonNormal() {
         LOG.info("removeNonNormal SPECIAL1:({})", StringRemoveUtils.removeNonNormal(SPECIAL1));
         LOG.info("removeNonNormal SPECIAL2:({})", StringRemoveUtils.removeNonNormal(SPECIAL2));
-        assertTrue("*testRemoveNonChinese*", true);
+        assertTrue(true, "*testRemoveNonChinese*");
     }
 
 }

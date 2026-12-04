@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,7 +22,7 @@ public class TimeCryptoUtilsTest {
                 count++;
             }
         }
-        assertTrue("*testMake32*", count == size);
+        assertTrue(count == size, "*testMake32*");
     }
 
     @Test
@@ -34,6 +34,6 @@ public class TimeCryptoUtilsTest {
             hex = TimeCryptoUtils.toHex(time);
             LOG.info("time:{}, hex:{}, ok:{}", time, hex, time == TimeCryptoUtils.fromHex(hex));
         }
-        assertTrue("*test2*", true);
+        assertTrue(true, "*test2*");
     }
 }

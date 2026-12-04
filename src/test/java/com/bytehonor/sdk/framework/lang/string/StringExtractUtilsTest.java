@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +19,7 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extract(fullText, header, footer);
         LOG.info("testExtract:{}", res);
-        assertTrue("*testExtract*", res.equals(header + text + footer));
+        assertTrue(res.equals(header + text + footer), "*testExtract*");
     }
 
     @Test
@@ -31,7 +31,7 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extract(fullText, header, footer);
         LOG.info("testExtract2:{}", res);
-        assertTrue("*testExtract2*", res.equals(header + text + footer));
+        assertTrue(res.equals(header + text + footer), "*testExtract2*");
     }
 
     @Test
@@ -44,7 +44,7 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extract(fullText, header1, footer); // 模糊识别
         LOG.info("testExtract3:{}", res);
-        assertTrue("*testExtract3*", res.equals(header2 + text + footer));
+        assertTrue(res.equals(header2 + text + footer), "*testExtract3*");
     }
 
     @Test
@@ -56,7 +56,7 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extractTrim(fullText, header, footer);
         LOG.info("testExtractTrim:{}", res);
-        assertTrue("*testExtractTrim*", res.equals(text));
+        assertTrue(res.equals(text), "*testExtractTrim*");
     }
 
     @Test
@@ -68,7 +68,7 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extractTrim(fullText, header, footer);
         LOG.info("testExtractTrim2:{}", res);
-        assertTrue("*testExtractTrim2*", res.equals(text));
+        assertTrue(res.equals(text), "*testExtractTrim2*");
     }
 
     @Test
@@ -81,6 +81,6 @@ public class StringExtractUtilsTest {
                 + "asdfasdfasd/>fas/>dfasdf";
         String res = StringExtractUtils.extractTrim(fullText, header1, footer); // 模糊识别
         LOG.info("testExtractTrim3:{}", res);
-        assertTrue("*testExtractTrim3*", res.equals(text));
+        assertTrue(res.equals(text), "*testExtractTrim3*");
     }
 }

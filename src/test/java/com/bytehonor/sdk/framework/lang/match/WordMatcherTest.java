@@ -1,9 +1,10 @@
 package com.bytehonor.sdk.framework.lang.match;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,7 +27,7 @@ public class WordMatcherTest {
         boolean isOk5 = matcher.match(Sets.newHashSet("one1", "two", "three")) == false;
 
         LOG.info("test1 {}, {}, {}, {}, {}", isOk1, isOk2, isOk3, isOk4, isOk5);
-        assertTrue("test1", isOk1 && isOk2 && isOk3 && isOk4 && isOk5);
+        assertTrue(isOk1 && isOk2 && isOk3 && isOk4 && isOk5, "test1");
     }
 
     @Test
@@ -39,16 +40,16 @@ public class WordMatcherTest {
             isOk = false;
             LOG.error("test2", e);
         }
-        assertTrue("test2", isOk);
+        assertTrue(isOk, "test2");
     }
 
-    @Test(expected = SpringLangException.class)
+    @Test
     public void test3() {
-        WordMatcher.of("  ", "");
+        assertThrows(SpringLangException.class, () -> WordMatcher.of("  ", ""));
     }
 
     @Test
     public void test4() {
-        assertEquals("web3", WordMatcher.format(" WeB3 "));
+        assertEquals(WordMatcher.format(" WeB3 "), "web3");
     }
 }

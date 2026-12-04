@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,7 +40,7 @@ public class MapSortUtilsTest {
 			LOG.info("DESC: {} - {}", key, descMap.get(key));
 		}
 
-		assertTrue("*testSortMapByValue*", true);
+		assertTrue(true, "*testSortMapByValue*");
 	}
 	
 

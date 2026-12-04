@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +20,7 @@ public class StringSliceUtilsTest {
         for (String s : set) {
             LOG.info("slice:{}", s);
         }
-        assertTrue("*testSlice*", true);
+        assertTrue(true, "*testSlice*");
     }
 
     @Test
@@ -30,7 +30,7 @@ public class StringSliceUtilsTest {
         for (String s : set) {
             LOG.info("slice3:{}", s);
         }
-        assertTrue("*testSlice3*", true);
+        assertTrue(true, "*testSlice3*");
     }
 
     @Test
@@ -40,7 +40,7 @@ public class StringSliceUtilsTest {
         for (String s : set) {
             LOG.info("slice4:{}", s);
         }
-        assertTrue("*testSliceStringInt*", true);
+        assertTrue(true, "*testSliceStringInt*");
     }
 
     @Test
@@ -50,7 +50,7 @@ public class StringSliceUtilsTest {
         for (String s : list) {
             LOG.info("order:{}", s);
         }
-        assertTrue("*testSlice*", true);
+        assertTrue(true, "*testSlice*");
     }
 
 }

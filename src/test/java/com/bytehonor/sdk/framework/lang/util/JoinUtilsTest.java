@@ -1,11 +1,11 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +19,7 @@ public class JoinUtilsTest {
         list.add("xxx");
         list.add("yyy");
         LOG.info("testJoinString:{}", JoinUtils.joinSafe(list));
-        assertTrue("testJoinString", true);
+        assertTrue(true, "testJoinString");
     }
 
     @Test
@@ -28,7 +28,7 @@ public class JoinUtilsTest {
         list.add(1L);
         list.add(2L);
         LOG.info("testJoinLong:{}", JoinUtils.longs(list));
-        assertTrue("testJoinLong", true);
+        assertTrue(true, "testJoinLong");
     }
 
     @Test
@@ -37,7 +37,7 @@ public class JoinUtilsTest {
         list.add(1);
         list.add(2);
         LOG.info("testJoinInteger:{}", JoinUtils.integers(list));
-        assertTrue("testJoinInteger", true);
+        assertTrue(true, "testJoinInteger");
     }
 
 }

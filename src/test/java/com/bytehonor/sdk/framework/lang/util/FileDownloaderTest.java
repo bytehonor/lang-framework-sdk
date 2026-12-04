@@ -1,13 +1,15 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Tag("network")
 public class FileDownloaderTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(FileDownloaderTest.class);
@@ -22,6 +24,6 @@ public class FileDownloaderTest {
         } catch (Exception e) {
             LOG.error("error", e);
         }
-        assertTrue("*testDownload*", file != null);
+        assertTrue(file != null, "*testDownload*");
     }
 }

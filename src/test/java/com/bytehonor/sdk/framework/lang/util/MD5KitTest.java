@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,7 +17,7 @@ public class MD5KitTest {
         String target = "0862cb559f83edaeb04e455b413b2c1d";
         LOG.info("md5:{}", md5);
 
-        assertTrue("testGetFull", target.equals(md5));
+        assertTrue(target.equals(md5), "testGetFull");
     }
 
 }

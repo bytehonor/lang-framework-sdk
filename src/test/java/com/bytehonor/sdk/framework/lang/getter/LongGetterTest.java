@@ -1,10 +1,10 @@
 package com.bytehonor.sdk.framework.lang.getter;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class LongGetterTest {
 
@@ -32,14 +32,14 @@ public class LongGetterTest {
             LongGetter.requireNonzero(Long.valueOf(0L), "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("markAt must be nonzero", e.getMessage());
+            assertEquals(e.getMessage(), "markAt must be nonzero");
         }
 
         try {
             LongGetter.requireNonzero(null, "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
-            assertEquals("markAt must be nonzero", e.getMessage());
+            assertEquals(e.getMessage(), "markAt must be nonzero");
         }
     }
 

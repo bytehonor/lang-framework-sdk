@@ -1,10 +1,10 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,7 +22,7 @@ public class StringSplitUtilsTest {
             LOG.info("0:({})", s);
         }
 
-        assertTrue("*test*", true);
+        assertTrue(true, "*test*");
     }
 
     @Test
@@ -51,7 +51,7 @@ public class StringSplitUtilsTest {
         long cost2 = System.nanoTime() - start2;
 
         LOG.info("cost1:{}, cost2:{}, diff:{}", cost1, cost2, (cost1 - cost2));
-        assertTrue("*testSplitString*", true);
+        assertTrue(true, "*testSplitString*");
     }
 
     @Test
@@ -62,7 +62,7 @@ public class StringSplitUtilsTest {
             LOG.info("test3:({})", s);
         }
 
-        assertTrue("*test*", true);
+        assertTrue(true, "*test*");
     }
 
 }

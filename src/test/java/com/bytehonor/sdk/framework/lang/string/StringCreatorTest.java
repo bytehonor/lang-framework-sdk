@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,7 +20,7 @@ public class StringCreatorTest {
         String src2 = new StringBuilder().append(xx).append("xxx").toString();
         LOG.info("src2:{}", src2);
 
-        assertTrue("test", isOk);
+        assertTrue(isOk, "test");
     }
 
 }

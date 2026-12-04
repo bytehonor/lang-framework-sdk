@@ -1,9 +1,9 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class StringKitTest {
 
@@ -35,7 +35,7 @@ public class StringKitTest {
         boolean ok2 = StringKit.camelToUnderline("Abbbcddd").equals("abbbcddd");
         boolean ok3 = StringKit.camelToUnderline("abbbC").equals("abbb_c");
         boolean ok4 = StringKit.camelToUnderline("abbbc").equals("abbbc");
-        assertTrue("test", ok1 && ok2 && ok3 && ok4);
+        assertTrue(ok1 && ok2 && ok3 && ok4, "test");
     }
 
     @Test
@@ -44,6 +44,6 @@ public class StringKitTest {
         boolean ok2 = StringKit.camelToUnderline("A!@#bbbcddd").equals("a!@#bbbcddd");
         boolean ok3 = StringKit.camelToUnderline("ab bbC").equals("ab bb_c");
         boolean ok4 = StringKit.camelToUnderline("abbbc").equals("abbbc");
-        assertTrue("test", ok1 && ok2 && ok3 && ok4);
+        assertTrue(ok1 && ok2 && ok3 && ok4, "test");
     }
 }

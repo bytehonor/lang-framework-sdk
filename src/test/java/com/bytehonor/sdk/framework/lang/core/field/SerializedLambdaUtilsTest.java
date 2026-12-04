@@ -1,8 +1,8 @@
 package com.bytehonor.sdk.framework.lang.core.field;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,7 +17,7 @@ public class SerializedLambdaUtilsTest {
         String name = SerializedLambdaUtils.getFieldName(Student::getUpdateAt);
         LOG.info("test:{}", name);
 
-        assertTrue("test", "updateAt".equals(name));
+        assertTrue("updateAt".equals(name), "test");
     }
 
     @Test
@@ -25,7 +25,7 @@ public class SerializedLambdaUtilsTest {
         String name = SerializedLambdaUtils.getFieldName(Student::isVeryRich);
         LOG.info("test2:{}", name);
 
-        assertTrue("test2", "veryRich".equals(name));
+        assertTrue("veryRich".equals(name), "test2");
     }
 
     @Test

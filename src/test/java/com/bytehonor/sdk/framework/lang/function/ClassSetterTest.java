@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.framework.lang.function;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,7 +8,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.ObjIntConsumer;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -59,7 +59,7 @@ public class ClassSetterTest {
 
         LOG.info("test {}, {}", student.getAge(), student.getCreateAt());
 
-        assertTrue("test", age == student.getAge());
+        assertTrue(age == student.getAge(), "test");
     }
 
     @Test
@@ -81,7 +81,7 @@ public class ClassSetterTest {
 
         LOG.info("test2 {}, {}", student.getAge(), student.getNickname());
 
-        assertTrue("test2", age == student.getAge());
+        assertTrue(age == student.getAge(), "test2");
     }
 
     @Test
@@ -96,7 +96,7 @@ public class ClassSetterTest {
 
         LOG.info("test3 {}, {}", student.getAge(), student.getNickname());
 
-        assertTrue("test3", age == student.getAge());
+        assertTrue(age == student.getAge(), "test3");
     }
 
     @Test

@@ -1,11 +1,13 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Tag("network")
 public class PathKitTestConnect {
 
     private static final Logger LOG = LoggerFactory.getLogger(PathKitTestConnect.class);
@@ -23,7 +25,7 @@ public class PathKitTestConnect {
         boolean res3 = target.equals(PathKit.connectWithEnd(rootDir, sub3));
         boolean res4 = target.equals(PathKit.connectWithEnd(rootDir, sub4));
         boolean res = res1 && res2 && res3 && res4;
-        assertTrue("*testConnectDirWhitEnd*", res);
+        assertTrue(res, "*testConnectDirWhitEnd*");
     }
 
     @Test
@@ -39,6 +41,6 @@ public class PathKitTestConnect {
 
         LOG.info("{}, {}, {}", res1, res2, res3);
         boolean res = res1 && res2 && res3;
-        assertTrue("*testConnectPath*", res);
+        assertTrue(res, "*testConnectPath*");
     }
 }

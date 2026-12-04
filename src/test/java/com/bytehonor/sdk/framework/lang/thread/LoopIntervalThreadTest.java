@@ -1,8 +1,10 @@
 package com.bytehonor.sdk.framework.lang.thread;
 
+import org.junit.jupiter.api.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Tag("slow")
 public class LoopIntervalThreadTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(LoopIntervalThreadTest.class);

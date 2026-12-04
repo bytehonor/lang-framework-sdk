@@ -1,7 +1,8 @@
 package com.bytehonor.sdk.framework.lang.string;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,7 +12,8 @@ import com.bytehonor.sdk.framework.lang.constant.CharConstants;
  * Manual micro-benchmark for rough comparison only.
  * Skip in CI because machine noise can affect absolute numbers.
  */
-@Ignore("Manual benchmark, run locally when needed")
+@Tag("benchmark")
+@Disabled("Manual benchmark, run locally when needed")
 public class StringSplitUtilsBenchmarkTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(StringSplitUtilsBenchmarkTest.class);
