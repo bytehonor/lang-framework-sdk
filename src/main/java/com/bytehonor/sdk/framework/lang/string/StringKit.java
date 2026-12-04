@@ -22,6 +22,27 @@ public class StringKit {
         return (str == null || str.isEmpty());
     }
 
+    /**
+     * 空白串：{@code null}、空串或只含空白字符。
+     * <p>
+     * 与 {@link #isEmpty(String)} 的区别：{@code " "} 在这里为 {@code true}。业务字段判「缺失」用本方法，
+     * 只判「有没有字符」用 {@link #isEmpty(String)}。
+     * </p>
+     */
+    public static boolean isBlank(String str) {
+        return (str == null || str.isBlank());
+    }
+
+    /** 非空串：{@link #isEmpty(String)} 的取反，替代调用方普遍手写的 {@code isEmpty(x) == false}。 */
+    public static boolean isNotEmpty(String str) {
+        return (isEmpty(str) == false);
+    }
+
+    /** 非空白串：{@link #isBlank(String)} 的取反。 */
+    public static boolean isNotBlank(String str) {
+        return (isBlank(str) == false);
+    }
+
     public static boolean equals(String src1, String src2) {
         if (src1 == null || src2 == null) {
             return false;

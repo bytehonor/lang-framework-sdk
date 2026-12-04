@@ -1,10 +1,33 @@
 package com.bytehonor.sdk.framework.lang.string;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
 public class StringKitTest {
+
+    @Test
+    public void testIsBlank() {
+        assertTrue(StringKit.isBlank(null));
+        assertTrue(StringKit.isBlank(""));
+        assertTrue(StringKit.isBlank("   "));
+        assertTrue(StringKit.isBlank(" \t\n"));
+        assertFalse(StringKit.isBlank(" a "));
+    }
+
+    @Test
+    public void testNotEmptyAndNotBlank() {
+        // isEmpty 只看「有没有字符」，isBlank 连空白一起判缺失
+        assertFalse(StringKit.isNotEmpty(null));
+        assertFalse(StringKit.isNotEmpty(""));
+        assertTrue(StringKit.isNotEmpty(" "));
+        assertTrue(StringKit.isNotEmpty(" a "));
+
+        assertFalse(StringKit.isNotBlank(null));
+        assertFalse(StringKit.isNotBlank(" "));
+        assertTrue(StringKit.isNotBlank(" a "));
+    }
 
     @Test
     public void testCamelToUnderline() {

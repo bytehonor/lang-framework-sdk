@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.framework.lang.core;
 
+import java.util.Collections;
 import java.util.List;
 
 import com.bytehonor.sdk.framework.lang.constant.StringConstants;
@@ -8,6 +9,17 @@ public class ListKit {
 
     public static boolean isEmpty(List<?> collection) {
         return (collection == null || collection.isEmpty());
+    }
+
+    /**
+     * 空安全：{@code null} 返回空列表，否则原样返回（同一实例，不复制）。
+     * <p>
+     * 用于「服务层可能返回 null、调用方只想要可遍历集合」的场景，避免每处再写一遍
+     * {@code items == null ? Collections.emptyList() : items}。返回的空列表不可变；需要写入请自行包装。
+     * </p>
+     */
+    public static <T> List<T> safe(List<T> items) {
+        return items == null ? Collections.<T>emptyList() : items;
     }
 
     /**

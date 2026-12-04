@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.framework.lang.core;
 
+import java.util.Collections;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.constant.StringConstants;
@@ -8,6 +9,16 @@ public class SetKit {
 
     public static boolean isEmpty(Set<?> collection) {
         return (collection == null || collection.isEmpty());
+    }
+
+    /**
+     * 空安全：{@code null} 返回空集合，否则原样返回（同一实例，不复制）。
+     * <p>
+     * 与 {@link ListKit#safe(java.util.List)} 同义；返回的空集合不可变。
+     * </p>
+     */
+    public static <T> Set<T> safe(Set<T> items) {
+        return items == null ? Collections.<T>emptySet() : items;
     }
 
     /**
