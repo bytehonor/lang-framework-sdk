@@ -22,10 +22,6 @@ public class LongGetter {
 
     /**
      * 解析长整数：无法解析时抛 {@link IllegalArgumentException}，消息带原始输入。
-     * <p>
-     * 旧实现是 {@code optional(src, null) + requireNonNull}：非法输入被 {@code optional} 吞掉后只留一个
-     * {@code NullPointerException("Long")}，原始值丢失、异常类型也不对。这里直接走 {@link #parse(String)}。
-     * </p>
      */
     public static Long require(String src) {
         return parse(src);
@@ -33,9 +29,6 @@ public class LongGetter {
 
     /**
      * 解析长整数：{@code null}、空白、非数字一律抛 {@link IllegalArgumentException}。
-     * <p>
-     * 消息里保留未 trim 的原始输入，便于定位是哪个上游字段带了空白或脏字符。
-     * </p>
      */
     public static Long parse(String src) {
         if (src == null) {

@@ -30,10 +30,6 @@ public class BooleanGetter {
 
     /**
      * 解析布尔：无法解析时抛 {@link IllegalArgumentException}，消息带原始输入。
-     * <p>
-     * 旧实现是 {@code optional(src, null) + requireNonNull}，而 {@code optional} 对任何非空输入都返回
-     * {@code TRUE/FALSE}，导致这里的判空永不触发——{@code require("maybe")} 会静默返回 {@code false}。
-     * </p>
      */
     public static Boolean require(String src) {
         Boolean val = optional(src, null);
@@ -49,10 +45,6 @@ public class BooleanGetter {
 
     /**
      * 解析布尔，无法解析时返回 {@code defVal}。
-     * <p>
-     * 判空用 {@link StringKit#isEmpty}，之后先 {@code trim} 再按 {@link Locale#ROOT} 转小写：不带 trim 时
-     * {@code " true "} 会被判为无法解析；用默认 Locale 在土耳其语环境下会得到不同的大小写映射。
-     * </p>
      */
     public static Boolean optional(String src, Boolean defVal) {
         if (StringKit.isEmpty(src)) {
