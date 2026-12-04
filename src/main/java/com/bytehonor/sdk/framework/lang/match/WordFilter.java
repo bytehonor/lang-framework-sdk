@@ -43,15 +43,15 @@ public class WordFilter {
             throw new SpringLangException("words cannt be empty");
         }
 
-        WordFilter matcher = new WordFilter();
+        WordFilter filter = new WordFilter();
         for (String word : words) {
-            matcher.add(format(word));
+            filter.add(format(word));
         }
-        if (matcher.isEmpty()) {
+        if (filter.isEmpty()) {
             throw new SpringLangException("words cannt be empty");
         }
 
-        return matcher;
+        return filter;
     }
 
     public static String format(String word) {
