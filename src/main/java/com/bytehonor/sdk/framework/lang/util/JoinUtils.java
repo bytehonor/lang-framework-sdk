@@ -11,6 +11,7 @@ import com.bytehonor.sdk.framework.lang.constant.StringConstants;
  *
  * @author lijianqiang
  */
+@Deprecated
 public class JoinUtils {
 
     /**

@@ -1,25 +1,13 @@
 package com.bytehonor.sdk.framework.lang.core;
 
-import java.util.Collections;
-import java.util.List;
+import java.util.Collection;
 
 import com.bytehonor.sdk.framework.lang.constant.StringConstants;
 
-public class ListKit {
+public final class CollectionKit {
 
-    public static boolean isEmpty(List<?> collection) {
+    public static boolean isEmpty(Collection<?> collection) {
         return (collection == null || collection.isEmpty());
-    }
-
-    /**
-     * 空安全：{@code null} 返回空列表，否则原样返回（同一实例，不复制）。
-     * <p>
-     * 用于「服务层可能返回 null、调用方只想要可遍历集合」的场景，避免每处再写一遍
-     * {@code items == null ? Collections.emptyList() : items}。返回的空列表不可变；需要写入请自行包装。
-     * </p>
-     */
-    public static <T> List<T> safe(List<T> items) {
-        return items == null ? Collections.<T>emptyList() : items;
     }
 
     /**
@@ -28,7 +16,7 @@ public class ListKit {
      * @param list
      * @return
      */
-    public static String joinSafe(List<?> collection) {
+    public static String joinSafe(Collection<?> collection) {
         if (isEmpty(collection)) {
             return StringConstants.EMPTY;
         }
@@ -40,7 +28,7 @@ public class ListKit {
         return str.substring(0, str.length() - 1);
     }
 
-    public static String join(List<?> collection) {
+    public static String join(Collection<?> collection) {
         if (isEmpty(collection)) {
             return StringConstants.EMPTY;
         }
@@ -52,15 +40,19 @@ public class ListKit {
         return str.substring(0, str.length() - 1);
     }
 
-    public static String longs(List<Long> collection) {
+    public static String longs(Collection<Long> collection) {
         return join(collection);
     }
 
-    public static String integers(List<Integer> collection) {
+    public static String integers(Collection<Integer> collection) {
         return join(collection);
     }
 
-    public static String strings(List<String> collection) {
+    public static String strings(Collection<String> collection) {
         return join(collection);
+    }
+    
+    public static String stringsSafe(Collection<String> collection) {
+        return joinSafe(collection);
     }
 }

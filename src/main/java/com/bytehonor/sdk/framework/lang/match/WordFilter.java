@@ -6,11 +6,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import com.bytehonor.sdk.framework.lang.core.ListKit;
-import com.bytehonor.sdk.framework.lang.core.SetKit;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
-import com.bytehonor.sdk.framework.lang.util.JoinUtils;
 
 /**
  * <pre>
@@ -22,15 +20,15 @@ import com.bytehonor.sdk.framework.lang.util.JoinUtils;
  * @author lijianqiang
  *
  */
-public class WordMatcher {
+public class WordFilter {
 
     private final Set<String> targets;
     
-    private WordMatcher() {
+    private WordFilter() {
         this.targets = new HashSet<String>();
     }
 
-    public static WordMatcher of(String... words) {
+    public static WordFilter of(String... words) {
         return of(Arrays.asList(words));
     }
 
@@ -40,12 +38,12 @@ public class WordMatcher {
      * @param words
      * @return
      */
-    public static WordMatcher of(List<String> words) {
-        if (ListKit.isEmpty(words)) {
+    public static WordFilter of(List<String> words) {
+        if (CollectionKit.isEmpty(words)) {
             throw new SpringLangException("words cannt be empty");
         }
 
-        WordMatcher matcher = new WordMatcher();
+        WordFilter matcher = new WordFilter();
         for (String word : words) {
             matcher.add(format(word));
         }
@@ -57,12 +55,14 @@ public class WordMatcher {
     }
 
     public static String format(String word) {
-        StringKit.requireText(word, "word");
+        if (StringKit.isEmpty(word)) {
+            return "";
+        }
         return word.trim().toLowerCase(Locale.ROOT);
     }
 
     public boolean match(Set<String> words) {
-        if (SetKit.isEmpty(words) || isEmpty()) {
+        if (CollectionKit.isEmpty(words) || isEmpty()) {
             return false;
         }
 
@@ -91,7 +91,7 @@ public class WordMatcher {
     
     @Override
     public String toString() {
-        return JoinUtils.strings(targets);
+        return CollectionKit.strings(targets);
     }
 
 }

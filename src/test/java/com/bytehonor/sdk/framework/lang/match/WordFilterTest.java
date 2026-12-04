@@ -11,13 +11,13 @@ import org.slf4j.LoggerFactory;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.google.common.collect.Sets;
 
-public class WordMatcherTest {
+public class WordFilterTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(WordMatcherTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(WordFilterTest.class);
 
     @Test
     public void test1() {
-        WordMatcher matcher = WordMatcher.of("one    ", "     two");
+        WordFilter matcher = WordFilter.of("one    ", "     two");
         LOG.info("matcher:{}", matcher);
 
         boolean isOk1 = matcher.match(Sets.newHashSet("one", "two"));
@@ -34,7 +34,7 @@ public class WordMatcherTest {
     public void test2() {
         boolean isOk = true;
         try {
-            WordMatcher matcher = WordMatcher.of("", "asdfasf");
+            WordFilter matcher = WordFilter.of("", "asdfasf");
             LOG.info("test2 matcher:{}", matcher);
         } catch (Exception e) {
             isOk = false;
@@ -45,11 +45,11 @@ public class WordMatcherTest {
 
     @Test
     public void test3() {
-        assertThrows(SpringLangException.class, () -> WordMatcher.of("  ", ""));
+        assertThrows(SpringLangException.class, () -> WordFilter.of("  ", ""));
     }
 
     @Test
     public void test4() {
-        assertEquals(WordMatcher.format(" WeB3 "), "web3");
+        assertEquals(WordFilter.format(" WeB3 "), "web3");
     }
 }

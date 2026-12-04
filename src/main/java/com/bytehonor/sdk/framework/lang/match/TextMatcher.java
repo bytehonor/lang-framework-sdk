@@ -7,9 +7,8 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 import com.bytehonor.sdk.framework.lang.string.StringRemoveUtils;
 import com.bytehonor.sdk.framework.lang.string.StringSliceUtils;
@@ -17,7 +16,7 @@ import com.bytehonor.sdk.framework.lang.string.StringSplitUtils;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**
- * 文本关键词匹配：将输入拆成“词”集合后，与多组 {@link WordMatcher} 比较。
+ * 文本关键词匹配：将输入拆成“词”集合后，与多组 {@link WordFilter} 比较。
  *
  * <p>
  * 支持的字符类别见 {@link #prepare(String)} / {@link #words(String)}：英文、数字、汉字及空格；
@@ -26,7 +25,7 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
  * </p>
  *
  * <p>
- * 规则（组间均为 OR，组内为 AND，与 {@link WordMatcher} 一致）：
+ * 规则（组间均为 OR，组内为 AND，与 {@link WordFilter} 一致）：
  * </p>
  * <ol>
  * <li>先判断排除：任一排除组的词全部出现在拆分结果中 → 整体不匹配；</li>
@@ -50,25 +49,18 @@ public class TextMatcher {
     /**
      * 排除的条件, 满足一组就排除 or
      */
-    private final List<WordMatcher> excluders;
+    private final List<WordFilter> excluders;
 
     /**
      * 满足的条件, 满足一组就可以 or
      */
-    private final List<WordMatcher> includers;
+    private final List<WordFilter> includers;
     
     private TextMatcher() {
-        this.excluders = new ArrayList<WordMatcher>();
-        this.includers = new ArrayList<WordMatcher>();
+        this.excluders = new ArrayList<WordFilter>();
+        this.includers = new ArrayList<WordFilter>();
     }
 
-    public TextMatcher(List<WordMatcher> excluders, List<WordMatcher> includers) {
-        Objects.requireNonNull(excluders, "excluders");
-        Objects.requireNonNull(includers, "includers");
-        this.excluders = List.copyOf(excluders);
-        this.includers = List.copyOf(includers);
-    }
-    
     public static TextMatcher plain() {
         return new TextMatcher();
     }
@@ -76,14 +68,14 @@ public class TextMatcher {
     public TextMatcher exclude(String... words) {
         Objects.requireNonNull(words, "words");
 
-        this.excluders.add(WordMatcher.of(words));
+        this.excluders.add(WordFilter.of(words));
         return this;
     }
 
     public TextMatcher include(String... words) {
         Objects.requireNonNull(words, "words");
 
-        this.includers.add(WordMatcher.of(words));
+        this.includers.add(WordFilter.of(words));
         return this;
     }
 
@@ -92,12 +84,12 @@ public class TextMatcher {
             return false;
         }
         // 没有包含条件时，整体语义恒为“不匹配”
-        if (CollectionUtils.isEmpty(this.includers)) {
+        if (CollectionKit.isEmpty(this.includers)) {
             return false;
         }
 
         Set<String> words = words(text);
-        if (CollectionUtils.isEmpty(words)) {
+        if (CollectionKit.isEmpty(words)) {
             return false;
         }
 
@@ -107,11 +99,11 @@ public class TextMatcher {
         return doMatch(words, this.includers);
     }
 
-    public List<WordMatcher> getExcluders() {
+    public List<WordFilter> getExcluders() {
         return excluders;
     }
 
-    public List<WordMatcher> getIncluders() {
+    public List<WordFilter> getIncluders() {
         return includers;
     }
 
@@ -252,12 +244,12 @@ public class TextMatcher {
         return PatternKit.isChineseChar(last) != PatternKit.isChineseChar(now);
     }
 
-    private static boolean doMatch(Set<String> words, List<WordMatcher> matchers) {
-        if (CollectionUtils.isEmpty(words) || CollectionUtils.isEmpty(matchers)) {
+    private static boolean doMatch(Set<String> words, List<WordFilter> matchers) {
+        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(matchers)) {
             return false;
         }
 
-        for (WordMatcher matcher : matchers) {
+        for (WordFilter matcher : matchers) {
             if (matcher.match(words)) {
                 return true;
             }
