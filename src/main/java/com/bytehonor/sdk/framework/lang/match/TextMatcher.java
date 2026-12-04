@@ -95,7 +95,7 @@ public class TextMatcher {
             return false;
         }
 
-        Set<String> words = words(text);
+        final Set<String> words = words(text);
         if (CollectionKit.isEmpty(words)) {
             return false;
         }
@@ -135,7 +135,6 @@ public class TextMatcher {
         if (StringKit.isEmpty(text)) {
             return new HashSet<String>();
         }
-        text = text.toLowerCase(Locale.ROOT); // 全小写
         Set<String> raws = StringSplitUtils.toSet(text, CharConstants.BLANK);
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
@@ -201,7 +200,7 @@ public class TextMatcher {
     private void addChineseParts(String chinese, Set<String> result) {
         Set<String> parts = StringSliceUtils.slice(chinese, chineseMaxLength);
         for (String part : parts) {
-            if (part.length() < WORD_MIN_LENGTH) {
+            if (part.length() < wordMinLength) {
                 continue;
             }
             result.add(part);
@@ -209,7 +208,7 @@ public class TextMatcher {
     }
 
     /**
-     * 只保留 英文,汉字,数字,空格 4种. 非中文之间插入空格
+     * 只保留 英文,汉字,数字,空格 4种. 非中文之间插入空格, 全小写
      * 
      * @param text
      * @return
@@ -223,10 +222,8 @@ public class TextMatcher {
         if (StringKit.isEmpty(text)) {
             return "";
         }
+        text = text.toLowerCase(Locale.ROOT); // 全小写;
         int length = text.length();
-        if (length < WORD_MIN_LENGTH) {
-            return text;
-        }
         char[] source = text.toCharArray();
         char[] target = new char[length * 2];
         int at = 0;
@@ -251,13 +248,13 @@ public class TextMatcher {
         return PatternKit.isChineseChar(last) != PatternKit.isChineseChar(now);
     }
 
-    private static boolean doMatch(Set<String> words, List<WordFilter> matchers) {
-        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(matchers)) {
+    private static boolean doMatch(Set<String> words, List<WordFilter> filters) {
+        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(filters)) {
             return false;
         }
 
-        for (WordFilter matcher : matchers) {
-            if (matcher.match(words)) {
+        for (WordFilter filter : filters) {
+            if (filter.match(words)) {
                 return true;
             }
         }

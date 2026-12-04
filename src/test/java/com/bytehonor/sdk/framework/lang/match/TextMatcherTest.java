@@ -123,7 +123,7 @@ public class TextMatcherTest {
         String prepare = TextMatcher.prepare(text);
         LOG.info("test8 prepare:({})", prepare);
 
-        assertTrue("4 500 000 00 USDT transferred from Tether Treasury to Bitfinex".equals(prepare), "test8");
+        assertTrue("4 500 000 00 usdt transferred from tether treasury to bitfinex".equals(prepare), "test8");
     }
 
     @Test
