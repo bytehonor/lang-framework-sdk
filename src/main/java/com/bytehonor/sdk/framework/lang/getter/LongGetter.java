@@ -2,6 +2,7 @@ package com.bytehonor.sdk.framework.lang.getter;
 
 import java.util.Objects;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
@@ -12,6 +13,10 @@ import com.bytehonor.sdk.framework.lang.string.StringKit;
  *
  */
 public class LongGetter {
+    
+    public static void requireNonzero(Long value, String name) {
+        Tools.require(value != null && value.longValue() != 0L, name + " must be nonzero");
+    }
     
     public static Long require(String src) {
         Long val = optional(src, null);
