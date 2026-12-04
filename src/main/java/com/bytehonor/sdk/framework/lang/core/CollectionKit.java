@@ -9,6 +9,10 @@ public final class CollectionKit {
     public static boolean isEmpty(Collection<?> collection) {
         return (collection == null || collection.isEmpty());
     }
+    
+    public static boolean isNotEmpty(Collection<?> collection) {
+        return (isEmpty(collection) == false);
+    }
 
     /**
      * with quote ''
