@@ -1,6 +1,5 @@
-package com.bytehonor.sdk.framework.lang.getter;
+package com.bytehonor.sdk.framework.lang.core;
 
-import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
@@ -9,7 +8,7 @@ import com.bytehonor.sdk.framework.lang.string.StringKit;
  * @author lijianqiang
  *
  */
-public class LongGetter {
+public class LongKit {
 
     /** 非零断言，{@code null} 与 {@code 0} 均视为非法。 */
     public static void requireNonzero(Long value, String name) {

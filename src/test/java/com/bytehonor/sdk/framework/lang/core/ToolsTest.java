@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.getter.LongGetter;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 public class ToolsTest {
@@ -49,17 +48,17 @@ public class ToolsTest {
 
     @Test
     public void requireNonzeroRejectsZeroAndNull() {
-        LongGetter.requireNonzero(Long.valueOf(1L), "markAt");
+        LongKit.requireNonzero(Long.valueOf(1L), "markAt");
 
         try {
-            LongGetter.requireNonzero(Long.valueOf(0L), "markAt");
+            LongKit.requireNonzero(Long.valueOf(0L), "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
             assertEquals(e.getMessage(), "markAt must be nonzero");
         }
 
         try {
-            LongGetter.requireNonzero(null, "markAt");
+            LongKit.requireNonzero(null, "markAt");
             fail("expect IllegalArgumentException");
         } catch (IllegalArgumentException e) {
             assertEquals(e.getMessage(), "markAt must be nonzero");

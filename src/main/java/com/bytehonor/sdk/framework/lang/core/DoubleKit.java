@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.getter;
+package com.bytehonor.sdk.framework.lang.core;
 
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
@@ -8,7 +8,7 @@ import com.bytehonor.sdk.framework.lang.string.StringKit;
  * @author lijianqiang
  *
  */
-public class DoubleGetter {
+public class DoubleKit {
 
     /** 解析小数，无法解析时抛 {@link IllegalArgumentException}。 */
     public static Double require(String src) {

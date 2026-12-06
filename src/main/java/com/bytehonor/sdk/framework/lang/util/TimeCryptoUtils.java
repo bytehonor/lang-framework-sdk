@@ -8,7 +8,7 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.getter.IntegerGetter;
+import com.bytehonor.sdk.framework.lang.core.IntegerKit;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
@@ -82,14 +82,14 @@ public class TimeCryptoUtils {
             return null;
         }
 
-        int sum = IntegerGetter.optional(src.substring(4, 7), 0);
+        int sum = IntegerKit.optional(src.substring(4, 7), 0);
         int second = toInt(src.charAt(11));
         int minute = toInt(src.charAt(12));
         int hour = toInt(src.charAt(13));
         int day = toInt(src.charAt(18));
         int month = toInt(src.charAt(19));
         int year = toInt(src.charAt(20));
-        int rand = IntegerGetter.optional(src.substring(25, 28), 0);
+        int rand = IntegerKit.optional(src.substring(25, 28), 0);
         LOG.debug("sum:{}, {} + {}-{}-{} {}:{}:{}", sum, rand, year, month, day, hour, minute, second);
         if (sum != (rand + second + minute + hour + day + month + year)) {
             return null;

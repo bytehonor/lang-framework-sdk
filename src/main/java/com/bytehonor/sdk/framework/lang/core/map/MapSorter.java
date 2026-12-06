@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.core;
+package com.bytehonor.sdk.framework.lang.core.map;
 
 import java.util.ArrayList;
 import java.util.Collections;

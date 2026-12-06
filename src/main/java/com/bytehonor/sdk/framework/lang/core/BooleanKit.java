@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.getter;
+package com.bytehonor.sdk.framework.lang.core;
 
 import java.util.Locale;
 import java.util.Set;
@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.string.StringKit;
  * @author lijianqiang
  *
  */
-public class BooleanGetter {
+public class BooleanKit {
 
     private static final Set<String> TRUES = Set.of("true", "yes", "y", "1", "on");
 

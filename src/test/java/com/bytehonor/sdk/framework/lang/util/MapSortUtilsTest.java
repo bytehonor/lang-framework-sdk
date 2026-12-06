@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.core.MapSorter;
+import com.bytehonor.sdk.framework.lang.core.map.MapSorter;
 
 public class MapSortUtilsTest {
 

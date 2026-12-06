@@ -2,7 +2,7 @@ package com.bytehonor.sdk.framework.lang.util;
 
 import java.text.DecimalFormat;
 
-import com.bytehonor.sdk.framework.lang.getter.DoubleGetter;
+import com.bytehonor.sdk.framework.lang.core.DoubleKit;
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
@@ -61,7 +61,7 @@ public class NumberLocalizer {
         if (StringKit.isEmpty(val)) {
             return ZERO;
         }
-        Double dou = DoubleGetter.optional(val);
+        Double dou = DoubleKit.optional(val);
         if (dou == null) {
             return ZERO;
         }

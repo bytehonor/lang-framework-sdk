@@ -152,4 +152,23 @@ public class StringKit {
     public static int length(final CharSequence cs) {
         return cs == null ? 0 : cs.length();
     }
+    
+    /** 取非空字符串，{@code null}、空串、全空白时抛 {@link IllegalArgumentException}。 */
+    public static String require(String src) {
+        requireText(src, "String");
+        return src;
+    }
+
+    public static String optionals(String src) {
+        return optional(src, "");
+    }
+
+    /** 缺失时返回默认值。 */
+    public static String optional(String src, String def) {
+        return isEmpty(src) ? def : src;
+    }
+
+    public static String getOrNull(String src) {
+        return isEmpty(src) ? null : src;
+    }
 }

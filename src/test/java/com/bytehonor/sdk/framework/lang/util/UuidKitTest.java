@@ -4,18 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-public class UuidGetterTest {
+public class UuidKitTest {
 
 	@Test
 	public void testGetSimple() {
-		String src = UuidGetter.getSimple();
+		String src = UuidKit.getSimple();
 		boolean isOk = src != null && src.length() == 32;
 		assertTrue(isOk, "testGetSimple");
 	}
 
 	@Test
 	public void testGetFull() {
-		String src = UuidGetter.getFull();
+		String src = UuidKit.getFull();
 		boolean isOk = src != null && src.length() == 36;
 		assertTrue(isOk, "testGetFull");
 	}
@@ -24,13 +24,13 @@ public class UuidGetterTest {
 		int size = 10000;
 		long start1 = System.nanoTime();
 		for (int i=0;i<size;i++) {
-			UuidGetter.getFull().replaceAll("-", "");
+			UuidKit.getFull().replaceAll("-", "");
 		}
 		long cost1 = System.nanoTime() - start1;
 		
 		long start2 = System.nanoTime();
 		for (int i=0;i<size;i++) {
-			UuidGetter.getSimple();
+			UuidKit.getSimple();
 		}
 		long cost2 = System.nanoTime() - start2;
 		

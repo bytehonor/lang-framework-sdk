@@ -8,7 +8,7 @@ import java.util.UUID;
  * @author lijianqiang
  *
  */
-public class UuidGetter {
+public class UuidKit {
 	
 	private static final char CON = '-';
 

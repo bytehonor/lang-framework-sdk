@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.getter;
+package com.bytehonor.sdk.framework.lang.core;
 
 import com.bytehonor.sdk.framework.lang.string.StringKit;
 
@@ -8,7 +8,7 @@ import com.bytehonor.sdk.framework.lang.string.StringKit;
  * @author lijianqiang
  *
  */
-public class IntegerGetter {
+public class IntegerKit {
 
     /**
      * 解析整数：无法解析时抛 {@link IllegalArgumentException}，消息带原始输入。
