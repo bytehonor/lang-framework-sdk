@@ -9,10 +9,10 @@ import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-import com.bytehonor.sdk.framework.lang.string.StringRemoveUtils;
-import com.bytehonor.sdk.framework.lang.string.StringSliceUtils;
-import com.bytehonor.sdk.framework.lang.string.StringSplitUtils;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
+import com.bytehonor.sdk.framework.lang.text.StringSliceUtils;
+import com.bytehonor.sdk.framework.lang.text.StringSplitUtils;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**

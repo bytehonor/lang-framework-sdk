@@ -9,7 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.core.IntegerKit;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 时间与自定义字母表之间的可逆编解码（用于短码、混淆展示等场景）。

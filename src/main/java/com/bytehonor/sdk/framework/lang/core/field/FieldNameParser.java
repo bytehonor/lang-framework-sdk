@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.core.field;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 字段名解析器

@@ -1,5 +1,6 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**

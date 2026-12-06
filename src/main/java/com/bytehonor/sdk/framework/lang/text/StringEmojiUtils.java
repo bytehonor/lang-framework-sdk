@@ -1,7 +1,9 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * Emoji 检测与过滤（基于 Unicode 区间与正则）。

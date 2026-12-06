@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.cache;
 import java.time.Duration;
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 

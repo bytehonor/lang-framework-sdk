@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;

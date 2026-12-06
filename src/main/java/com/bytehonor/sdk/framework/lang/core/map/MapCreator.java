@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 链式构建 {@code Map<String, String>}，最终通过 {@link #toMap()} 取出（语义与 {@link KeyValueMap} 类似，命名侧重“创建器”）。

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 查询排序片段列表容器，按添加顺序保存 {@link QueryOrderColumn}。

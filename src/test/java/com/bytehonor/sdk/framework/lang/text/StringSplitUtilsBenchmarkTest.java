@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Tag;

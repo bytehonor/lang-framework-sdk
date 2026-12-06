@@ -3,8 +3,6 @@ package com.bytehonor.sdk.framework.lang.core;
 import java.util.Locale;
 import java.util.Set;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-
 /**
  * 解析布尔：{@code true/yes/y/1/on} 为真，{@code false/no/n/0/off} 为假，忽略大小写与首尾空白。
  *

@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.util;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * <pre>

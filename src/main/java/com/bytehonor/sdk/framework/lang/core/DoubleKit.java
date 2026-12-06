@@ -1,7 +1,5 @@
 package com.bytehonor.sdk.framework.lang.core;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-
 /**
  * 解析小数：允许首尾空白，{@code NaN} 与 {@code Infinity} 视为无法解析。
  *

@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import java.util.Objects;
 
@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.StringConstants;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * <pre>

@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.util;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 
 /**

@@ -1,8 +1,11 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import java.util.Base64;
 import java.util.Base64.Decoder;
 import java.util.Base64.Encoder;
+
+import com.bytehonor.sdk.framework.lang.core.StringKit;
+
 import java.util.Objects;
 
 /**

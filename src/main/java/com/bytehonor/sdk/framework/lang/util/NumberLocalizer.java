@@ -3,7 +3,7 @@ package com.bytehonor.sdk.framework.lang.util;
 import java.text.DecimalFormat;
 
 import com.bytehonor.sdk.framework.lang.core.DoubleKit;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 将数值格式化为中文语境下的可读字符串（万、亿、千分位等）。

@@ -1,7 +1,5 @@
 package com.bytehonor.sdk.framework.lang.core;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-
 /**
  * 解析长整数：允许首尾空白，解析前 {@code trim}。
  *

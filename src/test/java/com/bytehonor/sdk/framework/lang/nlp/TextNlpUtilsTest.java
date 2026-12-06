@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.string.StringRemoveUtils;
+import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
 
 public class TextNlpUtilsTest {
     private static final Logger LOG = LoggerFactory.getLogger(TextNlpUtilsTest.class);

@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 查询过滤条件容器：维护已出现字段 key 集合与 {@link QueryFilterColumn} 列表。

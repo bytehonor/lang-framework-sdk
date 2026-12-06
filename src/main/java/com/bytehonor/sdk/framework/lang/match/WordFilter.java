@@ -7,8 +7,8 @@ import java.util.Locale;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
 
 /**
  * <pre>

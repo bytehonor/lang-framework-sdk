@@ -7,9 +7,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-
-public class StringGetterTest {
+public class StringKitTest {
 
     @Test
     public void requireKeepsContentAsIs() {

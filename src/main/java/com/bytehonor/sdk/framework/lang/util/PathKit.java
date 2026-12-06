@@ -2,7 +2,7 @@ package com.bytehonor.sdk.framework.lang.util;
 
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 20211130

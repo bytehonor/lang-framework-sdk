@@ -1,9 +1,11 @@
-package com.bytehonor.sdk.framework.lang.string;
+package com.bytehonor.sdk.framework.lang.text;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * <pre>
