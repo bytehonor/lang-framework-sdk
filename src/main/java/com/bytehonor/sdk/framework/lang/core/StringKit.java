@@ -12,9 +12,10 @@ import com.bytehonor.sdk.framework.lang.constant.StringConstants;
  *
  */
 public class StringKit {
-    
+
     /**
-     * 文本断言：{@code null}、空串或全空白时抛 {@link IllegalArgumentException}，消息为 {@code "<name> required"}。
+     * 文本断言：{@code null}、空串或全空白时抛 {@link IllegalArgumentException}，消息为
+     * {@code "<name> required"}。
      * <p>
      * 判据是 {@code isBlank}，不是 {@code isEmpty}：只含空白的入参对业务字段而言同样是缺失。
      * </p>
@@ -23,7 +24,7 @@ public class StringKit {
      * @param name  字段名，只用于拼消息
      */
     public static void requireText(String value, String name) {
-        Tools.require(value != null && value.isBlank() == false, name + " required");
+        Tools.require(isBlank(value) == false, name + " required");
     }
 
     public static boolean isEmpty(String str) {
@@ -151,7 +152,7 @@ public class StringKit {
     public static int length(final CharSequence cs) {
         return cs == null ? 0 : cs.length();
     }
-    
+
     /** 取非空字符串，{@code null}、空串、全空白时抛 {@link IllegalArgumentException}。 */
     public static String require(String src) {
         requireText(src, "String");
