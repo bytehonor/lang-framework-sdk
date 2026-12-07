@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class TextExtracterTest {
+public class TextExtractorTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(TextExtracterTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextExtractorTest.class);
 
     @Test
     public void testExtract() {
@@ -17,7 +17,7 @@ public class TextExtracterTest {
         String footer = "/>";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extract(fullText, header, footer);
+        String res = TextExtractor.extract(fullText, header, footer);
         LOG.info("testExtract:{}", res);
         assertTrue(res.equals(header + text + footer), "*testExtract*");
     }
@@ -29,7 +29,7 @@ public class TextExtracterTest {
         String footer = ">";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extract(fullText, header, footer);
+        String res = TextExtractor.extract(fullText, header, footer);
         LOG.info("testExtract2:{}", res);
         assertTrue(res.equals(header + text + footer), "*testExtract2*");
     }
@@ -42,7 +42,7 @@ public class TextExtracterTest {
         String footer = "/>";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header2 + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extract(fullText, header1, footer); // 模糊识别
+        String res = TextExtractor.extract(fullText, header1, footer); // 模糊识别
         LOG.info("testExtract3:{}", res);
         assertTrue(res.equals(header2 + text + footer), "*testExtract3*");
     }
@@ -54,7 +54,7 @@ public class TextExtracterTest {
         String footer = "/>";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extractTrim(fullText, header, footer);
+        String res = TextExtractor.extractTrim(fullText, header, footer);
         LOG.info("testExtractTrim:{}", res);
         assertTrue(res.equals(text), "*testExtractTrim*");
     }
@@ -66,7 +66,7 @@ public class TextExtracterTest {
         String footer = ">";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extractTrim(fullText, header, footer);
+        String res = TextExtractor.extractTrim(fullText, header, footer);
         LOG.info("testExtractTrim2:{}", res);
         assertTrue(res.equals(text), "*testExtractTrim2*");
     }
@@ -79,7 +79,7 @@ public class TextExtracterTest {
         String footer = "/>";
         String fullText = footer + "asdfasdfasdfasdfasdf[][][][][][*(77asdf" + header2 + text + footer
                 + "asdfasdfasd/>fas/>dfasdf";
-        String res = TextExtracter.extractTrim(fullText, header1, footer); // 模糊识别
+        String res = TextExtractor.extractTrim(fullText, header1, footer); // 模糊识别
         LOG.info("testExtractTrim3:{}", res);
         assertTrue(res.equals(text), "*testExtractTrim3*");
     }
