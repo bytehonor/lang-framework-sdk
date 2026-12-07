@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class StringEmojiUtilsTest {
+public class EmojiCleanerTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(StringEmojiUtilsTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(EmojiCleanerTest.class);
 
     // private static final String TEXT1 = "5⚽"; // 检测不到
     private static final String TEXT2 = "下班途中遇火情，辅警变身“消防员”救火🧯";
@@ -16,7 +16,7 @@ public class StringEmojiUtilsTest {
 
     @Test
     public void testContainsEmoji() {
-        boolean has = StringEmojiUtils.containsEmoji(TEXT2);
+        boolean has = EmojiCleaner.containsEmoji(TEXT2);
 
         assertTrue(has, "*testContainsEmoji*");
     }
@@ -24,7 +24,7 @@ public class StringEmojiUtilsTest {
     @Test
     public void testRemoveEmoji() {
         String target = "下班途中遇火情，辅警变身“消防员”救火";
-        String clear = StringEmojiUtils.removeEmoji(TEXT2);
+        String clear = EmojiCleaner.removeEmoji(TEXT2);
         LOG.info("clear:{}", clear);
         assertTrue(target.equals(clear), "*testRemoveEmoji*");
     }

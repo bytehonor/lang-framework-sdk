@@ -16,29 +16,29 @@ public class TestRemove {
 
 	@Test
 	public void testTime() {
-		LOG.info("replaceNonChineseWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL1));
-		LOG.info("replaceNonChineseWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL2));
-		LOG.info("removeNonChinese SPECIAL1:({})", StringRemoveUtils.removeNonChinese(SPECIAL1));
-		LOG.info("removeNonChinese SPECIAL2:({})", StringRemoveUtils.removeNonChinese(SPECIAL2));
-		LOG.info("replaceNonNormalWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL1));
-		LOG.info("replaceNonNormalWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL2));
-		LOG.info("removeNonNormal SPECIAL1:({})", StringRemoveUtils.removeNonNormal(SPECIAL1));
-		LOG.info("removeNonNormal SPECIAL2:({})", StringRemoveUtils.removeNonNormal(SPECIAL2));
-		LOG.info("PS SPECIAL1:{}", StringRemoveUtils.cleanPS(SPECIAL1));
-		LOG.info("PS SPECIAL2:{}", StringRemoveUtils.cleanPS(SPECIAL2));
-		LOG.info("PSZ SPECIAL1:{}", StringRemoveUtils.cleanPSZ(SPECIAL1));
-		LOG.info("PSZ SPECIAL2:{}", StringRemoveUtils.cleanPSZ(SPECIAL2));
+		LOG.info("replaceNonChineseWithBlank SPECIAL1:({})", TextRemover.replaceNonChineseWithBlank(SPECIAL1));
+		LOG.info("replaceNonChineseWithBlank SPECIAL2:({})", TextRemover.replaceNonChineseWithBlank(SPECIAL2));
+		LOG.info("removeNonChinese SPECIAL1:({})", TextRemover.removeNonChinese(SPECIAL1));
+		LOG.info("removeNonChinese SPECIAL2:({})", TextRemover.removeNonChinese(SPECIAL2));
+		LOG.info("replaceNonNormalWithBlank SPECIAL1:({})", TextRemover.replaceNonNormalWithBlank(SPECIAL1));
+		LOG.info("replaceNonNormalWithBlank SPECIAL2:({})", TextRemover.replaceNonNormalWithBlank(SPECIAL2));
+		LOG.info("removeNonNormal SPECIAL1:({})", TextRemover.removeNonNormal(SPECIAL1));
+		LOG.info("removeNonNormal SPECIAL2:({})", TextRemover.removeNonNormal(SPECIAL2));
+		LOG.info("PS SPECIAL1:{}", TextRemover.cleanPS(SPECIAL1));
+		LOG.info("PS SPECIAL2:{}", TextRemover.cleanPS(SPECIAL2));
+		LOG.info("PSZ SPECIAL1:{}", TextRemover.cleanPSZ(SPECIAL1));
+		LOG.info("PSZ SPECIAL2:{}", TextRemover.cleanPSZ(SPECIAL2));
 
 		int total = 10000;
 		long start1 = System.nanoTime();
 		for (int i = 0; i < total; i++) {
-			StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL2);
+			TextRemover.replaceNonNormalWithBlank(SPECIAL2);
 		}
 		long cost1 = System.nanoTime() - start1;
 
 		long start2 = System.nanoTime();
 		for (int i = 0; i < total; i++) {
-		    StringRemoveUtils.cleanPSZ(SPECIAL2);
+		    TextRemover.cleanPSZ(SPECIAL2);
 		}
 		long cost2 = System.nanoTime() - start2;
 

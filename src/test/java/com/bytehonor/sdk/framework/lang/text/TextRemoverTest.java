@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class StringRemoveUtilsTest {
+public class TextRemoverTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(StringRemoveUtilsTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextRemoverTest.class);
 
     private static final String SPECIAL1 = "2018\r\n\t\bb egin°′″＄￥〒￠￡％＠℃℉﹩﹪‰﹫㎡㏕㎜㎝㎞㏎m³㎎㎏㏄º○¤%$º¹²³end";
 
@@ -22,43 +22,43 @@ public class StringRemoveUtilsTest {
 
         boolean isOk1 = false;
         try {
-            LOG.info("testRemove 1:{}", StringRemoveUtils.remove(src, -1, 5));
+            LOG.info("testRemove 1:{}", TextRemover.remove(src, -1, 5));
         } catch (Exception e) {
             isOk1 = true;
             LOG.info("isOk1:{}, {}", isOk1, e.getMessage());
         }
         boolean isOk2 = false;
         try {
-            LOG.info("testRemove 1:{}", StringRemoveUtils.remove(src, 0, 15));
+            LOG.info("testRemove 1:{}", TextRemover.remove(src, 0, 15));
         } catch (Exception e) {
             isOk2 = true;
             LOG.info("isOk2:{}, {}", isOk2, e.getMessage());
         }
         boolean isOk3 = false;
         try {
-            LOG.info("testRemove 1:{}", StringRemoveUtils.remove(src, 9, 3));
+            LOG.info("testRemove 1:{}", TextRemover.remove(src, 9, 3));
         } catch (Exception e) {
             isOk3 = true;
             LOG.info("isOk3:{}, {}", isOk3, e.getMessage());
         }
 
-        String remove = StringRemoveUtils.remove(src, 1, 1);
+        String remove = TextRemover.remove(src, 1, 1);
         boolean isOk4 = remove.equals("023456789");
         LOG.info("isOk4:{}, remove:{}", isOk4, remove);
 
-        remove = StringRemoveUtils.remove(src, 1, 5);
+        remove = TextRemover.remove(src, 1, 5);
         boolean isOk5 = remove.equals("06789");
         LOG.info("isOk5:{}, remove:{}", isOk5, remove);
 
-        remove = StringRemoveUtils.remove(src, 2, 5);
+        remove = TextRemover.remove(src, 2, 5);
         boolean isOk6 = remove.equals("016789");
         LOG.info("isOk6:{}, remove:{}", isOk6, remove);
 
-        remove = StringRemoveUtils.remove(src, 0, length);
+        remove = TextRemover.remove(src, 0, length);
         boolean isOk7 = remove.equals("");
         LOG.info("isOk7:{}, remove:{}", isOk7, remove);
 
-        remove = StringRemoveUtils.remove(src, 1, length);
+        remove = TextRemover.remove(src, 1, length);
         boolean isOk8 = remove.equals("0");
         LOG.info("isOk8:{}, remove:{}", isOk8, remove);
 
@@ -68,29 +68,29 @@ public class StringRemoveUtilsTest {
 
     @Test
     public void testReplaceNonChineseWithBlank() {
-        LOG.info("replaceNonChineseWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL1));
-        LOG.info("replaceNonChineseWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonChineseWithBlank(SPECIAL2));
+        LOG.info("replaceNonChineseWithBlank SPECIAL1:({})", TextRemover.replaceNonChineseWithBlank(SPECIAL1));
+        LOG.info("replaceNonChineseWithBlank SPECIAL2:({})", TextRemover.replaceNonChineseWithBlank(SPECIAL2));
         assertTrue(true, "*testReplaceNonChineseWithBlank*");
     }
 
     @Test
     public void testRemoveNonChinese() {
-        LOG.info("removeNonChinese SPECIAL1:({})", StringRemoveUtils.removeNonChinese(SPECIAL1));
-        LOG.info("removeNonChinese SPECIAL2:({})", StringRemoveUtils.removeNonChinese(SPECIAL2));
+        LOG.info("removeNonChinese SPECIAL1:({})", TextRemover.removeNonChinese(SPECIAL1));
+        LOG.info("removeNonChinese SPECIAL2:({})", TextRemover.removeNonChinese(SPECIAL2));
         assertTrue(true, "*testRemoveNonChinese*");
     }
 
     @Test
     public void testReplaceNonNormalWithBlank() {
-        LOG.info("replaceNonNormalWithBlank SPECIAL1:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL1));
-        LOG.info("replaceNonNormalWithBlank SPECIAL2:({})", StringRemoveUtils.replaceNonNormalWithBlank(SPECIAL2));
+        LOG.info("replaceNonNormalWithBlank SPECIAL1:({})", TextRemover.replaceNonNormalWithBlank(SPECIAL1));
+        LOG.info("replaceNonNormalWithBlank SPECIAL2:({})", TextRemover.replaceNonNormalWithBlank(SPECIAL2));
         assertTrue(true, "*testReplaceNonChineseWithBlank*");
     }
 
     @Test
     public void testRemoveNonNormal() {
-        LOG.info("removeNonNormal SPECIAL1:({})", StringRemoveUtils.removeNonNormal(SPECIAL1));
-        LOG.info("removeNonNormal SPECIAL2:({})", StringRemoveUtils.removeNonNormal(SPECIAL2));
+        LOG.info("removeNonNormal SPECIAL1:({})", TextRemover.removeNonNormal(SPECIAL1));
+        LOG.info("removeNonNormal SPECIAL2:({})", TextRemover.removeNonNormal(SPECIAL2));
         assertTrue(true, "*testRemoveNonChinese*");
     }
 

@@ -25,13 +25,13 @@ public class StringSplitUtilsBenchmarkTest {
         int rounds = 1_000_000;
 
         for (int i = 0; i < warmup; i++) {
-            StringSplitUtils.split(text, CharConstants.BLANK);
+            TextSpliter.split(text, CharConstants.BLANK);
             text.split(" ");
         }
 
         long start1 = System.nanoTime();
         for (int i = 0; i < rounds; i++) {
-            StringSplitUtils.split(text, CharConstants.BLANK);
+            TextSpliter.split(text, CharConstants.BLANK);
         }
         long cost1 = System.nanoTime() - start1;
 

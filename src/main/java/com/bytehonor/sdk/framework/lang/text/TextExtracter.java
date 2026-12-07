@@ -16,9 +16,9 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  * @author lijianqiang
  *
  */
-public class StringExtractUtils {
+public class TextExtracter {
 
-    private static Logger LOG = LoggerFactory.getLogger(StringExtractUtils.class);
+    private static Logger LOG = LoggerFactory.getLogger(TextExtracter.class);
 
     public static final char IGNORE_CHAR = '*';
 

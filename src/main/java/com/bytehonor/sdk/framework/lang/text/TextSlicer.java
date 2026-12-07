@@ -15,7 +15,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  * @author lijianqiang
  *
  */
-public class StringSliceUtils {
+public class TextSlicer {
 
     /**
      * slice切割成长度为1和2的字符串集合

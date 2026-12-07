@@ -29,8 +29,8 @@ public class SentenceAlgothrim {
             return false;
         }
         // 统一去掉标点符号
-        src1 = StringRemoveUtils.removeNonNormal(src1);
-        src2 = StringRemoveUtils.removeNonNormal(src2);
+        src1 = TextRemover.removeNonNormal(src1);
+        src2 = TextRemover.removeNonNormal(src2);
         if (src1.length() < 1 || src2.length() < 1) {
             return false;
         }

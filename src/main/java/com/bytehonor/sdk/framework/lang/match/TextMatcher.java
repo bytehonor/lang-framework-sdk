@@ -10,9 +10,9 @@ import java.util.Set;
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
-import com.bytehonor.sdk.framework.lang.text.StringSliceUtils;
-import com.bytehonor.sdk.framework.lang.text.StringSplitUtils;
+import com.bytehonor.sdk.framework.lang.text.TextRemover;
+import com.bytehonor.sdk.framework.lang.text.TextSlicer;
+import com.bytehonor.sdk.framework.lang.text.TextSpliter;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**
@@ -135,7 +135,7 @@ public class TextMatcher {
         if (StringKit.isEmpty(text)) {
             return new HashSet<String>();
         }
-        Set<String> raws = StringSplitUtils.toSet(text, CharConstants.BLANK);
+        Set<String> raws = TextSpliter.toSet(text, CharConstants.BLANK);
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         for (String raw : raws) {
@@ -198,7 +198,7 @@ public class TextMatcher {
     }
 
     private void addChineseParts(String chinese, Set<String> result) {
-        Set<String> parts = StringSliceUtils.slice(chinese, chineseMaxLength);
+        Set<String> parts = TextSlicer.slice(chinese, chineseMaxLength);
         for (String part : parts) {
             if (part.length() < wordMinLength) {
                 continue;
@@ -217,8 +217,8 @@ public class TextMatcher {
         if (StringKit.isEmpty(text)) {
             return "";
         }
-        text = StringRemoveUtils.removeHttp(text);
-        text = StringRemoveUtils.replaceNonNormalWithBlank(text);
+        text = TextRemover.removeHttp(text);
+        text = TextRemover.replaceNonNormalWithBlank(text);
         if (StringKit.isEmpty(text)) {
             return "";
         }

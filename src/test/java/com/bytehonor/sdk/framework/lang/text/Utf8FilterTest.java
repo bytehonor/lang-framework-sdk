@@ -53,7 +53,7 @@ public class Utf8FilterTest {
         texts.put("SPECIAL5", SPECIAL5);
 
         for (Entry<String, String> item : texts.entrySet()) {
-            String s1 = StringEmojiUtils.removeEmoji(item.getValue());
+            String s1 = EmojiCleaner.removeEmoji(item.getValue());
             LOG.info("U type:{}, old:{}, new:{}, ({})", item.getKey(), item.getValue().length(), s1.length(), s1);
         }
 
@@ -61,7 +61,7 @@ public class Utf8FilterTest {
         int times = 1000;
         long start = System.nanoTime();
         for (int i = 0; i < times; i++) {
-            StringEmojiUtils.removeEmoji(EMOJIS1);
+            EmojiCleaner.removeEmoji(EMOJIS1);
         }
         long cost1 = System.nanoTime() - start;
         LOG.info("cost1:{}", cost1);
@@ -71,7 +71,7 @@ public class Utf8FilterTest {
     @Test
     public void testRemoveEmoji() {
         String src = "🔥讲解 Samsung 第二代折叠机 Galaxy Z Flip 🔥";
-        String clear = StringEmojiUtils.removeEmoji(src);
+        String clear = EmojiCleaner.removeEmoji(src);
         LOG.info("clear:({})", clear);
         assertTrue(true, "*testFilterOffUtf8Mb4*");
     }

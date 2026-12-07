@@ -14,9 +14,9 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  *
  * @author lijianqiang
  */
-public class StringAlgorithm {
+public class TextAlgorithm {
 
-    private static final Logger LOG = LoggerFactory.getLogger(StringAlgorithm.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextAlgorithm.class);
 
     /**
      * <pre>
@@ -58,8 +58,8 @@ public class StringAlgorithm {
                 break;
             }
             result.add(lcs.trim());
-            src1 = StringRemoveUtils.removeRegex(src1, lcs);
-            src2 = StringRemoveUtils.removeRegex(src2, lcs);
+            src1 = TextRemover.removeRegex(src1, lcs);
+            src2 = TextRemover.removeRegex(src2, lcs);
             if (StringKit.isEmpty(src1) || StringKit.isEmpty(src1)) {
                 break;
             }

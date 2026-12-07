@@ -15,9 +15,9 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
  *
  * @author lijianqiang
  */
-public class StringRemoveUtils {
+public class TextRemover {
 
-    private static final Logger LOG = LoggerFactory.getLogger(StringRemoveUtils.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextRemover.class);
 
     /**
      * 大写 P 表示 Unicode 字符集七个字符属性之一：标点字符。
@@ -57,7 +57,7 @@ public class StringRemoveUtils {
             end = src.length();
         }
 
-        String res = StringRemoveUtils.remove(src, begin, end);
+        String res = TextRemover.remove(src, begin, end);
 
         begin = res.indexOf(HTTP_PRE);
         if (begin < 0) {

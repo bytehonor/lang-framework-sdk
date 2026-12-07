@@ -10,7 +10,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  *
  * @author lijianqiang
  */
-public class StringEmojiUtils {
+public class EmojiCleaner {
 
     private static final String EMOJI = "[\ud83c\udc00-\ud83c\udfff]|[\ud83d\udc00-\ud83d\udfff]|[\u2600-\u27ff]";
     private static final Pattern EPATTERN_EMOJI = Pattern.compile(EMOJI,
