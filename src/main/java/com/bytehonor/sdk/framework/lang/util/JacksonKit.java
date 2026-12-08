@@ -11,11 +11,18 @@ import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.MapperFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
  * 基于单例 {@link ObjectMapper} 的 JSON 读写工具（反序列化默认忽略未知字段）。
+ *
+ * <p>
+ * 开启 {@link MapperFeature#USE_GETTERS_AS_SETTERS}：Jackson 3 起该特性默认为 {@code false}
+ * （Jackson 2 为 {@code true}）。关闭时，形如「{@code final List} 字段 + 仅 getter、无 setter」的模型
+ * 反序列化后集合恒为空且不抛异常。
+ * </p>
  *
  * @author lijianqiang
  */
@@ -26,7 +33,8 @@ public final class JacksonKit {
     private final JsonMapper mapper;
 
     private JacksonKit() {
-        mapper = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
+        this.mapper = JsonMapper.builder().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .enable(MapperFeature.USE_GETTERS_AS_SETTERS).build();
     }
     
     private static class LazyHolder {
