@@ -8,6 +8,13 @@ package com.bytehonor.sdk.framework.lang.core;
  */
 public class IntegerKit {
 
+    public static int checkNonNegative(int value, String name) {
+        if (value < 0) {
+            throw new IllegalArgumentException(name + " cannot be negative but was: " + value);
+        }
+        return value;
+    }
+
     /**
      * 解析整数：无法解析时抛 {@link IllegalArgumentException}，消息带原始输入。
      */
@@ -47,4 +54,5 @@ public class IntegerKit {
     public static Integer safe(Integer src, Integer def) {
         return src != null ? src : def;
     }
+
 }
