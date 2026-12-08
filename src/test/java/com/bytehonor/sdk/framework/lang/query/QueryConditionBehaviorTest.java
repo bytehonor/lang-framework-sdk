@@ -8,7 +8,7 @@ import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.core.meta.Student;
+import com.bytehonor.sdk.framework.lang.bean.meta.Student;
 
 public class QueryConditionBehaviorTest {
 

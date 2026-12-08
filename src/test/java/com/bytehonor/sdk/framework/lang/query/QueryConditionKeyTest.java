@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.core.meta.Student;
+import com.bytehonor.sdk.framework.lang.bean.meta.Student;
 
 public class QueryConditionKeyTest {
 

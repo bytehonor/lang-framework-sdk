@@ -10,14 +10,14 @@ import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
 import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.core.field.FieldNameKit;
-import com.bytehonor.sdk.framework.lang.function.ClassGetter;
-import com.bytehonor.sdk.framework.lang.function.Getters;
-import com.bytehonor.sdk.framework.lang.function.getter.GetBoolean;
-import com.bytehonor.sdk.framework.lang.function.getter.GetDouble;
-import com.bytehonor.sdk.framework.lang.function.getter.GetInteger;
-import com.bytehonor.sdk.framework.lang.function.getter.GetLong;
-import com.bytehonor.sdk.framework.lang.function.getter.GetString;
+import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
+import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.Getters;
+import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
+import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
+import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
+import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
+import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 
 /**
  * 查询条件 DSL 入口：组合分页、过滤（{@link QueryFilter}）、排序（{@link QueryOrder}）与 AND/OR 逻辑，支持方法引用解析字段名。

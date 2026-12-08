@@ -6,7 +6,7 @@ import java.util.Objects;
 import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.core.field.FieldNameKit;
+import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 /**

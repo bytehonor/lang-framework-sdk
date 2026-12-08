@@ -1,0 +1,12 @@
+package com.bytehonor.sdk.framework.lang.bean.function;
+
+import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+
+/**
+ * 模型 {@code T} 上 {@link Long} 类型属性的 Getter，可与查询 DSL 等配合解析字段名。
+ *
+ * @author lijianqiang
+ */
+@FunctionalInterface
+public interface GetLong<T> extends ClassGetter<T, Long> {
+}
