@@ -22,6 +22,7 @@ import tools.jackson.databind.json.JsonMapper;
  * 开启 {@link MapperFeature#USE_GETTERS_AS_SETTERS}：Jackson 3 起该特性默认为 {@code false}
  * （Jackson 2 为 {@code true}）。关闭时，形如「{@code final List} 字段 + 仅 getter、无 setter」的模型
  * 反序列化后集合恒为空且不抛异常。
+ * Collections.unmodifiableList 的 getter，反序列化会抛 UnsupportedOperationException。
  * </p>
  *
  * @author lijianqiang
