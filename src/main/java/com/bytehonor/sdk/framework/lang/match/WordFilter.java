@@ -8,7 +8,7 @@ import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 /**
  * <pre>
@@ -40,7 +40,7 @@ public class WordFilter {
      */
     public static WordFilter of(List<String> words) {
         if (CollectionKit.isEmpty(words)) {
-            throw new SpringLangException("words cannt be empty");
+            throw new LangFrameworkException("words cannt be empty");
         }
 
         WordFilter filter = new WordFilter();
@@ -48,7 +48,7 @@ public class WordFilter {
             filter.add(format(word));
         }
         if (filter.isEmpty()) {
-            throw new SpringLangException("words cannt be empty");
+            throw new LangFrameworkException("words cannt be empty");
         }
 
         return filter;

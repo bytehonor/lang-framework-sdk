@@ -12,7 +12,7 @@ import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 public class QueryFilterColumnTest {
 
@@ -36,7 +36,7 @@ public class QueryFilterColumnTest {
 
     @Test
     public void of_shouldRejectLikeOnNonString() {
-        assertThrows(SpringLangException.class,
+        assertThrows(LangFrameworkException.class,
                 () -> QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE));
     }
 
@@ -44,7 +44,7 @@ public class QueryFilterColumnTest {
     public void of_shouldProvideClearMessageWhenLikeOnNonString() {
         try {
             QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE);
-        } catch (SpringLangException e) {
+        } catch (LangFrameworkException e) {
             assertNotNull(e.getMessage());
             assertTrue(e.getMessage().contains("LIKE operator only supports String type"));
             assertTrue(e.getMessage().contains("java.lang.Integer"));

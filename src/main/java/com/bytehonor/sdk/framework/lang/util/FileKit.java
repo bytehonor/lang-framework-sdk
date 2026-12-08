@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 
@@ -79,7 +79,7 @@ public final class FileKit {
         }
         File file = new File(dir);
         if (file == null || file.isDirectory() == false) {
-            throw new SpringLangException("not dir:" + dir);
+            throw new LangFrameworkException("not dir:" + dir);
         }
         File[] files = file.listFiles();
         int length = files.length;
@@ -151,7 +151,7 @@ public final class FileKit {
             raf.write(content.getBytes());// 写入txt文件
         } catch (Exception e) {
             LOG.error("write error, filePath:{}", filePath);
-            throw new SpringLangException("write error", e);
+            throw new LangFrameworkException("write error", e);
         } finally {
             if (raf != null) {
                 try {

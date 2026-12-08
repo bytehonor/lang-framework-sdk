@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.google.common.collect.Sets;
 
 public class WordFilterTest {
@@ -45,7 +45,7 @@ public class WordFilterTest {
 
     @Test
     public void test3() {
-        assertThrows(SpringLangException.class, () -> WordFilter.of("  ", ""));
+        assertThrows(LangFrameworkException.class, () -> WordFilter.of("  ", ""));
     }
 
     @Test

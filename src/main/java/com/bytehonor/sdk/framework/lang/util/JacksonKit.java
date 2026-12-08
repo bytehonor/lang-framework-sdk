@@ -6,7 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DeserializationFeature;
@@ -61,7 +61,7 @@ public final class JacksonKit {
             return mapper().readValue(json, valueType);
         } catch (Exception e) {
             LOG.error("error json:{}", cut(json));
-            throw new SpringLangException("readValue valueType error", e);
+            throw new LangFrameworkException("readValue valueType error", e);
         }
     }
 
@@ -82,7 +82,7 @@ public final class JacksonKit {
             return mapper().readValue(json, valueTypeRef);
         } catch (Exception e) {
             LOG.error("error json:{}", cut(json));
-            throw new SpringLangException("readValue valueTypeRef error", e);
+            throw new LangFrameworkException("readValue valueTypeRef error", e);
         }
     }
 
@@ -94,7 +94,7 @@ public final class JacksonKit {
         try {
             return mapper().writeValueAsString(value);
         } catch (Exception e) {
-            throw new SpringLangException("writeValueAsString error", e);
+            throw new LangFrameworkException("writeValueAsString error", e);
         }
     }
 
@@ -107,7 +107,7 @@ public final class JacksonKit {
             return mapper().readTree(json);
         } catch (Exception e) {
             LOG.error("error json:{}", cut(json));
-            throw new SpringLangException("readTree error", e);
+            throw new LangFrameworkException("readTree error", e);
         }
     }
 
@@ -148,7 +148,7 @@ public final class JacksonKit {
         Objects.requireNonNull(field, "field");
         JsonNode value = node.get(field);
         if (value == null) {
-            throw new SpringLangException("JsonNode null, field:" + field);
+            throw new LangFrameworkException("JsonNode null, field:" + field);
         }
         return value;
     }

@@ -7,7 +7,7 @@ import com.bytehonor.sdk.framework.lang.constant.BaseType;
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.field.FieldNameKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 /**
  * 单条查询过滤条件：列名（统一转下划线）、值、Java 类型标识与 {@link SqlOperator}。
@@ -56,7 +56,7 @@ public class QueryFilterColumn {
 
     private static void validateOperatorType(String key, String type, SqlOperator operator) {
         if (isLikeOperator(operator) && !BaseType.STRING.equals(type)) {
-            throw new SpringLangException(key + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + type);
+            throw new LangFrameworkException(key + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + type);
         }
     }
 

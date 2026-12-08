@@ -6,19 +6,19 @@ package com.bytehonor.sdk.framework.lang.exception;
  * @author lijianqiang
  *
  */
-public class SpringLangException extends RuntimeException {
+public class LangFrameworkException extends RuntimeException {
 
     private static final long serialVersionUID = 7031815564816223750L;
 
-    public SpringLangException() {
+    public LangFrameworkException() {
         super();
     }
 
-    public SpringLangException(String message) {
+    public LangFrameworkException(String message) {
         super(message);
     }
 
-    public SpringLangException(String message, Throwable cause) {
+    public LangFrameworkException(String message, Throwable cause) {
         super(message, cause);
     }
 }

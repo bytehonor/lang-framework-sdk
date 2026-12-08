@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**
@@ -80,12 +80,12 @@ public class TextRemover {
     public static String remove(String src, int begin, int end) {
         if (begin < 0 || end < 0 || begin > end) {
             LOG.error("src:{}, begin:{}, end:{}", src, begin, end);
-            throw new SpringLangException("begin end invalid");
+            throw new LangFrameworkException("begin end invalid");
         }
         int length = src.length();
         if (end > length) {
             LOG.error("src:{}, length:{}, begin:{}, end:{}", src, length, begin, end);
-            throw new SpringLangException("end exceed length");
+            throw new LangFrameworkException("end exceed length");
         }
         char[] target = new char[length * 2];
         int total = 0;

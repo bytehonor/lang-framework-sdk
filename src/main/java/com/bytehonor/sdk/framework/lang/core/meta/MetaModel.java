@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
 /**
  * 某类型的字段元信息集合（驼峰/下划线索引、按名查找等）。
@@ -74,7 +74,7 @@ public class MetaModel {
 
     public void check() {
         if (CollectionKit.isEmpty(fields)) {
-            throw new SpringLangException("no fields");
+            throw new LangFrameworkException("no fields");
         }
     }
 
