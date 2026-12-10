@@ -1,7 +1,8 @@
 .DS_Store
 .gradle
 /build/
-/bin
+/bin/*
+!/bin/naming-check.sh
 !gradle/wrapper/gradle-wrapper.jar
 
 ### STS ###

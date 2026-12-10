@@ -16,7 +16,7 @@ public class MetaField {
     /**
      * 如：update_at
      */
-    private String underline;
+    private String column;
 
     /**
      * java类型
@@ -25,7 +25,7 @@ public class MetaField {
 
     public MetaField() {
         this.camel = "";
-        this.underline = "";
+        this.column = "";
         this.type = "";
     }
 
@@ -37,12 +37,12 @@ public class MetaField {
         this.camel = camel;
     }
 
-    public String getUnderline() {
-        return underline;
+    public String getColumn() {
+        return column;
     }
 
-    public void setUnderline(String underline) {
-        this.underline = underline;
+    public void setColumn(String column) {
+        this.column = column;
     }
 
     public String getType() {

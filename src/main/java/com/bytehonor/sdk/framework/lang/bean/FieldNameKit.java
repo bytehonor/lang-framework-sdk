@@ -59,21 +59,21 @@ public class FieldNameKit {
     }
 
     /**
-     * 将驼峰形式 {@code column} 转为下划线形式；相同入参多次调用命中缓存。
+     * 将驼峰形式 {@code camel} 转为下划线列名；相同入参多次调用命中缓存。
      *
-     * @param column 非空字段名或列名片段
-     * @return 下划线风格字符串
+     * @param camel 非空字段名，驼峰形式
+     * @return 下划线风格的列名
      */
-    public static String underline(String column) {
-        Objects.requireNonNull(column, "column");
+    public static String toColumn(String camel) {
+        Objects.requireNonNull(camel, "camel");
 
-        String val = UNDERLINE_CACHE.get(column);
+        String val = UNDERLINE_CACHE.get(camel);
         if (StringKit.isEmpty(val) == false) {
             return val;
         }
 
-        val = StringKit.camelToUnderline(column);
-        UNDERLINE_CACHE.put(column, val);
+        val = StringKit.camelToUnderline(camel);
+        UNDERLINE_CACHE.put(camel, val);
         return val;
     }
 }

@@ -44,7 +44,7 @@ public class MetaParser {
 
             MetaField metaField = new MetaField();
             metaField.setCamel(camel);
-            metaField.setUnderline(FieldNameKit.underline(camel));
+            metaField.setColumn(FieldNameKit.toColumn(camel));
             metaField.setType(field.getType().getName());
             model.add(metaField);
         }

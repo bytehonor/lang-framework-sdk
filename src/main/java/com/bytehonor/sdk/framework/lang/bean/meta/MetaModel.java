@@ -62,14 +62,14 @@ public class MetaModel {
 
         fields.add(field);
         camels.add(field.getCamel());
-        underlines.add(field.getUnderline());
+        underlines.add(field.getColumn());
 
         if (map.containsKey(field.getCamel()) == false) {
             map.put(field.getCamel(), field);
         }
 
-        if (map.containsKey(field.getUnderline()) == false) {
-            map.put(field.getUnderline(), field);
+        if (map.containsKey(field.getColumn()) == false) {
+            map.put(field.getColumn(), field);
         }
     }
 
@@ -79,23 +79,35 @@ public class MetaModel {
         }
     }
 
-    public boolean hasCamel(String field) {
-        Objects.requireNonNull(field, "field");
-        return camels.contains(field);
+    public boolean hasCamel(String camel) {
+        Objects.requireNonNull(camel, "camel");
+        return camels.contains(camel);
     }
 
-    public boolean hasUnderline(String field) {
-        Objects.requireNonNull(field, "field");
-        return underlines.contains(field);
+    public boolean hasColumn(String column) {
+        Objects.requireNonNull(column, "column");
+        return underlines.contains(column);
     }
 
-    public boolean contains(String field) {
-        Objects.requireNonNull(field, "field");
-        return hasCamel(field) || hasUnderline(field);
+    /**
+     * 判断实体是否包含该成员，驼峰或下划线形式均可。
+     *
+     * @param camelOrColumn 驼峰属性名或下划线列名
+     * @return true 表示存在
+     */
+    public boolean contains(String camelOrColumn) {
+        Objects.requireNonNull(camelOrColumn, "camelOrColumn");
+        return hasCamel(camelOrColumn) || hasColumn(camelOrColumn);
     }
 
-    public MetaField getIfPresent(String field) {
-        Objects.requireNonNull(field, "field");
-        return map.get(field);
+    /**
+     * 按成员名取元数据，驼峰或下划线形式均可。
+     *
+     * @param camelOrColumn 驼峰属性名或下划线列名
+     * @return 元数据，不存在时返回 null
+     */
+    public MetaField getIfPresent(String camelOrColumn) {
+        Objects.requireNonNull(camelOrColumn, "camelOrColumn");
+        return map.get(camelOrColumn);
     }
 }

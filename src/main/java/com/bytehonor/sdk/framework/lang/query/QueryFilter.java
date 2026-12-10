@@ -46,7 +46,7 @@ public final class QueryFilter {
     private final ValueOperator operator;
 
     private QueryFilter(String column, Object value, ValueKind kind, ValueOperator operator) {
-        this.column = FieldNameKit.underline(column);
+        this.column = FieldNameKit.toColumn(column);
         this.value = value;
         this.kind = kind;
         this.operator = operator;
