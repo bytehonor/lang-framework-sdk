@@ -11,8 +11,8 @@ import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 
 public class QueryFilterTest {
 

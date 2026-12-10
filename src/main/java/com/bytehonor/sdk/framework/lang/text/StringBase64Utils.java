@@ -3,10 +3,9 @@ package com.bytehonor.sdk.framework.lang.text;
 import java.util.Base64;
 import java.util.Base64.Decoder;
 import java.util.Base64.Encoder;
+import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-
-import java.util.Objects;
 
 /**
  * 基于 JDK {@link Base64} URL 安全编解码的字符串工具（{@link #encodeSafe(String)} 将填充符 {@code =} 替换为 {@code ~}）。

@@ -125,15 +125,16 @@ com.bytehonor.sdk.framework.lang.query
 > B1 带来一条新约束：**实体字段类型必须落在 `ValueKind` 的 5 种之内**，否则 `MetaParser` 解析即抛 `IllegalArgumentException`。
 > 新增 `BigDecimal` / `Date` / `byte[]` 等字段前，必须先扩展 `ValueKind`。
 
-### C 批 · 残留与拼写
+### C 批 · 残留与拼写（已于 0.8.4 完成）
 
-| 条目 | 内容 |
-|---|---|
-| C1 | `QueryCondition.countRequired()` → `isCounted()` |
-| C2 | `ResponseConvertor` / `ErrorConvertor` → `Converter` |
-| C3 | `RequestGetter` 只剩三个逗号切分方法、业务零调用 → 删除或并入 `TextSpliter` |
-| C5 | `ValueKind.ofName(String)` 已无调用方（类型单轨后所有入口都是 `ValueKind` 本身） |
-| C4 | `ValueOperator.opt()` 返回 SQL 文本 → 移到 jdbc 侧映射 |
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| C1 | `QueryCondition.countRequired()` → `isCounted()` | 完成 |
+| C2 | `ResponseConvertor` / `ErrorConvertor` → `Converter` | 完成 |
+| C3 | `RequestGetter` 业务零调用 → 删除 | 完成 |
+| C4 | `ValueOperator.opt()` → jdbc 侧 `OperatorSql` 映射 | 完成 |
+| C5 | 删除 `ValueKind.ofName(String)`，关闭「字符串类型名 → 枚举」的后门 | 完成 |
+| C6 | 删除 `RequestParser.counted(request)`（零调用，且默认值与 `pager()` 相反的第二个入口） | 完成 |
 
 ### D 批 · 结构优化
 
@@ -149,7 +150,7 @@ com.bytehonor.sdk.framework.lang.query
 bin/naming-check.sh
 ```
 
-- R1 / R2 违规 → 退出码 1（必须修）
-- R3 / `Convertor` 拼写 → 仅告警（B / C 批处理）
+- R1 / R2 / R3 / R4 违规 → 退出码 1（必须修）
+- A / B / C 批已完成，四条规则均已转为强制；D 批（结构拆分）不走脚本
 
 规则能被执行，才叫标准。

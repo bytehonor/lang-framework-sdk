@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
-import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**

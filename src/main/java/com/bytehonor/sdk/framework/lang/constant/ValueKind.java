@@ -80,35 +80,6 @@ public enum ValueKind {
     }
 
     /**
-     * 按 Java 类型全限定名（或基本类型名）转值类型，供反射拿到的 {@code field.getType().getName()} 使用。
-     *
-     * @param typeName 类型名，如 {@code java.lang.Long}、{@code int}
-     * @return 值类型
-     */
-    public static ValueKind ofName(String typeName) {
-        Objects.requireNonNull(typeName, "typeName");
-
-        switch (typeName) {
-            case "java.lang.String":
-                return STRING;
-            case "java.lang.Long":
-            case "long":
-                return LONG;
-            case "java.lang.Integer":
-            case "int":
-                return INTEGER;
-            case "java.lang.Boolean":
-            case "boolean":
-                return BOOLEAN;
-            case "java.lang.Double":
-            case "double":
-                return DOUBLE;
-            default:
-                throw new IllegalArgumentException("unsupported value type: " + typeName);
-        }
-    }
-
-    /**
      * 字符串转真值，空字符按原文返回（是否采纳由调用方判断）。
      *
      * @param raw 原始字符串

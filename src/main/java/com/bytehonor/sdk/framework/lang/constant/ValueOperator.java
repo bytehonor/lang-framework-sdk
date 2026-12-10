@@ -23,31 +23,31 @@ import java.util.Map;
  */
 public enum ValueOperator {
 
-    EQ("eq", "="),
+    EQ("eq"),
 
-    NEQ("neq", "!="),
+    NEQ("neq"),
 
-    GT("gt", ">"),
+    GT("gt"),
 
-    EGT("egt", ">="),
+    EGT("egt"),
 
-    LT("lt", "<"),
+    LT("lt"),
 
-    ELT("elt", "<="),
+    ELT("elt"),
 
-    LIKE("like", "LIKE"),
+    LIKE("like"),
 
-    LIKE_LEFT("like_left", "LIKE"),
+    LIKE_LEFT("like_left"),
 
-    LIKE_RIGHT("like_right", "LIKE"),
+    LIKE_RIGHT("like_right"),
 
-    BETWEEN("between", "BETWEEN"),
+    BETWEEN("between"),
 
-    IN("in", "IN"),
+    IN("in"),
 
-    ASC("asc", "ASC"),
+    ASC("asc"),
 
-    DESC("desc", "DESC"),
+    DESC("desc"),
 
     ;
 
@@ -72,11 +72,8 @@ public enum ValueOperator {
 
     private final String code;
 
-    private final String opt;
-
-    private ValueOperator(String code, String opt) {
+    private ValueOperator(String code) {
         this.code = code;
-        this.opt = opt;
     }
 
     /**
@@ -103,10 +100,6 @@ public enum ValueOperator {
 
     public String code() {
         return code;
-    }
-
-    public String opt() {
-        return opt;
     }
 
     /**

@@ -14,8 +14,8 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
-import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 
 /**
@@ -280,7 +280,7 @@ public final class QueryCondition {
         return this;
     }
 
-    public boolean countRequired() {
+    public boolean isCounted() {
         return this.pager.isCounted();
     }
 
