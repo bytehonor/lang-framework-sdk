@@ -153,12 +153,17 @@ com.bytehonor.sdk.framework.lang.query
 | C5 | 删除 `ValueKind.ofName(String)`，关闭「字符串类型名 → 枚举」的后门 | 完成 |
 | C6 | 删除 `RequestParser.counted(request)`（零调用，且默认值与 `pager()` 相反的第二个入口） | 完成 |
 
-### D 批 · 结构优化
+### D 批 · 结构优化（D1 已于 server 2.6.0 完成）
 
-| 条目 | 内容 |
-|---|---|
-| D1 | `RequestParser` 401 行 / 26 方法 → 拆 `RequestParams` / `RequestPager` / `RequestFilters` / `RequestSorts` |
-| D2 | `ValueOperator.ASC` / `DESC` 已无引用，与 `HttpConstants.SORT_ASC` 语义重复 → 剥离排序方向，让枚举只表示「怎么比较」 |
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| D1 | `RequestParser` 401 行 / 26 方法 → 拆 `RequestGetter` / `RequestPager` / `RequestFilters` / `RequestSorts`，门面只留 3 个方法 | 完成 |
+| D2 | `ValueOperator.ASC` / `DESC` 已无引用，与 `HttpConstants.SORT_ASC` 语义重复 → 剥离排序方向 | 待办 |
+| D3 | `HttpConstants.ORDER_KEY` / `ORDER_DEF` 零引用（0.8.5 已固化在 jar 内） | 待办 |
+
+> 拆后 `web.request` 共 8 个类，按「取值 → 解析 → 装配」单向依赖：
+> `RequestParser` → `RequestGetter.map()` → `RequestPager` / `RequestFilters` / `RequestSorts`。
+> 其中 `RequestPager` 解析请求分页参数，`QueryPager`（lang）承载分页值，两者不可混用。
 
 ### 升级 0.8.5 时业务仓需要跟随的破坏点
 
@@ -176,7 +181,7 @@ com.bytehonor.sdk.framework.lang.query
 bin/naming-check.sh
 ```
 
-- R1 / R2 / R3 / R4 违规 → 退出码 1（必须修）
-- A / B / C 批已完成，四条规则均已转为强制；D 批（结构拆分）不走脚本
+- R1–R5 任一违规 → 退出码 1（必须修）
+- A / B / C 批已完成，R1–R5 五条规则均已转为强制；D 批（结构拆分）不走脚本
 
 规则能被执行，才叫标准。
