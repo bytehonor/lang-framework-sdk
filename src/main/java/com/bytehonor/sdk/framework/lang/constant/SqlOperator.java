@@ -79,19 +79,26 @@ public enum SqlOperator {
         this.opt = opt;
     }
 
+    /**
+     * 按 key 查操作符。
+     * <p>
+     * 查不到返回 {@code null}，由调用方决定报错还是丢弃；本方法不做「兜底成 EQ」的静默降级——
+     * 那会让拼错的操作符（如 {@code age__eqt}）变成等值查询而不报任何错。
+     * </p>
+     *
+     * @param key 操作符 key，大小写不敏感
+     * @return 操作符，未登记时返回 null
+     */
     public static SqlOperator keyOf(String key) {
-        SqlOperator item = BY_KEY.get(realKey(key));
-        if (item == null) {
-            return EQ;
+        if (key == null) {
+            return null;
         }
-        return item;
+        return BY_KEY.get(realKey(key));
     }
 
     private static String realKey(String key) {
-        if (key == null) {
-            throw new IllegalArgumentException("key is null");
-        }
-        return MAPPING.getOrDefault(key, key);
+        String lower = key.toLowerCase();
+        return MAPPING.getOrDefault(lower, lower);
     }
 
     public String key() {
