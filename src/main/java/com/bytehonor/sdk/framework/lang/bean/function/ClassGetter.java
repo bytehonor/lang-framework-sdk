@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.bean;
+package com.bytehonor.sdk.framework.lang.bean.function;
 
 import java.io.Serializable;
 import java.util.function.Function;

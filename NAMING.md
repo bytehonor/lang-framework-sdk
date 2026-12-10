@@ -114,13 +114,16 @@ com.bytehonor.sdk.framework.lang.query
 | A8 | `filter(QueryFilter column)` / `order(QueryOrder column)` 参数名 | lang `QueryCondition` |
 | A9 | `MetaModel.hasCamel/hasUnderline/contains/getIfPresent` 参数名 | lang `MetaModel` |
 
-### B 批 · 类型归位（含小重构）
+### B 批 · 类型归位（已于 0.8.2 完成）
 
-| 条目 | 内容 |
-|---|---|
-| B1 | `MetaField.type` / `MetaTableField.type` / `FieldAccessor.type` 改为直接持 `ValueKind` |
-| B2 | `ValueKind.key()` / `ValueOperator.key()/keyOf()` → `code()/codeOf()` |
-| B3 | `MetaModel` 的 `underlines` 集合改名 `columns` |
+| 条目 | 内容 | 状态 |
+|---|---|---|
+| B1 | `MetaField` / `MetaTableField` / `FieldAccessor` 直接持 `ValueKind` | 完成 |
+| B2 | `ValueKind.key()` / `ValueOperator.key()/keyOf()` → `code()/codeOf()` | 完成 |
+| B3 | `MetaModel` / `MetaTable` / `MetaTableLeftJoin` 的 `underlines` → `columns` | 完成 |
+
+> B1 带来一条新约束：**实体字段类型必须落在 `ValueKind` 的 5 种之内**，否则 `MetaParser` 解析即抛 `IllegalArgumentException`。
+> 新增 `BigDecimal` / `Date` / `byte[]` 等字段前，必须先扩展 `ValueKind`。
 
 ### C 批 · 残留与拼写
 
@@ -129,6 +132,7 @@ com.bytehonor.sdk.framework.lang.query
 | C1 | `QueryCondition.countRequired()` → `isCounted()` |
 | C2 | `ResponseConvertor` / `ErrorConvertor` → `Converter` |
 | C3 | `RequestGetter` 只剩三个逗号切分方法、业务零调用 → 删除或并入 `TextSpliter` |
+| C5 | `ValueKind.ofName(String)` 已无调用方（类型单轨后所有入口都是 `ValueKind` 本身） |
 | C4 | `ValueOperator.opt()` 返回 SQL 文本 → 移到 jdbc 侧映射 |
 
 ### D 批 · 结构优化

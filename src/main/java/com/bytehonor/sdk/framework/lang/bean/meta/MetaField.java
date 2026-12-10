@@ -1,7 +1,9 @@
 package com.bytehonor.sdk.framework.lang.bean.meta;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+
 /**
- * 描述单个 Java Bean 字段的驼峰名、下划线名与类型全限定名。
+ * 描述单个 Java Bean 字段的驼峰名、列名与值类型。
  *
  * @author lijianqiang
  *
@@ -19,14 +21,14 @@ public class MetaField {
     private String column;
 
     /**
-     * java类型
+     * 值类型
      */
-    private String type;
+    private ValueKind kind;
 
     public MetaField() {
         this.camel = "";
         this.column = "";
-        this.type = "";
+        this.kind = null;
     }
 
     public String getCamel() {
@@ -45,12 +47,12 @@ public class MetaField {
         this.column = column;
     }
 
-    public String getType() {
-        return type;
+    public ValueKind getKind() {
+        return kind;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setKind(ValueKind kind) {
+        this.kind = kind;
     }
 
 }

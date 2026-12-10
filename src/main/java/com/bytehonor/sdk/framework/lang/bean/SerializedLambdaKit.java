@@ -7,6 +7,9 @@ import java.lang.reflect.Method;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.function.ClassSetter;
+
 /**
  * {@link SerializedLambda}工具类
  *

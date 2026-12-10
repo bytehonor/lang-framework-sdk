@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
 
 /**
@@ -45,7 +46,7 @@ public class MetaParser {
             MetaField metaField = new MetaField();
             metaField.setCamel(camel);
             metaField.setColumn(FieldNameKit.toColumn(camel));
-            metaField.setType(field.getType().getName());
+            metaField.setKind(ValueKind.of(field.getType()));
             model.add(metaField);
         }
 

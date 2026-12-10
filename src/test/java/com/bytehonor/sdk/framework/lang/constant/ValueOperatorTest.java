@@ -11,7 +11,7 @@ public class ValueOperatorTest {
     @Test
     public void test() {
         for (ValueOperator item : ValueOperator.values()) {
-            LOG.info("key:{}, name:{}, to:{}", item.key(), item.name(), item);
+            LOG.info("key:{}, name:{}, to:{}", item.code(), item.name(), item);
         }
 
     }

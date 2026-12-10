@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
+
 public class ClassGetterTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(ClassGetterTest.class);

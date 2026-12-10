@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.bean.Getters;
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
@@ -309,7 +309,7 @@ public final class QueryCondition {
     }
 
     public <T> String getStringEq(GetString<T> getter) {
-        return getString(getter, ValueOperator.EQ.key());
+        return getString(getter, ValueOperator.EQ.code());
     }
 
     public static <T> String columnOf(ClassGetter<T, ?> getter) {

@@ -51,58 +51,58 @@ public enum ValueOperator {
 
     ;
 
-    private static final Map<String, ValueOperator> BY_KEY;
+    private static final Map<String, ValueOperator> BY_CODE;
 
     private static final Map<String, String> MAPPING;
 
     static {
         Map<String, ValueOperator> m = new HashMap<String, ValueOperator>();
         for (ValueOperator v : values()) {
-            ValueOperator prev = m.putIfAbsent(v.key, v);
+            ValueOperator prev = m.putIfAbsent(v.code, v);
             if (prev != null) {
-                throw new IllegalStateException("duplicate key: " + v.key);
+                throw new IllegalStateException("duplicate code: " + v.code);
             }
         }
-        BY_KEY = Collections.unmodifiableMap(m);
+        BY_CODE = Collections.unmodifiableMap(m);
 
         MAPPING = new HashMap<String, String>();
-        MAPPING.put("gte", EGT.key);
-        MAPPING.put("lte", ELT.key);
+        MAPPING.put("gte", EGT.code);
+        MAPPING.put("lte", ELT.code);
     }
 
-    private final String key;
+    private final String code;
 
     private final String opt;
 
-    private ValueOperator(String key, String opt) {
-        this.key = key;
+    private ValueOperator(String code, String opt) {
+        this.code = code;
         this.opt = opt;
     }
 
     /**
-     * 按 key 查操作符。
+     * 按 code 查操作符。
      * <p>
      * 查不到返回 {@code null}，由调用方决定报错还是丢弃；本方法不做「兜底成 EQ」的静默降级——
      * 那会让拼错的操作符（如 {@code age__eqt}）变成等值查询而不报任何错。
      * </p>
      *
-     * @param key 操作符 key，大小写不敏感
+     * @param code 操作符 code，大小写不敏感
      * @return 操作符，未登记时返回 null
      */
-    public static ValueOperator keyOf(String key) {
-        if (key == null) {
+    public static ValueOperator codeOf(String code) {
+        if (code == null) {
             return null;
         }
-        return BY_KEY.get(realKey(key));
+        return BY_CODE.get(realCode(code));
     }
 
-    private static String realKey(String key) {
-        String lower = key.toLowerCase();
+    private static String realCode(String code) {
+        String lower = code.toLowerCase();
         return MAPPING.getOrDefault(lower, lower);
     }
 
-    public String key() {
-        return key;
+    public String code() {
+        return code;
     }
 
     public String opt() {
@@ -114,6 +114,6 @@ public enum ValueOperator {
      */
     @Override
     public String toString() {
-        return name() + "(" + key + ")";
+        return name() + "(" + code + ")";
     }
 }

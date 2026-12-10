@@ -71,7 +71,7 @@ public final class QueryFilter {
         Objects.requireNonNull(operator, "operator");
 
         if (isLikeOperator(operator) && ValueKind.STRING.equals(kind) == false) {
-            throw new IllegalArgumentException(column + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + kind.key());
+            throw new IllegalArgumentException(column + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + kind.code());
         }
         return new QueryFilter(column, value, kind, operator);
     }
@@ -249,6 +249,6 @@ public final class QueryFilter {
     }
 
     public String unique() {
-        return QueryFilterSet.unique(column, operator.key());
+        return QueryFilterSet.unique(column, operator.code());
     }
 }

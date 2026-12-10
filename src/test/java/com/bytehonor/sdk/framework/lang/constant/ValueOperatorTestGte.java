@@ -8,8 +8,8 @@ public class ValueOperatorTestGte {
 
     @Test
     public void test() {
-        assertTrue(ValueOperator.EGT == ValueOperator.keyOf("gte"));
-        assertTrue(ValueOperator.ELT == ValueOperator.keyOf("lte"));
+        assertTrue(ValueOperator.EGT == ValueOperator.codeOf("gte"));
+        assertTrue(ValueOperator.ELT == ValueOperator.codeOf("lte"));
     }
 
 }

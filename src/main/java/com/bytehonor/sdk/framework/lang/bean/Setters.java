@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.framework.lang.bean;
 
+import com.bytehonor.sdk.framework.lang.bean.function.ClassSetter;
 import com.bytehonor.sdk.framework.lang.bean.function.ConsumeBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.ConsumeDouble;
 import com.bytehonor.sdk.framework.lang.bean.function.ConsumeInteger;

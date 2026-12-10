@@ -63,11 +63,11 @@ else
   echo "OK"
 fi
 
-section "R3 type 不得承载类型名（B 批待修，仅告警）"
+section "R3 type 不得承载类型名"
 HITS="$(scan 'private String type;\|public String getType()')"
 if [ -n "$HITS" ]; then
   echo "$HITS"
-  warn "存在 String type / getType()，B 批改为 ValueKind"
+  fail "存在 String type / getType()，应改为 ValueKind"
 else
   echo "OK"
 fi

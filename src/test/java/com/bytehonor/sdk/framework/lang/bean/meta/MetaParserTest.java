@@ -16,7 +16,7 @@ public class MetaParserTest {
         LOG.info("name:{}", model.getName());
         List<MetaField> fields = model.getFields();
         for (MetaField field : fields) {
-            LOG.info("camel:{}, column:{}, type:{}", field.getCamel(), field.getColumn(), field.getType());
+            LOG.info("camel:{}, column:{}, kind:{}", field.getCamel(), field.getColumn(), field.getKind());
         }
     }
 

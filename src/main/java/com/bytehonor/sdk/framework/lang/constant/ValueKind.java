@@ -141,9 +141,9 @@ public enum ValueKind {
     }
 
     /**
-     * 小写键名，用于日志与错误信息。
+     * 小写 code，用于日志与错误信息。
      */
-    public String key() {
+    public String code() {
         return name().toLowerCase();
     }
 }

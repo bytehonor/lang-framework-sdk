@@ -25,7 +25,7 @@ public class MetaModel {
 
     private final Set<String> camels;
 
-    private final Set<String> underlines;
+    private final Set<String> columns;
 
     private final Map<String, MetaField> map;
 
@@ -33,7 +33,7 @@ public class MetaModel {
         this.name = "";
         this.fields = new ArrayList<MetaField>();
         this.camels = new HashSet<String>();
-        this.underlines = new HashSet<String>();
+        this.columns = new HashSet<String>();
         this.map = new HashMap<String, MetaField>();
     }
 
@@ -53,8 +53,8 @@ public class MetaModel {
         return camels;
     }
 
-    public Set<String> getUnderlines() {
-        return underlines;
+    public Set<String> getColumns() {
+        return columns;
     }
 
     public void add(MetaField field) {
@@ -62,7 +62,7 @@ public class MetaModel {
 
         fields.add(field);
         camels.add(field.getCamel());
-        underlines.add(field.getColumn());
+        columns.add(field.getColumn());
 
         if (map.containsKey(field.getCamel()) == false) {
             map.put(field.getCamel(), field);
@@ -86,7 +86,7 @@ public class MetaModel {
 
     public boolean hasColumn(String column) {
         Objects.requireNonNull(column, "column");
-        return underlines.contains(column);
+        return columns.contains(column);
     }
 
     /**

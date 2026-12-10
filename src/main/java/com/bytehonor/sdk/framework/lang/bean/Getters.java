@@ -2,6 +2,7 @@ package com.bytehonor.sdk.framework.lang.bean;
 
 import java.util.Objects;
 
+import com.bytehonor.sdk.framework.lang.bean.function.ClassGetter;
 import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
