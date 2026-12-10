@@ -24,13 +24,9 @@ public class MetaField {
     private String type;
 
     public MetaField() {
-        this("", "", "");
-    }
-
-    public MetaField(String camel, String underline, String type) {
-        this.camel = camel;
-        this.underline = underline;
-        this.type = type;
+        this.camel = "";
+        this.underline = "";
+        this.type = "";
     }
 
     public String getCamel() {
