@@ -19,7 +19,7 @@ import com.bytehonor.sdk.framework.lang.bean.function.SetString;
 public class Setters {
 
     public static <T> String field(ClassSetter<T, ?> setter) {
-        return SerializedLambdaKit.getFieldName(setter);
+        return SerializedLambdaKit.fieldName(setter);
     }
 
     public static <T> void set(SetString<T> setter, T model, String val) {

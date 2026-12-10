@@ -12,7 +12,7 @@ public class SerializedLambdaKitTest {
 
     @Test
     public void test() {
-        String name = SerializedLambdaKit.getFieldName(Student::getUpdateAt);
+        String name = SerializedLambdaKit.fieldName(Student::getUpdateAt);
         LOG.info("test:{}", name);
 
         assertTrue("updateAt".equals(name), "test");
@@ -20,7 +20,7 @@ public class SerializedLambdaKitTest {
 
     @Test
     public void test2() {
-        String name = SerializedLambdaKit.getFieldName(Student::isVeryRich);
+        String name = SerializedLambdaKit.fieldName(Student::isVeryRich);
         LOG.info("test2:{}", name);
 
         assertTrue("veryRich".equals(name), "test2");

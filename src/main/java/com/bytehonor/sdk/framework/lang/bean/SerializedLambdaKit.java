@@ -19,14 +19,14 @@ public class SerializedLambdaKit {
     /**
      * 获取字段名称
      */
-    public static <T> String getFieldName(ClassSetter<T, ?> classSetter) {
+    public static <T> String fieldName(ClassSetter<T, ?> classSetter) {
         return getFieldName(getSerializedLambda(classSetter));
     }
 
     /**
      * 获取字段名称
      */
-    public static <T> String getFieldName(ClassGetter<T, ?> ClassGetter) {
+    public static <T> String fieldName(ClassGetter<T, ?> ClassGetter) {
         return getFieldName(getSerializedLambda(ClassGetter));
     }
 
@@ -40,7 +40,7 @@ public class SerializedLambdaKit {
      */
     private static String getFieldName(SerializedLambda serializedLambda) {
         String implMethodName = getImplMethodName(serializedLambda);
-        return FieldNameParser.parseFieldName(implMethodName);
+        return FieldNameKit.parseFieldName(implMethodName);
     }
 
     /**

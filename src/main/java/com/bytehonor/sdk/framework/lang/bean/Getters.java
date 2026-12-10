@@ -30,7 +30,7 @@ public class Getters {
     public static <T> String field(ClassGetter<T, ?> getter) {
         Objects.requireNonNull(getter, "getter");
 
-        return SerializedLambdaKit.getFieldName(getter);
+        return SerializedLambdaKit.fieldName(getter);
     }
 
     public static <T> String get(GetString<T> getter, T model) {

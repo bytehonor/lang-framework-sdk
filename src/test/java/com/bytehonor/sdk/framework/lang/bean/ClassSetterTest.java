@@ -41,11 +41,11 @@ public class ClassSetterTest {
 
         ClassSetter<Student, Long> setter2 = Student::setCreateAt;
         setter2.accept(student, 555L);
-        LOG.info("{}:{}", SerializedLambdaKit.getFieldName(setter2), student.getCreateAt());
+        LOG.info("{}:{}", SerializedLambdaKit.fieldName(setter2), student.getCreateAt());
 
         SetString<Student> setter3 = Student::setNickname;
         setter3.accept(student, "testsetNickname");
-        LOG.info("{}:{}", SerializedLambdaKit.getFieldName(setter3), student.getNickname());
+        LOG.info("{}:{}", SerializedLambdaKit.fieldName(setter3), student.getNickname());
 
         List<ClassSetter<Student, ?>> setters = new ArrayList<ClassSetter<Student, ?>>();
         setters.add(setter2);
@@ -53,7 +53,7 @@ public class ClassSetterTest {
         setters.add((ClassSetter<Student, Integer>) Student::setAge);
         setters.add((ClassSetter<Student, String>) Student::setNickname);
         for (ClassSetter<Student, ?> st : setters) {
-            LOG.info("name:{}", SerializedLambdaKit.getFieldName(st));
+            LOG.info("name:{}", SerializedLambdaKit.fieldName(st));
         }
 
         LOG.info("test {}, {}", student.getAge(), student.getCreateAt());
