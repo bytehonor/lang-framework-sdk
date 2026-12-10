@@ -14,36 +14,36 @@ import org.junit.jupiter.api.Test;
 import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 
-public class ColumnFilterTest {
+public class QueryFilterTest {
 
     @Test
     public void of_shouldRejectNullColumn() {
         assertThrows(NullPointerException.class,
-                () -> ColumnFilter.of(null, "v", ValueKind.STRING, ValueOperator.EQ));
+                () -> QueryFilter.of(null, "v", ValueKind.STRING, ValueOperator.EQ));
     }
 
     @Test
     public void of_shouldRejectNullKind() {
         assertThrows(NullPointerException.class,
-                () -> ColumnFilter.of("name", "v", null, ValueOperator.EQ));
+                () -> QueryFilter.of("name", "v", null, ValueOperator.EQ));
     }
 
     @Test
     public void of_shouldRejectNullOperator() {
         assertThrows(NullPointerException.class,
-                () -> ColumnFilter.of("name", "v", ValueKind.STRING, null));
+                () -> QueryFilter.of("name", "v", ValueKind.STRING, null));
     }
 
     @Test
     public void of_shouldRejectLikeOnNonString() {
         assertThrows(IllegalArgumentException.class,
-                () -> ColumnFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE));
+                () -> QueryFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE));
     }
 
     @Test
     public void of_shouldProvideClearMessageWhenLikeOnNonString() {
         try {
-            ColumnFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE);
+            QueryFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE);
         } catch (IllegalArgumentException e) {
             assertNotNull(e.getMessage());
             assertTrue(e.getMessage().contains("LIKE operator only supports String type"));
@@ -54,16 +54,16 @@ public class ColumnFilterTest {
     }
 
     @Test
-    public void unique_shouldMatchQueryHelper() {
-        assertEquals(QueryHelper.unique("name", "eq"), QueryHelper.unique("name", "eq"));
+    public void unique_shouldBeStable() {
+        assertEquals(QueryFilterSet.unique("name", "eq"), QueryFilterSet.unique("name", "eq"));
     }
 
     @Test
     public void accept_shouldRejectEmptyInCollection() {
-        ColumnFilter empty = ColumnFilter.inValues("ids", Collections.emptyList(), ValueKind.STRING);
-        ColumnFilter nonEmpty = ColumnFilter.inValues("ids", Arrays.asList("1"), ValueKind.STRING);
+        QueryFilter empty = QueryFilter.inValues("ids", Collections.emptyList(), ValueKind.STRING);
+        QueryFilter nonEmpty = QueryFilter.inValues("ids", Arrays.asList("1"), ValueKind.STRING);
 
-        assertFalse(ColumnFilter.accept(empty));
-        assertTrue(ColumnFilter.accept(nonEmpty));
+        assertFalse(QueryFilter.accept(empty));
+        assertTrue(QueryFilter.accept(nonEmpty));
     }
 }

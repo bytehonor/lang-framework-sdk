@@ -8,33 +8,33 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
- * 排序项集合，按添加顺序保存 {@link ColumnOrder}。
+ * 排序项集合，按添加顺序保存 {@link QueryOrder}。
  *
  * @author lijianqiang
  */
-public final class OrderSet {
+public final class QueryOrderSet {
 
-    private final List<ColumnOrder> orders;
+    private final List<QueryOrder> orders;
 
-    public OrderSet() {
-        this.orders = new ArrayList<ColumnOrder>();
+    public QueryOrderSet() {
+        this.orders = new ArrayList<QueryOrder>();
     }
 
-    public static OrderSet plain() {
-        return new OrderSet();
+    public static QueryOrderSet plain() {
+        return new QueryOrderSet();
     }
 
-    public OrderSet desc(String column) {
+    public QueryOrderSet desc(String column) {
         Objects.requireNonNull(column, "column");
-        return with(ColumnOrder.desc(column));
+        return with(QueryOrder.desc(column));
     }
 
-    public OrderSet asc(String column) {
+    public QueryOrderSet asc(String column) {
         Objects.requireNonNull(column, "column");
-        return with(ColumnOrder.asc(column));
+        return with(QueryOrder.asc(column));
     }
 
-    public OrderSet with(ColumnOrder order) {
+    public QueryOrderSet with(QueryOrder order) {
         if (order == null) {
             return this;
         }
@@ -45,7 +45,7 @@ public final class OrderSet {
         return this;
     }
 
-    public List<ColumnOrder> getOrders() {
+    public List<QueryOrder> getOrders() {
         return orders;
     }
 

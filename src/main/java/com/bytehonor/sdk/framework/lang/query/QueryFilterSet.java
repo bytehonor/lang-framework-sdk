@@ -12,38 +12,38 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
- * 过滤项集合：维护有效 {@link ColumnFilter} 列表、已出现列名与「列名-操作符」唯一索引。
+ * 过滤项集合：维护有效 {@link QueryFilter} 列表、已出现列名与「列名-操作符」唯一索引。
  * <p>
- * 与 {@link ColumnFilter} 分工：本类回答「有哪些过滤项」，单个过滤项回答「哪一列、什么操作符、什么值」。
- * 不变量：进入集合的过滤项必须通过 {@link ColumnFilter#accept(ColumnFilter)}，因此集合内不存在空列或空值项。
+ * 与 {@link QueryFilter} 分工：本类回答「有哪些过滤项」，单个过滤项回答「哪一列、什么操作符、什么值」。
+ * 不变量：进入集合的过滤项必须通过 {@link QueryFilter#accept(QueryFilter)}，因此集合内不存在空列或空值项。
  * </p>
  *
  * @author lijianqiang
  */
-public final class FilterSet {
+public final class QueryFilterSet {
 
     private final Set<String> columns;
 
-    private final List<ColumnFilter> filters;
+    private final List<QueryFilter> filters;
 
-    private final Map<String, ColumnFilter> uniqueFilters;
+    private final Map<String, QueryFilter> uniqueFilters;
 
-    private FilterSet() {
+    private QueryFilterSet() {
         this.columns = new HashSet<String>();
-        this.filters = new ArrayList<ColumnFilter>();
-        this.uniqueFilters = new HashMap<String, ColumnFilter>();
+        this.filters = new ArrayList<QueryFilter>();
+        this.uniqueFilters = new HashMap<String, QueryFilter>();
     }
 
-    public static FilterSet plain() {
-        return new FilterSet();
+    public static QueryFilterSet plain() {
+        return new QueryFilterSet();
     }
 
-    public List<ColumnFilter> getFilters() {
+    public List<QueryFilter> getFilters() {
         return filters;
     }
 
-    public FilterSet with(ColumnFilter filter) {
-        if (ColumnFilter.accept(filter)) {
+    public QueryFilterSet with(QueryFilter filter) {
+        if (QueryFilter.accept(filter)) {
             this.columns.add(filter.getColumn());
             this.filters.add(filter);
             this.uniqueFilters.putIfAbsent(filter.unique(), filter);
@@ -73,10 +73,21 @@ public final class FilterSet {
         if (!contains(column) || StringKit.isEmpty(operator)) {
             return "";
         }
-        ColumnFilter filter = uniqueFilters.get(QueryHelper.unique(column, operator));
+        QueryFilter filter = uniqueFilters.get(unique(column, operator));
         if (filter == null || filter.getValue() == null) {
             return "";
         }
         return Objects.toString(filter.getValue(), "");
+    }
+
+    /**
+     * 生成「列名-操作符」唯一键，供同一列上不同操作符的条件分别取值。
+     *
+     * @param column 列名
+     * @param operator 操作符 key
+     * @return 唯一键
+     */
+    public static String unique(String column, String operator) {
+        return column + "-" + operator;
     }
 }

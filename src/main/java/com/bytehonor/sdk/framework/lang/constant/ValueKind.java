@@ -10,7 +10,7 @@ import com.bytehonor.sdk.framework.lang.core.LongKit;
 /**
  * 查询与持久化共用的值类型。
  * <p>
- * 本枚举是「一个值是什么类型」的单一表示：条件项（{@code ColumnFilter}）与写入字段（{@code ModelField}）
+ * 本枚举是「一个值是什么类型」的单一表示：条件项（{@code QueryFilter}）与写入字段（{@code ModelField}）
  * 都只持有本枚举，不再同时保存 Java 类名字符串与 JDBC 类型码。JDBC 类型码由 jdbc-repository-sdk
  * 侧一次性映射，因此本类不依赖 {@code java.sql}。
  * </p>

@@ -9,28 +9,28 @@ import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
  *
  * @author lijianqiang
  */
-public final class ColumnOrder {
+public final class QueryOrder {
 
     private final String column;
 
     private final String sorter;
 
-    private ColumnOrder(String column, String sorter) {
+    private QueryOrder(String column, String sorter) {
         this.column = column;
         this.sorter = sorter;
     }
 
-    public static ColumnOrder of(String column, String sorter) {
+    public static QueryOrder of(String column, String sorter) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(sorter, "sorter");
-        return new ColumnOrder(column, sorter);
+        return new QueryOrder(column, sorter);
     }
 
-    public static ColumnOrder desc(String column) {
+    public static QueryOrder desc(String column) {
         return of(column, ValueOperator.DESC.opt());
     }
 
-    public static ColumnOrder asc(String column) {
+    public static QueryOrder asc(String column) {
         return of(column, ValueOperator.ASC.opt());
     }
 

@@ -17,7 +17,7 @@ import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
  *
  * @author lijianqiang
  */
-public final class Pager {
+public final class QueryPager {
 
     private boolean counted;
 
@@ -25,22 +25,22 @@ public final class Pager {
 
     private int limit;
 
-    public Pager() {
+    public QueryPager() {
         this.counted = false;
         this.offset = HttpConstants.OFFSET_DEF;
         this.limit = HttpConstants.LIMIT_DEF;
     }
 
-    public static Pager plain() {
-        return new Pager();
+    public static QueryPager plain() {
+        return new QueryPager();
     }
 
-    public static Pager of(int offset, int limit) {
+    public static QueryPager of(int offset, int limit) {
         return of(false, offset, limit);
     }
 
-    public static Pager of(boolean counted, int offset, int limit) {
-        Pager model = new Pager();
+    public static QueryPager of(boolean counted, int offset, int limit) {
+        QueryPager model = new QueryPager();
         model.setCounted(counted);
         model.setOffset(offset);
         model.setLimit(limit);

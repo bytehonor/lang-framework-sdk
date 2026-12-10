@@ -5,13 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-public class FilterSetOrderSetTest {
+public class QueryFilterSetOrderSetTest {
 
     @Test
     public void getString_shouldFindByOperator() {
-        FilterSet filter = FilterSet.plain()
-                .with(ColumnFilter.eq("name", "alice"))
-                .with(ColumnFilter.like("name", "ali"));
+        QueryFilterSet filter = QueryFilterSet.plain()
+                .with(QueryFilter.eq("name", "alice"))
+                .with(QueryFilter.like("name", "ali"));
 
         assertEquals(filter.getString("name", "eq"), "alice");
         assertEquals(filter.getString("name", "like"), "ali");
@@ -20,7 +20,7 @@ public class FilterSetOrderSetTest {
 
     @Test
     public void getString_shouldReturnEmptyForNullOrBlankOperator() {
-        FilterSet filter = FilterSet.plain().with(ColumnFilter.eq("name", "alice"));
+        QueryFilterSet filter = QueryFilterSet.plain().with(QueryFilter.eq("name", "alice"));
 
         assertEquals(filter.getString("name", null), "");
         assertEquals(filter.getString("name", ""), "");
@@ -28,16 +28,16 @@ public class FilterSetOrderSetTest {
 
     @Test
     public void getString_shouldKeepFirstWhenDuplicateOperator() {
-        FilterSet filter = FilterSet.plain()
-                .with(ColumnFilter.eq("name", "first"))
-                .with(ColumnFilter.eq("name", "second"));
+        QueryFilterSet filter = QueryFilterSet.plain()
+                .with(QueryFilter.eq("name", "first"))
+                .with(QueryFilter.eq("name", "second"));
 
         assertEquals(filter.getString("name", "eq"), "first");
     }
 
     @Test
     public void with_shouldIgnoreNullOrder() {
-        OrderSet order = OrderSet.plain().with(null);
+        QueryOrderSet order = QueryOrderSet.plain().with(null);
 
         assertTrue(order.getOrders().isEmpty());
     }

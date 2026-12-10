@@ -21,13 +21,13 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  * 字符串到真值的转换发生在条件生成处（见 {@link ValueKind#parse(String)}）。{@code IN} 的值为元素真值集合。
  * </p>
  * <p>
- * {@link #accept(ColumnFilter)} 只做结构校验（非空、集合非空）；列名是否可安全进入 SQL、LIKE 值是否非空，
+ * {@link #accept(QueryFilter)} 只做结构校验（非空、集合非空）；列名是否可安全进入 SQL、LIKE 值是否非空，
  * 属渲染层职责。
  * </p>
  *
  * @author lijianqiang
  */
-public final class ColumnFilter {
+public final class QueryFilter {
 
     private static final String LIKE_ONLY_SUPPORT_STRING = "LIKE operator only supports String type";
 
@@ -45,15 +45,15 @@ public final class ColumnFilter {
 
     private final ValueOperator operator;
 
-    private ColumnFilter(String column, Object value, ValueKind kind, ValueOperator operator) {
+    private QueryFilter(String column, Object value, ValueKind kind, ValueOperator operator) {
         this.column = FieldNameKit.underline(column);
         this.value = value;
         this.kind = kind;
         this.operator = operator;
     }
 
-    public static ColumnFilter non() {
-        return new ColumnFilter("", "", ValueKind.STRING, ValueOperator.EQ);
+    public static QueryFilter non() {
+        return new QueryFilter("", "", ValueKind.STRING, ValueOperator.EQ);
     }
 
     /**
@@ -65,7 +65,7 @@ public final class ColumnFilter {
      * @param operator 操作符
      * @return 过滤项
      */
-    public static ColumnFilter of(String column, Object value, ValueKind kind, ValueOperator operator) {
+    public static QueryFilter of(String column, Object value, ValueKind kind, ValueOperator operator) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(kind, "kind");
         Objects.requireNonNull(operator, "operator");
@@ -73,7 +73,7 @@ public final class ColumnFilter {
         if (isLikeOperator(operator) && ValueKind.STRING.equals(kind) == false) {
             throw new IllegalArgumentException(column + " " + LIKE_ONLY_SUPPORT_STRING + ", but was: " + kind.key());
         }
-        return new ColumnFilter(column, value, kind, operator);
+        return new QueryFilter(column, value, kind, operator);
     }
 
     private static boolean isLikeOperator(ValueOperator operator) {
@@ -90,7 +90,7 @@ public final class ColumnFilter {
      * @param filter 过滤项
      * @return true 表示有效
      */
-    public static boolean accept(ColumnFilter filter) {
+    public static boolean accept(QueryFilter filter) {
         if (filter == null) {
             return false;
         }
@@ -109,87 +109,87 @@ public final class ColumnFilter {
         return true;
     }
 
-    public static ColumnFilter eq(String column, String value) {
+    public static QueryFilter eq(String column, String value) {
         return of(column, value, ValueKind.STRING, ValueOperator.EQ);
     }
 
-    public static ColumnFilter eq(String column, Long value) {
+    public static QueryFilter eq(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.EQ);
     }
 
-    public static ColumnFilter eq(String column, Integer value) {
+    public static QueryFilter eq(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.EQ);
     }
 
-    public static ColumnFilter eq(String column, Boolean value) {
+    public static QueryFilter eq(String column, Boolean value) {
         return of(column, value, ValueKind.BOOLEAN, ValueOperator.EQ);
     }
 
-    public static ColumnFilter neq(String column, String value) {
+    public static QueryFilter neq(String column, String value) {
         return of(column, value, ValueKind.STRING, ValueOperator.NEQ);
     }
 
-    public static ColumnFilter neq(String column, Long value) {
+    public static QueryFilter neq(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.NEQ);
     }
 
-    public static ColumnFilter neq(String column, Integer value) {
+    public static QueryFilter neq(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.NEQ);
     }
 
-    public static ColumnFilter neq(String column, Boolean value) {
+    public static QueryFilter neq(String column, Boolean value) {
         return of(column, value, ValueKind.BOOLEAN, ValueOperator.NEQ);
     }
 
-    public static ColumnFilter gt(String column, Long value) {
+    public static QueryFilter gt(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.GT);
     }
 
-    public static ColumnFilter gt(String column, Integer value) {
+    public static QueryFilter gt(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.GT);
     }
 
-    public static ColumnFilter gt(String column, Double value) {
+    public static QueryFilter gt(String column, Double value) {
         return of(column, value, ValueKind.DOUBLE, ValueOperator.GT);
     }
 
-    public static ColumnFilter egt(String column, Long value) {
+    public static QueryFilter egt(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.EGT);
     }
 
-    public static ColumnFilter egt(String column, Integer value) {
+    public static QueryFilter egt(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.EGT);
     }
 
-    public static ColumnFilter lt(String column, Long value) {
+    public static QueryFilter lt(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.LT);
     }
 
-    public static ColumnFilter lt(String column, Integer value) {
+    public static QueryFilter lt(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.LT);
     }
 
-    public static ColumnFilter lt(String column, Double value) {
+    public static QueryFilter lt(String column, Double value) {
         return of(column, value, ValueKind.DOUBLE, ValueOperator.LT);
     }
 
-    public static ColumnFilter elt(String column, Long value) {
+    public static QueryFilter elt(String column, Long value) {
         return of(column, value, ValueKind.LONG, ValueOperator.ELT);
     }
 
-    public static ColumnFilter elt(String column, Integer value) {
+    public static QueryFilter elt(String column, Integer value) {
         return of(column, value, ValueKind.INTEGER, ValueOperator.ELT);
     }
 
-    public static ColumnFilter like(String column, String value) {
+    public static QueryFilter like(String column, String value) {
         return of(column, value, ValueKind.STRING, ValueOperator.LIKE);
     }
 
-    public static ColumnFilter likeLeft(String column, String value) {
+    public static QueryFilter likeLeft(String column, String value) {
         return of(column, value, ValueKind.STRING, ValueOperator.LIKE_LEFT);
     }
 
-    public static ColumnFilter likeRight(String column, String value) {
+    public static QueryFilter likeRight(String column, String value) {
         return of(column, value, ValueKind.STRING, ValueOperator.LIKE_RIGHT);
     }
 
@@ -204,7 +204,7 @@ public final class ColumnFilter {
      * @param kind      元素值类型
      * @return 过滤项
      */
-    public static ColumnFilter in(String column, Collection<String> rawValues, ValueKind kind) {
+    public static QueryFilter in(String column, Collection<String> rawValues, ValueKind kind) {
         Objects.requireNonNull(kind, "kind");
 
         List<Object> values = new ArrayList<Object>();
@@ -227,7 +227,7 @@ public final class ColumnFilter {
      * @param kind   元素值类型
      * @return 过滤项
      */
-    public static ColumnFilter inValues(String column, Collection<?> values, ValueKind kind) {
+    public static QueryFilter inValues(String column, Collection<?> values, ValueKind kind) {
         Objects.requireNonNull(kind, "kind");
         return of(column, values, kind, ValueOperator.IN);
     }
@@ -249,6 +249,6 @@ public final class ColumnFilter {
     }
 
     public String unique() {
-        return QueryHelper.unique(column, operator.key());
+        return QueryFilterSet.unique(column, operator.key());
     }
 }
