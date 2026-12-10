@@ -42,11 +42,11 @@ public class MetaParser {
                 continue;
             }
 
-            MetaField modelField = new MetaField();
-            modelField.setCamel(camel);
-            modelField.setUnderline(FieldNameKit.underline(camel));
-            modelField.setType(field.getType().getName());
-            model.add(modelField);
+            MetaField metaField = new MetaField();
+            metaField.setCamel(camel);
+            metaField.setUnderline(FieldNameKit.underline(camel));
+            metaField.setType(field.getType().getName());
+            model.add(metaField);
         }
 
         model.check();

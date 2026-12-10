@@ -30,10 +30,11 @@ public class MetaModel {
     private final Map<String, MetaField> map;
 
     public MetaModel() {
-        fields = new ArrayList<MetaField>();
-        camels = new HashSet<String>();
-        underlines = new HashSet<String>();
-        map = new HashMap<String, MetaField>();
+        this.name = "";
+        this.fields = new ArrayList<MetaField>();
+        this.camels = new HashSet<String>();
+        this.underlines = new HashSet<String>();
+        this.map = new HashMap<String, MetaField>();
     }
 
     public String getName() {
