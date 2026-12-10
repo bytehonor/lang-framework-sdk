@@ -72,7 +72,7 @@ else
   echo "OK"
 fi
 
-section "R4 拼写统一 Converter（C 批待修，仅告警）"
+section "R4 拼写统一 Converter"
 HITS=""
 for dir in "${REPOS[@]}"; do
   [ -d "$dir/src" ] || continue
@@ -81,7 +81,7 @@ for dir in "${REPOS[@]}"; do
 done
 if [ -n "$HITS" ]; then
   echo "$HITS"
-  warn "存在 Convertor 拼写，C 批统一为 Converter"
+  fail "存在 Convertor 拼写，应统一为 Converter"
 else
   echo "OK"
 fi
