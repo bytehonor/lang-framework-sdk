@@ -64,10 +64,10 @@ public final class QueryCondition {
     }
 
     public static QueryCondition and(int offset, int limit) {
-        return create(QueryPager.of(offset, limit));
+        return plain(QueryPager.of(offset, limit));
     }
 
-    public static QueryCondition create(QueryPager pager) {
+    public static QueryCondition plain(QueryPager pager) {
         return new QueryCondition(pager);
     }
 

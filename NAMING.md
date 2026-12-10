@@ -82,6 +82,20 @@ grep -rn "String type$\|public String getType()" --include=*.java <repos>
 
 `counted()` 与 `counted(boolean)` 构成重载，与 `limit()` / `limit(int)` 的写法一致。
 
+### R6 · `Request*` 前缀用单数角色名
+
+`web.request` 下的类一律单数，表示「负责某一环」的角色，不是数据容器：
+
+| 类 | 角色 |
+|---|---|
+| `RequestGetter` | 取参数 |
+| `RequestPager` | 解析分页 |
+| `RequestFilter` | 装配过滤 |
+| `RequestOrder` | 装配排序 |
+| `RequestParser` | 编排 |
+
+集合语义由**方法名**表达（`filters()` 返回列表、`filter()` 返回单项），不靠类名复数。这样避免与 `QueryFilterSet` 这类真正的容器混淆。
+
 ```bash
 grep -rn "public boolean \(isFiltered\|isOrdered\|isCounted\|canFilter\|canOrder\)()" --include=*.java <repos>
 ```
@@ -157,12 +171,12 @@ com.bytehonor.sdk.framework.lang.query
 
 | 条目 | 内容 | 状态 |
 |---|---|---|
-| D1 | `RequestParser` 401 行 / 26 方法 → 拆 `RequestGetter` / `RequestPager` / `RequestFilters` / `RequestSorts`，门面只留 3 个方法 | 完成 |
+| D1 | `RequestParser` 401 行 / 26 方法 → 拆 `RequestGetter` / `RequestPager` / `RequestFilter` / `RequestOrder`，门面只留 3 个方法 | 完成 |
 | D2 | `ValueOperator.ASC` / `DESC` 已无引用，与 `HttpConstants.SORT_ASC` 语义重复 → 剥离排序方向 | 待办 |
 | D3 | `HttpConstants.ORDER_KEY` / `ORDER_DEF` 零引用（0.8.5 已固化在 jar 内） | 待办 |
 
 > 拆后 `web.request` 共 8 个类，按「取值 → 解析 → 装配」单向依赖：
-> `RequestParser` → `RequestGetter.map()` → `RequestPager` / `RequestFilters` / `RequestSorts`。
+> `RequestParser` → `RequestGetter.map()` → `RequestPager` / `RequestFilter` / `RequestOrder`。
 > 其中 `RequestPager` 解析请求分页参数，`QueryPager`（lang）承载分页值，两者不可混用。
 
 ### 升级 0.8.5 时业务仓需要跟随的破坏点
@@ -181,7 +195,7 @@ com.bytehonor.sdk.framework.lang.query
 bin/naming-check.sh
 ```
 
-- R1–R5 任一违规 → 退出码 1（必须修）
-- A / B / C 批已完成，R1–R5 五条规则均已转为强制；D 批（结构拆分）不走脚本
+- R1–R5 任一违规 → 退出码 1（必须修）；R6 由评审把关
+- A / B / C 批已完成，R1–R5 五条规则均已转为强制；R6 靠评审执行；D 批（结构拆分）不走脚本
 
 规则能被执行，才叫标准。
