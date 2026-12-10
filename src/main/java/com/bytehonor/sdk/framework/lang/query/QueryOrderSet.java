@@ -49,7 +49,7 @@ public final class QueryOrderSet {
         return orders;
     }
 
-    public boolean canOrder() {
+    public boolean ordered() {
         return !CollectionKit.isEmpty(orders);
     }
 }

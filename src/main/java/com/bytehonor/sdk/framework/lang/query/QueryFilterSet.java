@@ -58,7 +58,7 @@ public final class QueryFilterSet {
         return this.columns.contains(column);
     }
 
-    public boolean canFilter() {
+    public boolean filtered() {
         return !CollectionKit.isEmpty(filters);
     }
 

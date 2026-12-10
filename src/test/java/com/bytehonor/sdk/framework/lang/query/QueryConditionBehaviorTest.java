@@ -16,7 +16,7 @@ public class QueryConditionBehaviorTest {
     public void in_shouldIgnoreEmptyCollection() {
         QueryCondition condition = QueryCondition.and().in(Student::getNickname, Collections.emptyList());
 
-        assertFalse(condition.canFilter());
+        assertFalse(condition.filtered());
     }
 
     @Test
@@ -25,7 +25,7 @@ public class QueryConditionBehaviorTest {
                 .descIfNon(Student::getCreateAt)
                 .ascIfNon(Student::getNickname);
 
-        assertTrue(condition.canOrder());
+        assertTrue(condition.ordered());
         assertEquals(1, condition.getOrderSet().getOrders().size());
     }
 }

@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.framework.lang.query;
 
-import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.constant.PageLimits;
 
 /**
  * 分页参数：offset、limit，以及是否需要总数。
@@ -27,8 +27,8 @@ public final class QueryPager {
 
     public QueryPager() {
         this.counted = false;
-        this.offset = HttpConstants.OFFSET_DEF;
-        this.limit = HttpConstants.LIMIT_DEF;
+        this.offset = PageLimits.OFFSET_DEF;
+        this.limit = PageLimits.LIMIT_DEF;
     }
 
     public static QueryPager plain() {
@@ -47,7 +47,7 @@ public final class QueryPager {
         return model;
     }
 
-    public boolean isCounted() {
+    public boolean counted() {
         return counted;
     }
 
@@ -72,19 +72,19 @@ public final class QueryPager {
     }
 
     public boolean unlimited() {
-        return this.limit == HttpConstants.LIMIT_NON;
+        return this.limit == PageLimits.LIMIT_NON;
     }
 
     private static int normalizeOffset(int offset) {
-        return offset > -1 ? offset : HttpConstants.OFFSET_DEF;
+        return offset > -1 ? offset : PageLimits.OFFSET_DEF;
     }
 
     private static int normalizeLimit(int limit) {
-        if (limit == HttpConstants.LIMIT_NON) {
-            return HttpConstants.LIMIT_NON;
+        if (limit == PageLimits.LIMIT_NON) {
+            return PageLimits.LIMIT_NON;
         }
         if (limit < 1) {
-            return HttpConstants.LIMIT_DEF;
+            return PageLimits.LIMIT_DEF;
         }
         return limit;
     }

@@ -13,7 +13,7 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
-import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.constant.PageLimits;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
@@ -31,9 +31,9 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
  */
 public final class QueryCondition {
 
-    private static final int LIMIT_DEF = HttpConstants.LIMIT_DEF;
+    private static final int LIMIT_DEF = PageLimits.LIMIT_DEF;
 
-    private static final int LIMIT_NON = HttpConstants.LIMIT_NON;
+    private static final int LIMIT_NON = PageLimits.LIMIT_NON;
 
     private static final ConcurrentHashMap<String, String> KEY_CACHE = new ConcurrentHashMap<String, String>();
 
@@ -247,8 +247,8 @@ public final class QueryCondition {
         return this;
     }
 
-    public boolean canOrder() {
-        return orderSet.canOrder();
+    public boolean ordered() {
+        return orderSet.ordered();
     }
 
     public int offset() {
@@ -280,8 +280,8 @@ public final class QueryCondition {
         return this;
     }
 
-    public boolean isCounted() {
-        return this.pager.isCounted();
+    public boolean counted() {
+        return this.pager.counted();
     }
 
     public QueryPager getPager() {
@@ -300,8 +300,8 @@ public final class QueryCondition {
         return filterSet.contains(columnOf(getter));
     }
 
-    public boolean canFilter() {
-        return filterSet.canFilter();
+    public boolean filtered() {
+        return filterSet.filtered();
     }
 
     public <T> String getString(GetString<T> getter, String operator) {
@@ -319,7 +319,7 @@ public final class QueryCondition {
     }
 
     private <T> QueryCondition orderBy(ClassGetter<T, ?> getter, boolean desc, boolean onlyIfEmpty) {
-        if (onlyIfEmpty && canOrder()) {
+        if (onlyIfEmpty && ordered()) {
             return this;
         }
         String column = columnOf(getter);

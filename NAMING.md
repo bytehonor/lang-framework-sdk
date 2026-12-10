@@ -70,13 +70,21 @@ grep -rn "String type$\|public String getType()" --include=*.java <repos>
 
 拼写统一用 `Converter`（不用 `Convertor`）。
 
-### R5 · 布尔访问器三分
+### R5 · 布尔状态统一过去分词
+
+不要用 `isXxx` / `canXxx` 两套前缀表达"有没有"，统一成过去分词，与 `limit()` / `offset()` 这类 getter 同形：
 
 | 语义 | 形式 | 范例 |
 |---|---|---|
-| 状态 | `isXxx()` | `isCounted()` / `isHeavy()` |
-| 有无内容 | `canXxx()` | `canFilter()` / `canOrder()` |
-| 动作 | 动词 | `setCounted()` / `enableXxx()` |
+| 是否已有内容 / 是否开启 | `xxxed()` | `filtered()` / `ordered()` / `counted()` |
+| 对象自身的布尔属性 | `isXxx()` | `isHeavy()` |
+| 动作 | 动词 | `counted(boolean)` / `setHeavy(boolean)` |
+
+`counted()` 与 `counted(boolean)` 构成重载，与 `limit()` / `limit(int)` 的写法一致。
+
+```bash
+grep -rn "public boolean \(isFiltered\|isOrdered\|isCounted\|canFilter\|canOrder\)()" --include=*.java <repos>
+```
 
 ---
 
@@ -95,6 +103,15 @@ com.bytehonor.sdk.framework.lang.query
 ```
 
 新增类若不属于该前缀族，应另起包，而不是破坏这条一致性。
+
+### 常量按层归位
+
+| 常量 | 归属 | 理由 |
+|---|---|---|
+| 分页数值（`LIMIT_DEF` / `LIMIT_NON` / `LIMIT_MAX` / `LIMIT_MAX_TOP` / `OFFSET_DEF` / `PAGE_DEF`） | `PageLimits` | 持久化内核需要，与 HTTP 无关 |
+| HTTP 参数名与参数值（`limit` / `offset` / `count` / `page` / `sort` / `asc` / `desc`） | `HttpConstants` | 接入层的词汇，只在 server 层使用 |
+
+`QueryPager` / `LimitClause` 只依赖 `PageLimits`，不依赖 `HttpConstants`——改一个 URL 参数名不应波及 SQL 渲染层。
 
 ---
 
@@ -141,6 +158,15 @@ com.bytehonor.sdk.framework.lang.query
 | 条目 | 内容 |
 |---|---|
 | D1 | `RequestParser` 401 行 / 26 方法 → 拆 `RequestParams` / `RequestPager` / `RequestFilters` / `RequestSorts` |
+| D2 | `ValueOperator.ASC` / `DESC` 已无引用，与 `HttpConstants.SORT_ASC` 语义重复 → 剥离排序方向，让枚举只表示「怎么比较」 |
+
+### 升级 0.8.5 时业务仓需要跟随的破坏点
+
+| 位置 | 改法 | 数量 |
+|---|---|---|
+| `HttpConstants.LIMIT_MAX` | → `PageLimits.LIMIT_MAX` | 9 处 |
+| `condition.countRequired()` / `isCounted()` | → `condition.counted()` | demo 1 处 |
+| `condition.canFilter()` / `canOrder()` | → `filtered()` / `ordered()` | 业务侧按需 |
 
 ---
 

@@ -86,6 +86,15 @@ else
   echo "OK"
 fi
 
+section "R5 布尔访问器统一过去分词"
+HITS="$(scan 'public boolean \(isFiltered\|isOrdered\|isCounted\|canFilter\|canOrder\)()')"
+if [ -n "$HITS" ]; then
+  echo "$HITS"
+  fail "存在 isFiltered/isOrdered/isCounted/canFilter/canOrder，应统一为 filtered()/ordered()/counted()"
+else
+  echo "OK"
+fi
+
 printf '\n== 结果\n'
 if [ "$FAILED" -ne 0 ]; then
   echo "存在必须修复的命名违规"
