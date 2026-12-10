@@ -26,6 +26,6 @@ public class QueryConditionBehaviorTest {
                 .ascIfNon(Student::getNickname);
 
         assertTrue(condition.canOrder());
-        assertEquals(1, condition.getOrder().getColumns().size());
+        assertEquals(1, condition.getOrderSet().getOrders().size());
     }
 }

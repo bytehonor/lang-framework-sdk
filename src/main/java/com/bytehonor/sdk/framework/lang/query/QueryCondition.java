@@ -4,23 +4,27 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BiFunction;
 
-import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
-import com.bytehonor.sdk.framework.lang.constant.QueryLogic;
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
-import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.bean.ClassGetter;
+import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
 import com.bytehonor.sdk.framework.lang.bean.Getters;
 import com.bytehonor.sdk.framework.lang.bean.function.GetBoolean;
 import com.bytehonor.sdk.framework.lang.bean.function.GetDouble;
 import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
+import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
+import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 
 /**
- * 查询条件 DSL 入口：组合分页、过滤（{@link QueryFilter}）、排序（{@link QueryOrder}）与 AND/OR 逻辑，支持方法引用解析字段名。
+ * 查询条件 DSL 入口：组合分页（{@link Pager}）、过滤（{@link FilterSet}）与排序（{@link OrderSet}），
+ * 支持方法引用解析字段名。
+ * <p>
+ * 过滤项之间**固定 AND**：本类不提供 OR 组合，也不支持 AND / OR 混用。需要「任一命中」语义时，
+ * 应在业务侧拆成多次查询或使用 {@code IN}，不引入第二种条件连接方式。
+ * </p>
  *
  * @author lijianqiang
  *
@@ -33,22 +37,18 @@ public final class QueryCondition {
 
     private static final ConcurrentHashMap<String, String> KEY_CACHE = new ConcurrentHashMap<String, String>();
 
-    private final QueryLogic logic;
+    private final Pager pager;
 
-    private final QueryPager pager;
+    private final FilterSet filterSet;
 
-    private final QueryFilter filter;
+    private final OrderSet orderSet;
 
-    private final QueryOrder order;
-
-    private QueryCondition(QueryLogic logic, QueryPager pager) {
-        Objects.requireNonNull(logic, "logic");
+    private QueryCondition(Pager pager) {
         Objects.requireNonNull(pager, "pager");
 
-        this.logic = logic;
         this.pager = pager;
-        this.filter = QueryFilter.plain();
-        this.order = QueryOrder.plain();
+        this.filterSet = FilterSet.plain();
+        this.orderSet = OrderSet.plain();
     }
 
     public static QueryCondition one() {
@@ -64,31 +64,23 @@ public final class QueryCondition {
     }
 
     public static QueryCondition and(int offset, int limit) {
-        return create(QueryLogic.AND, QueryPager.of(offset, limit));
+        return create(Pager.of(offset, limit));
     }
 
-    public static QueryCondition or() {
-        return or(0, LIMIT_DEF);
+    public static QueryCondition create(Pager pager) {
+        return new QueryCondition(pager);
     }
 
-    public static QueryCondition or(int offset, int limit) {
-        return create(QueryLogic.OR, QueryPager.of(offset, limit));
-    }
-
-    public static QueryCondition create(QueryLogic logic, QueryPager pager) {
-        return new QueryCondition(logic, pager);
-    }
-
-    public QueryCondition filter(QueryFilterColumn column) {
-        this.filter.with(column);
+    public QueryCondition filter(ColumnFilter column) {
+        this.filterSet.with(column);
         return this;
     }
 
-    public QueryCondition filters(List<QueryFilterColumn> list) {
+    public QueryCondition filters(List<ColumnFilter> list) {
         if (CollectionKit.isEmpty(list)) {
             return this;
         }
-        for (QueryFilterColumn item : list) {
+        for (ColumnFilter item : list) {
             filter(item);
         }
         return this;
@@ -96,224 +88,120 @@ public final class QueryCondition {
 
     /**
      * 等于
-     * 
-     * @param key
-     * @param value
-     * @return
+     *
+     * @param getter 属性引用
+     * @param value  真值
+     * @return 当前对象
      */
     public <T> QueryCondition eq(GetString<T> getter, String value) {
-        return append(getter, value, QueryFilterColumn::eq);
+        return filter(ColumnFilter.eq(key(getter), value));
     }
 
-    /**
-     * 等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition eq(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::eq);
+        return filter(ColumnFilter.eq(key(getter), value));
     }
 
-    /**
-     * 等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition eq(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::eq);
+        return filter(ColumnFilter.eq(key(getter), value));
     }
 
-    /**
-     * 等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition eq(GetBoolean<T> getter, Boolean value) {
-        return append(getter, value, QueryFilterColumn::eq);
+        return filter(ColumnFilter.eq(key(getter), value));
     }
 
     /**
      * 不等于
-     * 
-     * @param key
-     * @param value
-     * @return
      */
     public <T> QueryCondition neq(GetString<T> getter, String value) {
-        return append(getter, value, QueryFilterColumn::neq);
+        return filter(ColumnFilter.neq(key(getter), value));
     }
 
-    /**
-     * 不等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition neq(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::neq);
+        return filter(ColumnFilter.neq(key(getter), value));
     }
 
-    /**
-     * 不等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition neq(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::neq);
+        return filter(ColumnFilter.neq(key(getter), value));
     }
 
-    /**
-     * 不等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition neq(GetBoolean<T> getter, Boolean value) {
-        return append(getter, value, QueryFilterColumn::neq);
+        return filter(ColumnFilter.neq(key(getter), value));
     }
 
     /**
      * 大于
-     * 
-     * @param key
-     * @param value
-     * @return
      */
     public <T> QueryCondition gt(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::gt);
+        return filter(ColumnFilter.gt(key(getter), value));
     }
 
-    /**
-     * 大于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition gt(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::gt);
+        return filter(ColumnFilter.gt(key(getter), value));
     }
 
-    /**
-     * 大于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition gt(GetDouble<T> getter, Double value) {
-        return append(getter, value, QueryFilterColumn::gt);
+        return filter(ColumnFilter.gt(key(getter), value));
     }
 
     /**
      * 大于等于
-     * 
-     * @param key
-     * @param value
-     * @return
      */
     public <T> QueryCondition egt(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::egt);
+        return filter(ColumnFilter.egt(key(getter), value));
     }
 
-    /**
-     * 大于等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition egt(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::egt);
+        return filter(ColumnFilter.egt(key(getter), value));
     }
 
     /**
      * 小于
-     * 
-     * @param key
-     * @param value
-     * @return
      */
     public <T> QueryCondition lt(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::lt);
+        return filter(ColumnFilter.lt(key(getter), value));
     }
 
-    /**
-     * 小于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition lt(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::lt);
+        return filter(ColumnFilter.lt(key(getter), value));
     }
 
-    /**
-     * 小于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition lt(GetDouble<T> getter, Double value) {
-        return append(getter, value, QueryFilterColumn::lt);
+        return filter(ColumnFilter.lt(key(getter), value));
     }
 
     /**
      * 小于等于
-     * 
-     * @param key
-     * @param value
-     * @return
      */
     public <T> QueryCondition elt(GetLong<T> getter, Long value) {
-        return append(getter, value, QueryFilterColumn::elt);
+        return filter(ColumnFilter.elt(key(getter), value));
     }
 
-    /**
-     * 小于等于
-     * 
-     * @param key
-     * @param value
-     * @return
-     */
     public <T> QueryCondition elt(GetInteger<T> getter, Integer value) {
-        return append(getter, value, QueryFilterColumn::elt);
+        return filter(ColumnFilter.elt(key(getter), value));
     }
 
     public <T> QueryCondition like(GetString<T> getter, String value) {
-        return append(getter, value, QueryFilterColumn::like);
+        return filter(ColumnFilter.like(key(getter), value));
     }
 
     public <T> QueryCondition likeLeft(GetString<T> getter, String value) {
-        return append(getter, value, QueryFilterColumn::likeLeft);
+        return filter(ColumnFilter.likeLeft(key(getter), value));
     }
 
     public <T> QueryCondition likeRight(GetString<T> getter, String value) {
-        return append(getter, value, QueryFilterColumn::likeRight);
+        return filter(ColumnFilter.likeRight(key(getter), value));
     }
 
     public <T> QueryCondition in(GetString<T> getter, Collection<String> value) {
-        return inValues(getter, value, String.class);
+        return filter(ColumnFilter.inValues(key(getter), value, ValueKind.STRING));
     }
 
     public <T> QueryCondition in(GetLong<T> getter, Collection<Long> value) {
-        return inValues(getter, value, Long.class);
+        return filter(ColumnFilter.inValues(key(getter), value, ValueKind.LONG));
     }
 
     public <T> QueryCondition in(GetInteger<T> getter, Collection<Integer> value) {
-        return inValues(getter, value, Integer.class);
+        return filter(ColumnFilter.inValues(key(getter), value, ValueKind.INTEGER));
     }
 
     public <T> QueryCondition desc(ClassGetter<T, ?> getter) {
@@ -332,23 +220,23 @@ public final class QueryCondition {
         return orderBy(getter, false, true);
     }
 
-    public QueryCondition order(QueryOrderColumn column) {
-        this.order.with(column);
+    public QueryCondition order(ColumnOrder column) {
+        this.orderSet.with(column);
         return this;
     }
 
-    public QueryCondition orders(List<QueryOrderColumn> list) {
+    public QueryCondition orders(List<ColumnOrder> list) {
         if (CollectionKit.isEmpty(list)) {
             return this;
         }
-        for (QueryOrderColumn item : list) {
+        for (ColumnOrder item : list) {
             order(item);
         }
         return this;
     }
 
     public boolean canOrder() {
-        return order.canOrder();
+        return orderSet.canOrder();
     }
 
     public int offset() {
@@ -369,41 +257,43 @@ public final class QueryCondition {
         return this.pager.getLimit();
     }
 
-    public QueryCondition counted(boolean counted) {
-        this.pager.setCounted(counted);
+    /**
+     * 设置列表查询之外是否再取一次总数。
+     *
+     * @param countRequired true 表示需要总数
+     * @return 当前对象
+     */
+    public QueryCondition countRequired(boolean countRequired) {
+        this.pager.setCountRequired(countRequired);
         return this;
     }
 
-    public boolean canCount() {
-        return this.pager.canCount();
+    public boolean countRequired() {
+        return this.pager.countRequired();
     }
 
-    public QueryPager getPager() {
+    public Pager getPager() {
         return pager;
     }
 
-    public QueryOrder getOrder() {
-        return order;
+    public OrderSet getOrderSet() {
+        return orderSet;
     }
 
-    public QueryLogic getLogic() {
-        return logic;
-    }
-
-    public QueryFilter getFilter() {
-        return filter;
+    public FilterSet getFilterSet() {
+        return filterSet;
     }
 
     public <T> boolean has(ClassGetter<T, ?> getter) {
-        return filter.contains(key(getter));
+        return filterSet.contains(key(getter));
     }
 
     public boolean canFilter() {
-        return filter.canFilter();
+        return filterSet.canFilter();
     }
 
     public <T> String getString(GetString<T> getter, String operator) {
-        return filter.getString(key(getter), operator);
+        return filterSet.getString(key(getter), operator);
     }
 
     public <T> String getStringEq(GetString<T> getter) {
@@ -422,20 +312,10 @@ public final class QueryCondition {
         }
         String key = key(getter);
         if (desc) {
-            this.order.desc(key);
+            this.orderSet.desc(key);
         } else {
-            this.order.asc(key);
+            this.orderSet.asc(key);
         }
         return this;
     }
-
-    private <T, V> QueryCondition append(ClassGetter<T, ?> getter, V value,
-            BiFunction<String, V, QueryFilterColumn> creator) {
-        return filter(creator.apply(key(getter), value));
-    }
-
-    private <T, V> QueryCondition inValues(ClassGetter<T, ?> getter, Collection<V> values, Class<V> type) {
-        return filter(QueryFilterColumn.in(key(getter), values, type));
-    }
-
 }

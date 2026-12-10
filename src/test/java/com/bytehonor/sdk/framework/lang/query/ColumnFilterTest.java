@@ -12,45 +12,45 @@ import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
-import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
+import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 
-public class QueryFilterColumnTest {
+public class ColumnFilterTest {
 
     @Test
-    public void of_shouldRejectNullKey() {
+    public void of_shouldRejectNullColumn() {
         assertThrows(NullPointerException.class,
-                () -> QueryFilterColumn.of(null, "v", String.class.getName(), SqlOperator.EQ));
+                () -> ColumnFilter.of(null, "v", ValueKind.STRING, SqlOperator.EQ));
     }
 
     @Test
-    public void of_shouldRejectNullType() {
+    public void of_shouldRejectNullKind() {
         assertThrows(NullPointerException.class,
-                () -> QueryFilterColumn.of("name", "v", null, SqlOperator.EQ));
+                () -> ColumnFilter.of("name", "v", null, SqlOperator.EQ));
     }
 
     @Test
     public void of_shouldRejectNullOperator() {
         assertThrows(NullPointerException.class,
-                () -> QueryFilterColumn.of("name", "v", String.class.getName(), null));
+                () -> ColumnFilter.of("name", "v", ValueKind.STRING, null));
     }
 
     @Test
     public void of_shouldRejectLikeOnNonString() {
-        assertThrows(LangFrameworkException.class,
-                () -> QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE));
+        assertThrows(IllegalArgumentException.class,
+                () -> ColumnFilter.of("age", 18, ValueKind.INTEGER, SqlOperator.LIKE));
     }
 
     @Test
     public void of_shouldProvideClearMessageWhenLikeOnNonString() {
         try {
-            QueryFilterColumn.of("age", 18, Integer.class.getName(), SqlOperator.LIKE);
-        } catch (LangFrameworkException e) {
+            ColumnFilter.of("age", 18, ValueKind.INTEGER, SqlOperator.LIKE);
+        } catch (IllegalArgumentException e) {
             assertNotNull(e.getMessage());
             assertTrue(e.getMessage().contains("LIKE operator only supports String type"));
-            assertTrue(e.getMessage().contains("java.lang.Integer"));
+            assertTrue(e.getMessage().contains("integer"));
             return;
         }
-        throw new AssertionError("Expected SpringLangException");
+        throw new AssertionError("Expected IllegalArgumentException");
     }
 
     @Test
@@ -60,10 +60,10 @@ public class QueryFilterColumnTest {
 
     @Test
     public void accept_shouldRejectEmptyInCollection() {
-        QueryFilterColumn empty = QueryFilterColumn.in("ids", Collections.emptyList(), String.class);
-        QueryFilterColumn nonEmpty = QueryFilterColumn.in("ids", Arrays.asList("1"), String.class);
+        ColumnFilter empty = ColumnFilter.inValues("ids", Collections.emptyList(), ValueKind.STRING);
+        ColumnFilter nonEmpty = ColumnFilter.inValues("ids", Arrays.asList("1"), ValueKind.STRING);
 
-        assertFalse(QueryFilterColumn.accept(empty));
-        assertTrue(QueryFilterColumn.accept(nonEmpty));
+        assertFalse(ColumnFilter.accept(empty));
+        assertTrue(ColumnFilter.accept(nonEmpty));
     }
 }

@@ -8,7 +8,7 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
  *
  * @author lijianqiang
  */
-public class SentenceAlgothrim {
+public class SentenceAlgorithm {
 
     /**
      * <pre>
