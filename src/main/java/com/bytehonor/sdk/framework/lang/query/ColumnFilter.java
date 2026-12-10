@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.bean.FieldNameKit;
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 
@@ -43,9 +43,9 @@ public final class ColumnFilter {
 
     private final ValueKind kind;
 
-    private final SqlOperator operator;
+    private final ValueOperator operator;
 
-    private ColumnFilter(String column, Object value, ValueKind kind, SqlOperator operator) {
+    private ColumnFilter(String column, Object value, ValueKind kind, ValueOperator operator) {
         this.column = FieldNameKit.underline(column);
         this.value = value;
         this.kind = kind;
@@ -53,7 +53,7 @@ public final class ColumnFilter {
     }
 
     public static ColumnFilter non() {
-        return new ColumnFilter("", "", ValueKind.STRING, SqlOperator.EQ);
+        return new ColumnFilter("", "", ValueKind.STRING, ValueOperator.EQ);
     }
 
     /**
@@ -65,7 +65,7 @@ public final class ColumnFilter {
      * @param operator 操作符
      * @return 过滤项
      */
-    public static ColumnFilter of(String column, Object value, ValueKind kind, SqlOperator operator) {
+    public static ColumnFilter of(String column, Object value, ValueKind kind, ValueOperator operator) {
         Objects.requireNonNull(column, "column");
         Objects.requireNonNull(kind, "kind");
         Objects.requireNonNull(operator, "operator");
@@ -76,9 +76,9 @@ public final class ColumnFilter {
         return new ColumnFilter(column, value, kind, operator);
     }
 
-    private static boolean isLikeOperator(SqlOperator operator) {
-        return SqlOperator.LIKE.equals(operator) || SqlOperator.LIKE_LEFT.equals(operator)
-                || SqlOperator.LIKE_RIGHT.equals(operator);
+    private static boolean isLikeOperator(ValueOperator operator) {
+        return ValueOperator.LIKE.equals(operator) || ValueOperator.LIKE_LEFT.equals(operator)
+                || ValueOperator.LIKE_RIGHT.equals(operator);
     }
 
     /**
@@ -110,87 +110,87 @@ public final class ColumnFilter {
     }
 
     public static ColumnFilter eq(String column, String value) {
-        return of(column, value, ValueKind.STRING, SqlOperator.EQ);
+        return of(column, value, ValueKind.STRING, ValueOperator.EQ);
     }
 
     public static ColumnFilter eq(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.EQ);
+        return of(column, value, ValueKind.LONG, ValueOperator.EQ);
     }
 
     public static ColumnFilter eq(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.EQ);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.EQ);
     }
 
     public static ColumnFilter eq(String column, Boolean value) {
-        return of(column, value, ValueKind.BOOLEAN, SqlOperator.EQ);
+        return of(column, value, ValueKind.BOOLEAN, ValueOperator.EQ);
     }
 
     public static ColumnFilter neq(String column, String value) {
-        return of(column, value, ValueKind.STRING, SqlOperator.NEQ);
+        return of(column, value, ValueKind.STRING, ValueOperator.NEQ);
     }
 
     public static ColumnFilter neq(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.NEQ);
+        return of(column, value, ValueKind.LONG, ValueOperator.NEQ);
     }
 
     public static ColumnFilter neq(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.NEQ);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.NEQ);
     }
 
     public static ColumnFilter neq(String column, Boolean value) {
-        return of(column, value, ValueKind.BOOLEAN, SqlOperator.NEQ);
+        return of(column, value, ValueKind.BOOLEAN, ValueOperator.NEQ);
     }
 
     public static ColumnFilter gt(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.GT);
+        return of(column, value, ValueKind.LONG, ValueOperator.GT);
     }
 
     public static ColumnFilter gt(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.GT);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.GT);
     }
 
     public static ColumnFilter gt(String column, Double value) {
-        return of(column, value, ValueKind.DOUBLE, SqlOperator.GT);
+        return of(column, value, ValueKind.DOUBLE, ValueOperator.GT);
     }
 
     public static ColumnFilter egt(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.EGT);
+        return of(column, value, ValueKind.LONG, ValueOperator.EGT);
     }
 
     public static ColumnFilter egt(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.EGT);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.EGT);
     }
 
     public static ColumnFilter lt(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.LT);
+        return of(column, value, ValueKind.LONG, ValueOperator.LT);
     }
 
     public static ColumnFilter lt(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.LT);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.LT);
     }
 
     public static ColumnFilter lt(String column, Double value) {
-        return of(column, value, ValueKind.DOUBLE, SqlOperator.LT);
+        return of(column, value, ValueKind.DOUBLE, ValueOperator.LT);
     }
 
     public static ColumnFilter elt(String column, Long value) {
-        return of(column, value, ValueKind.LONG, SqlOperator.ELT);
+        return of(column, value, ValueKind.LONG, ValueOperator.ELT);
     }
 
     public static ColumnFilter elt(String column, Integer value) {
-        return of(column, value, ValueKind.INTEGER, SqlOperator.ELT);
+        return of(column, value, ValueKind.INTEGER, ValueOperator.ELT);
     }
 
     public static ColumnFilter like(String column, String value) {
-        return of(column, value, ValueKind.STRING, SqlOperator.LIKE);
+        return of(column, value, ValueKind.STRING, ValueOperator.LIKE);
     }
 
     public static ColumnFilter likeLeft(String column, String value) {
-        return of(column, value, ValueKind.STRING, SqlOperator.LIKE_LEFT);
+        return of(column, value, ValueKind.STRING, ValueOperator.LIKE_LEFT);
     }
 
     public static ColumnFilter likeRight(String column, String value) {
-        return of(column, value, ValueKind.STRING, SqlOperator.LIKE_RIGHT);
+        return of(column, value, ValueKind.STRING, ValueOperator.LIKE_RIGHT);
     }
 
     /**
@@ -216,7 +216,7 @@ public final class ColumnFilter {
                 values.add(kind.parse(raw));
             }
         }
-        return of(column, values, kind, SqlOperator.IN);
+        return of(column, values, kind, ValueOperator.IN);
     }
 
     /**
@@ -229,7 +229,7 @@ public final class ColumnFilter {
      */
     public static ColumnFilter inValues(String column, Collection<?> values, ValueKind kind) {
         Objects.requireNonNull(kind, "kind");
-        return of(column, values, kind, SqlOperator.IN);
+        return of(column, values, kind, ValueOperator.IN);
     }
 
     public String getColumn() {
@@ -244,7 +244,7 @@ public final class ColumnFilter {
         return kind;
     }
 
-    public SqlOperator getOperator() {
+    public ValueOperator getOperator() {
         return operator;
     }
 

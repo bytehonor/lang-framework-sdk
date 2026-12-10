@@ -14,7 +14,7 @@ import com.bytehonor.sdk.framework.lang.bean.function.GetInteger;
 import com.bytehonor.sdk.framework.lang.bean.function.GetLong;
 import com.bytehonor.sdk.framework.lang.bean.function.GetString;
 import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 
@@ -260,16 +260,16 @@ public final class QueryCondition {
     /**
      * 设置列表查询之外是否再取一次总数。
      *
-     * @param countRequired true 表示需要总数
+     * @param counted true 表示需要总数
      * @return 当前对象
      */
-    public QueryCondition countRequired(boolean countRequired) {
-        this.pager.setCountRequired(countRequired);
+    public QueryCondition counted(boolean counted) {
+        this.pager.setCounted(counted);
         return this;
     }
 
     public boolean countRequired() {
-        return this.pager.countRequired();
+        return this.pager.isCounted();
     }
 
     public Pager getPager() {
@@ -297,7 +297,7 @@ public final class QueryCondition {
     }
 
     public <T> String getStringEq(GetString<T> getter) {
-        return getString(getter, SqlOperator.EQ.key());
+        return getString(getter, ValueOperator.EQ.key());
     }
 
     public static <T> String key(ClassGetter<T, ?> getter) {

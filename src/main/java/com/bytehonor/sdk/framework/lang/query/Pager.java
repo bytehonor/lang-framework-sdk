@@ -5,7 +5,7 @@ import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
 /**
  * 分页参数：offset、limit，以及是否需要总数。
  * <p>
- * {@code countRequired} 有两个来源，语义必须显式给出，不要依赖默认值：
+ * {@code counted} 有两个来源，语义必须显式给出，不要依赖默认值：
  * </p>
  * <ul>
  * <li>本类默认 {@code false}：由业务代码直接构造时表示「只要本页数据」；</li>
@@ -19,19 +19,19 @@ import com.bytehonor.sdk.framework.lang.constant.HttpConstants;
  */
 public final class Pager {
 
-    private boolean countRequired;
+    private boolean counted;
 
     private int offset;
 
     private int limit;
 
     public Pager() {
-        this.countRequired = false;
+        this.counted = false;
         this.offset = HttpConstants.OFFSET_DEF;
         this.limit = HttpConstants.LIMIT_DEF;
     }
 
-    public static Pager def() {
+    public static Pager plain() {
         return new Pager();
     }
 
@@ -39,20 +39,20 @@ public final class Pager {
         return of(false, offset, limit);
     }
 
-    public static Pager of(boolean countRequired, int offset, int limit) {
+    public static Pager of(boolean counted, int offset, int limit) {
         Pager model = new Pager();
-        model.setCountRequired(countRequired);
+        model.setCounted(counted);
         model.setOffset(offset);
         model.setLimit(limit);
         return model;
     }
 
-    public boolean countRequired() {
-        return countRequired;
+    public boolean isCounted() {
+        return counted;
     }
 
-    public void setCountRequired(boolean countRequired) {
-        this.countRequired = countRequired;
+    public void setCounted(boolean counted) {
+        this.counted = counted;
     }
 
     public int getOffset() {

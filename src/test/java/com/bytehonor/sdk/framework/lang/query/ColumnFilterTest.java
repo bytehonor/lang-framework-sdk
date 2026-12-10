@@ -11,7 +11,7 @@ import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 import com.bytehonor.sdk.framework.lang.constant.ValueKind;
 
 public class ColumnFilterTest {
@@ -19,13 +19,13 @@ public class ColumnFilterTest {
     @Test
     public void of_shouldRejectNullColumn() {
         assertThrows(NullPointerException.class,
-                () -> ColumnFilter.of(null, "v", ValueKind.STRING, SqlOperator.EQ));
+                () -> ColumnFilter.of(null, "v", ValueKind.STRING, ValueOperator.EQ));
     }
 
     @Test
     public void of_shouldRejectNullKind() {
         assertThrows(NullPointerException.class,
-                () -> ColumnFilter.of("name", "v", null, SqlOperator.EQ));
+                () -> ColumnFilter.of("name", "v", null, ValueOperator.EQ));
     }
 
     @Test
@@ -37,13 +37,13 @@ public class ColumnFilterTest {
     @Test
     public void of_shouldRejectLikeOnNonString() {
         assertThrows(IllegalArgumentException.class,
-                () -> ColumnFilter.of("age", 18, ValueKind.INTEGER, SqlOperator.LIKE));
+                () -> ColumnFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE));
     }
 
     @Test
     public void of_shouldProvideClearMessageWhenLikeOnNonString() {
         try {
-            ColumnFilter.of("age", 18, ValueKind.INTEGER, SqlOperator.LIKE);
+            ColumnFilter.of("age", 18, ValueKind.INTEGER, ValueOperator.LIKE);
         } catch (IllegalArgumentException e) {
             assertNotNull(e.getMessage());
             assertTrue(e.getMessage().contains("LIKE operator only supports String type"));

@@ -8,8 +8,8 @@ public class SqlOperatorTestGte {
 
     @Test
     public void test() {
-        assertTrue(SqlOperator.EGT == SqlOperator.keyOf("gte"));
-        assertTrue(SqlOperator.ELT == SqlOperator.keyOf("lte"));
+        assertTrue(ValueOperator.EGT == ValueOperator.keyOf("gte"));
+        assertTrue(ValueOperator.ELT == ValueOperator.keyOf("lte"));
     }
 
 }

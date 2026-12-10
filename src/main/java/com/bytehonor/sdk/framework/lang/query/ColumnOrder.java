@@ -2,7 +2,7 @@ package com.bytehonor.sdk.framework.lang.query;
 
 import java.util.Objects;
 
-import com.bytehonor.sdk.framework.lang.constant.SqlOperator;
+import com.bytehonor.sdk.framework.lang.constant.ValueOperator;
 
 /**
  * 单条排序项：列名 + 排序方向。不可变。
@@ -27,11 +27,11 @@ public final class ColumnOrder {
     }
 
     public static ColumnOrder desc(String column) {
-        return of(column, SqlOperator.DESC.opt());
+        return of(column, ValueOperator.DESC.opt());
     }
 
     public static ColumnOrder asc(String column) {
-        return of(column, SqlOperator.ASC.opt());
+        return of(column, ValueOperator.ASC.opt());
     }
 
     public String getColumn() {

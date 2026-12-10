@@ -21,7 +21,7 @@ import java.util.Map;
  * @author lijianqiang
  *
  */
-public enum SqlOperator {
+public enum ValueOperator {
 
     EQ("eq", "="),
 
@@ -51,14 +51,14 @@ public enum SqlOperator {
 
     ;
 
-    private static final Map<String, SqlOperator> BY_KEY;
+    private static final Map<String, ValueOperator> BY_KEY;
 
     private static final Map<String, String> MAPPING;
 
     static {
-        Map<String, SqlOperator> m = new HashMap<String, SqlOperator>();
-        for (SqlOperator v : values()) {
-            SqlOperator prev = m.putIfAbsent(v.key, v);
+        Map<String, ValueOperator> m = new HashMap<String, ValueOperator>();
+        for (ValueOperator v : values()) {
+            ValueOperator prev = m.putIfAbsent(v.key, v);
             if (prev != null) {
                 throw new IllegalStateException("duplicate key: " + v.key);
             }
@@ -74,7 +74,7 @@ public enum SqlOperator {
 
     private final String opt;
 
-    private SqlOperator(String key, String opt) {
+    private ValueOperator(String key, String opt) {
         this.key = key;
         this.opt = opt;
     }
@@ -89,7 +89,7 @@ public enum SqlOperator {
      * @param key 操作符 key，大小写不敏感
      * @return 操作符，未登记时返回 null
      */
-    public static SqlOperator keyOf(String key) {
+    public static ValueOperator keyOf(String key) {
         if (key == null) {
             return null;
         }
