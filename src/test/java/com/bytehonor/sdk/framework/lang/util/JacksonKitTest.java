@@ -91,7 +91,7 @@ public class JacksonKitTest {
         Inner inner = new Inner();
         inner.setKey("rule-2");
         MutableList model = new MutableList();
-        model.setInners(new ArrayList<Inner>(List.of(inner)));
+        model.setInners(List.of(inner));
 
         String json = JacksonKit.toJson(model);
         MutableList back = JacksonKit.fromJson(json, MutableList.class);
