@@ -18,10 +18,6 @@ public class HttpConstants {
 
     public static final String OFFSET_KEY = "offset";
 
-    public static final String ORDER_KEY = "order";
-
-    public static final String ORDER_DEF = "id";
-
     public static final String SORT_KEY = "sort";
 
     public static final String SORT_ASC = "asc";
