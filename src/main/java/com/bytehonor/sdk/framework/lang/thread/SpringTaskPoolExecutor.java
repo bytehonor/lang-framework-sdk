@@ -16,18 +16,12 @@ public class SpringTaskPoolExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(SpringTaskPoolExecutor.class);
 
-    private static final String NAMED = "spring-task-thread-";
-
     private final ExecutorService service;
 
     private SpringTaskPoolExecutor() {
-        this.service = ThreadPoolBuilder.half(NAMED);
+        this.service = ThreadPoolBuilder.full("spring-task-thread-");
     }
 
-    /**
-     * 延迟加载(线程安全)
-     *
-     */
     private static class LazyHolder {
         private static SpringTaskPoolExecutor SINGLE = new SpringTaskPoolExecutor();
     }

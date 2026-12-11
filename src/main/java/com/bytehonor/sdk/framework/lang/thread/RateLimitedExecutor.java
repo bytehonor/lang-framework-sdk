@@ -17,12 +17,10 @@ public class RateLimitedExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RateLimitedExecutor.class);
 
-    private static final String NAMED = "rate-limited-thread-";
-
     private final ExecutorService service;
 
     private RateLimitedExecutor() {
-        this.service = ThreadPoolBuilder.single(NAMED);
+        this.service = ThreadPoolBuilder.single("rate-limited-thread-");
     }
 
     private static class LazyHolder {

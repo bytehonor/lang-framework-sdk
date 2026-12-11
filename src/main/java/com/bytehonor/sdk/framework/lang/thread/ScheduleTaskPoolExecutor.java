@@ -8,20 +8,23 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 
 /**
- * 基于 CPU 核数的 {@link java.util.concurrent.ScheduledExecutorService} 单例，用于定时/延迟任务调度。
+ * 基于 CPU 核数的 {@link java.util.concurrent.ScheduledExecutorService}
+ * 单例，用于定时/延迟任务调度。
  *
  * @author lijianqiang
  *
  */
 public class ScheduleTaskPoolExecutor {
 
-    private static final String NAMED = "schedule-task-thread-";
-
     private final ScheduledExecutorService service;
 
     private ScheduleTaskPoolExecutor() {
+        this.service = build();
+    }
+
+    private static ScheduledExecutorService build() {
         int nThreads = Runtime.getRuntime().availableProcessors();
-        this.service = Executors.newScheduledThreadPool(nThreads, new CustomizableThreadFactory(NAMED));
+        return Executors.newScheduledThreadPool(nThreads, new CustomizableThreadFactory("schedule-task-thread-"));
     }
 
     private static class LazyHolder {

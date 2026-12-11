@@ -49,6 +49,7 @@ public class SafeTaskTest {
     public void runShouldSurviveNullPointerException() {
         // NPE 是最常见的业务异常（漏判空），同样不能让线程池感知
         SafeTask task = new SafeTask() {
+            @SuppressWarnings("null")
             @Override
             public void handle() {
                 String value = null;
