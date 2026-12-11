@@ -5,7 +5,7 @@ import java.time.Duration;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 
-public final class GoogleCache {
+public final class CacheCreator {
 
     public static <K, V> Cache<K, V> build(int size, Duration duration) {
         return CacheBuilder.newBuilder().initialCapacity(size).maximumSize(1024 * size).expireAfterWrite(duration)
