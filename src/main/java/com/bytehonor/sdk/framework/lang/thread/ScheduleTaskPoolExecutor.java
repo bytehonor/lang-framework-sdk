@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit;
  * @author lijianqiang
  *
  */
-public class ScheduleTaskPoolExecutor {
+public final class ScheduleTaskPoolExecutor {
 
     private final ScheduledExecutorService service;
 

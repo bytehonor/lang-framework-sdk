@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.util.RandomKit;
  * @author lijianqiang
  *
  */
-public class Sleep {
+public final class Sleep {
 
     private static final Logger LOG = LoggerFactory.getLogger(Sleep.class);
 

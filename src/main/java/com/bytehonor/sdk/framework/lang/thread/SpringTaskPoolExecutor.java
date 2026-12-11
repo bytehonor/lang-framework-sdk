@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
  * @author lijianqiang
  *
  */
-public class SpringTaskPoolExecutor {
+public final class SpringTaskPoolExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(SpringTaskPoolExecutor.class);
 

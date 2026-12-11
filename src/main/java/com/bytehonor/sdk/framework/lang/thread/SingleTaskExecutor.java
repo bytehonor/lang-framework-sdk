@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
  * @author lijianqiang
  *
  */
-public class SingleTaskExecutor {
+public final class SingleTaskExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(SingleTaskExecutor.class);
 

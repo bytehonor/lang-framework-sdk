@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
  * @author lijianqiang
  *
  */
-public class RateLimitedExecutor {
+public final class RateLimitedExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RateLimitedExecutor.class);
 
