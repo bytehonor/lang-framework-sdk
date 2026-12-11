@@ -4,12 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Set;
+
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
-import com.google.common.collect.Sets;
 
 public class WordFilterTest {
 
@@ -20,11 +21,11 @@ public class WordFilterTest {
         WordFilter filter = WordFilter.of("one    ", "     two");
         LOG.info("filter:{}", filter);
 
-        boolean isOk1 = filter.match(Sets.newHashSet("one", "two"));
-        boolean isOk2 = filter.match(Sets.newHashSet("one")) == false;
-        boolean isOk3 = filter.match(Sets.newHashSet("two")) == false;
-        boolean isOk4 = filter.match(Sets.newHashSet("one", "two", "three"));
-        boolean isOk5 = filter.match(Sets.newHashSet("one1", "two", "three")) == false;
+        boolean isOk1 = filter.match(Set.of("one", "two"));
+        boolean isOk2 = filter.match(Set.of("one")) == false;
+        boolean isOk3 = filter.match(Set.of("two")) == false;
+        boolean isOk4 = filter.match(Set.of("one", "two", "three"));
+        boolean isOk5 = filter.match(Set.of("one1", "two", "three")) == false;
 
         LOG.info("test1 {}, {}, {}, {}, {}", isOk1, isOk2, isOk3, isOk4, isOk5);
         assertTrue(isOk1 && isOk2 && isOk3 && isOk4 && isOk5, "test1");
