@@ -3,6 +3,7 @@ package com.bytehonor.sdk.framework.lang.thread;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 
@@ -35,5 +36,10 @@ public final class ThreadPoolBuilder {
     public static ExecutorService full(String name) {
         int nThreads = Runtime.getRuntime().availableProcessors();
         return build(nThreads, name);
+    }
+    
+    public static ScheduledExecutorService schedule(String name) {
+        int nThreads = Runtime.getRuntime().availableProcessors();
+        return Executors.newScheduledThreadPool(nThreads, new CustomizableThreadFactory(name));
     }
 }

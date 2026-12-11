@@ -1,11 +1,8 @@
 package com.bytehonor.sdk.framework.lang.thread;
 
 import java.util.Objects;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 
 /**
  * 基于 CPU 核数的 {@link java.util.concurrent.ScheduledExecutorService}
@@ -19,12 +16,7 @@ public class ScheduleTaskPoolExecutor {
     private final ScheduledExecutorService service;
 
     private ScheduleTaskPoolExecutor() {
-        this.service = build();
-    }
-
-    private static ScheduledExecutorService build() {
-        int nThreads = Runtime.getRuntime().availableProcessors();
-        return Executors.newScheduledThreadPool(nThreads, new CustomizableThreadFactory("schedule-task-thread-"));
+        this.service = ThreadPoolBuilder.schedule("schedule-task-thread-");
     }
 
     private static class LazyHolder {
