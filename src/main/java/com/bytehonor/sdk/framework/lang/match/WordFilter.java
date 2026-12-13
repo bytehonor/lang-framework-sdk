@@ -23,51 +23,51 @@ import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 public class WordFilter {
 
     private final Set<String> targets;
-    
+
     private WordFilter() {
         this.targets = new HashSet<String>();
     }
 
-    public static WordFilter of(String... words) {
-        return of(Arrays.asList(words));
+    public static WordFilter of(String... terms) {
+        return of(Arrays.asList(terms));
     }
 
     /**
      * 统一转换成小写
      * 
-     * @param words
+     * @param terms
      * @return
      */
-    public static WordFilter of(List<String> words) {
-        if (CollectionKit.isEmpty(words)) {
-            throw new LangFrameworkException("words cannt be empty");
+    public static WordFilter of(List<String> terms) {
+        if (CollectionKit.isEmpty(terms)) {
+            throw new LangFrameworkException("terms cannt be empty");
         }
 
         WordFilter filter = new WordFilter();
-        for (String word : words) {
-            filter.add(format(word));
+        for (String term : terms) {
+            filter.add(term);
         }
         if (filter.isEmpty()) {
-            throw new LangFrameworkException("words cannt be empty");
+            throw new LangFrameworkException("terms cannt be empty");
         }
 
         return filter;
     }
 
-    public static String format(String word) {
-        if (StringKit.isEmpty(word)) {
+    public static String format(String term) {
+        if (StringKit.isEmpty(term)) {
             return "";
         }
-        return word.trim().toLowerCase(Locale.ROOT);
+        return term.trim().toLowerCase(Locale.ROOT);
     }
 
-    public boolean match(Set<String> words) {
-        if (CollectionKit.isEmpty(words) || isEmpty()) {
+    public boolean match(Set<String> terms) {
+        if (CollectionKit.isEmpty(terms) || isEmpty()) {
             return false;
         }
 
         for (String target : targets) {
-            if (words.contains(target) == false) {
+            if (terms.contains(target) == false) {
                 return false;
             }
         }
@@ -77,18 +77,19 @@ public class WordFilter {
     public Set<String> getWords() {
         return targets;
     }
-    
+
     private void add(String target) {
-        if (StringKit.isEmpty(target)) {
+        String format = format(target);
+        if (StringKit.isEmpty(format)) {
             return;
         }
-        targets.add(target);
+        targets.add(format);
     }
-    
+
     public boolean isEmpty() {
         return targets.isEmpty();
     }
-    
+
     @Override
     public String toString() {
         return CollectionKit.strings(targets);
