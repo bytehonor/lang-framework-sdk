@@ -95,9 +95,9 @@ public class TermMatcherTest {
     @Test
     public void test5() {
         String text = "这是中文english夹杂 在一起的text";
-        Set<String> words = TermMatcher.plain().words(text);
-        LOG.info("test5 words:({})", words);
-        assertTrue(words.contains("english") && words.contains("中文"), "test5");
+        Set<String> terms = TermMatcher.plain().terms(text);
+        LOG.info("test5 terms:({})", terms);
+        assertTrue(terms.contains("english") && terms.contains("中文"), "test5");
     }
 
     @Test
@@ -112,9 +112,9 @@ public class TermMatcherTest {
     @Test
     public void test7() {
         String text = "这是中文English还有123456789夹杂 在一起的tEXt";
-        Set<String> words = TermMatcher.plain(2, 3).words(text);
-        LOG.info("test7 words:({})", words);
-        assertTrue(words.contains("english") && words.contains("123456789"), "test7");
+        Set<String> terms = TermMatcher.plain(2, 3).terms(text);
+        LOG.info("test7 terms:({})", terms);
+        assertTrue(terms.contains("english") && terms.contains("123456789"), "test7");
     }
 
     @Test
@@ -165,10 +165,10 @@ public class TermMatcherTest {
     @Test
     public void test12() {
         String text = "这是中文English还有123456789夹杂 在一起的tEXt";
-        Set<String> words = TermMatcher.plain(1, 1).words(text);
-        LOG.info("test12 words:({})", words);
-        assertTrue(words.contains("english") && words.contains("123456789"), "test12");
-        assertTrue(words.contains("这"));
-        assertTrue(words.contains("text"));
+        Set<String> terms = TermMatcher.plain(1, 1).terms(text);
+        LOG.info("test12 terms:({})", terms);
+        assertTrue(terms.contains("english") && terms.contains("123456789"), "test12");
+        assertTrue(terms.contains("这"));
+        assertTrue(terms.contains("text"));
     }
 }

@@ -25,34 +25,34 @@ public class StringBase64UtilsTest {
 
     @Test
     public void test2() {
-        String word = "佩洛西";// "5L2p5rSb6KW_"
-        String base = StringBase64Utils.encodeSafe(word);
-        String word1 = StringBase64Utils.decodeSafe(base);
-        LOG.info("test2: {}, {}, {}", word, base, word1);
-        assertTrue(word.equals(word1), "test2");
+        String text = "佩洛西";// "5L2p5rSb6KW_"
+        String base = StringBase64Utils.encodeSafe(text);
+        String decoded = StringBase64Utils.decodeSafe(base);
+        LOG.info("test2: {}, {}, {}", text, base, decoded);
+        assertTrue(text.equals(decoded), "test2");
     }
 
     @Test
     public void test3() {
-        List<String> words = new ArrayList<String>();
-        words.add("中文");
-        words.add("中文abc");
-        words.add("中文abc_+");
-        words.add("abced");
-        words.add("比特币");
-        words.add("挖矿");
-        words.add("加密货币");
-        
+        List<String> texts = new ArrayList<String>();
+        texts.add("中文");
+        texts.add("中文abc");
+        texts.add("中文abc_+");
+        texts.add("abced");
+        texts.add("比特币");
+        texts.add("挖矿");
+        texts.add("加密货币");
+
         int success = 0;
-        for (String word : words) {
-            String base = StringBase64Utils.encodeSafe(word);
-            String word1 = StringBase64Utils.decodeSafe(base);
-            LOG.info("test3 {}, {}, {}", word, base, word1);
-            if (word.equals(word1)) {
+        for (String text : texts) {
+            String base = StringBase64Utils.encodeSafe(text);
+            String decoded = StringBase64Utils.decodeSafe(base);
+            LOG.info("test3 {}, {}, {}", text, base, decoded);
+            if (text.equals(decoded)) {
                 success++;
             }
         }
 
-        assertTrue(words.size() == success, "test");
+        assertTrue(texts.size() == success, "test");
     }
 }

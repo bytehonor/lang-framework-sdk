@@ -17,8 +17,8 @@ public class TextSplitterTest {
     @Test
     public void test() {
         String src = "aaa,bbb ，c cc,ddd，d，，   ，，,,,x";
-        List<String> words = TextSplitter.split(src);
-        for (String s : words) {
+        List<String> parts = TextSplitter.split(src);
+        for (String s : parts) {
             LOG.info("0:({})", s);
         }
 
@@ -57,8 +57,8 @@ public class TextSplitterTest {
     @Test
     public void test3() {
         String src = "aaaaa";
-        List<String> words = TextSplitter.split(src);
-        for (String s : words) {
+        List<String> parts = TextSplitter.split(src);
+        for (String s : parts) {
             LOG.info("test3:({})", s);
         }
 

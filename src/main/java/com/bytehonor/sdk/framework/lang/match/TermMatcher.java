@@ -16,20 +16,20 @@ import com.bytehonor.sdk.framework.lang.text.TextSplitter;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**
- * 文本关键词匹配：将输入拆成“词”集合后，与多组 {@link TermRule} 比较。
+ * 文本关键词匹配：将输入拆成词项（term）集合后，与多组 {@link TermRule} 比较。
  *
  * <p>
- * 支持的字符类别见 {@link #prepare(String)} / {@link #words(String)}：英文、数字、汉字及空格；
+ * 支持的字符类别见 {@link #prepare(String)} / {@link #terms(String)}：英文、数字、汉字及空格；
  * 英文与数字可混合为一段；纯汉字超过 {@value #CHINESE_MAX_LENGTH} 个字时会再切成更短片段参与匹配。
- * 参与匹配的词长度下限为 {@value #WORD_MIN_LENGTH}。
+ * 参与匹配的词项长度下限为 {@value #TERM_MIN_LENGTH}。
  * </p>
  *
  * <p>
  * 规则（组间均为 OR，组内为 AND，与 {@link TermRule} 一致）：
  * </p>
  * <ol>
- * <li>先判断排除：任一排除组的词全部出现在拆分结果中 → 整体不匹配；</li>
- * <li>再判断包含：任一包含组的词全部出现 → 匹配成功；否则不匹配。</li>
+ * <li>先判断排除：任一排除组的词项全部出现在拆分结果中 → 整体不匹配；</li>
+ * <li>再判断包含：任一包含组的词项全部出现 → 匹配成功；否则不匹配。</li>
  * </ol>
  *
  * @author lijianqiang
@@ -37,15 +37,15 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
 public class TermMatcher {
 
     private enum TokenType {
-        WORD,
+        ALNUM,
         CHINESE,
         INVALID
     }
 
-    private static final int WORD_MIN_LENGTH = 2;
+    private static final int TERM_MIN_LENGTH = 2;
     private static final int CHINESE_MAX_LENGTH = 4;
 
-    private final int wordMinLength;
+    private final int termMinLength;
     private final int chineseMaxLength;
     /**
      * 排除的条件, 满足一组就排除 or
@@ -57,32 +57,32 @@ public class TermMatcher {
      */
     private final List<TermRule> includers;
     
-    private TermMatcher(int wordMinLength, int chineseMaxLength) {
-        this.wordMinLength = wordMinLength;
+    private TermMatcher(int termMinLength, int chineseMaxLength) {
+        this.termMinLength = termMinLength;
         this.chineseMaxLength = chineseMaxLength;
         this.excluders = new ArrayList<TermRule>();
         this.includers = new ArrayList<TermRule>();
     }
 
     public static TermMatcher plain() {
-        return plain(WORD_MIN_LENGTH, CHINESE_MAX_LENGTH);
+        return plain(TERM_MIN_LENGTH, CHINESE_MAX_LENGTH);
     }
     
-    public static TermMatcher plain(int wordMinLength, int chineseMaxLength) {
-        return new TermMatcher(wordMinLength, chineseMaxLength);
+    public static TermMatcher plain(int termMinLength, int chineseMaxLength) {
+        return new TermMatcher(termMinLength, chineseMaxLength);
     }
     
-    public TermMatcher exclude(String... words) {
-        Objects.requireNonNull(words, "words");
+    public TermMatcher exclude(String... terms) {
+        Objects.requireNonNull(terms, "terms");
 
-        this.excluders.add(TermRule.of(words));
+        this.excluders.add(TermRule.of(terms));
         return this;
     }
 
-    public TermMatcher include(String... words) {
-        Objects.requireNonNull(words, "words");
+    public TermMatcher include(String... terms) {
+        Objects.requireNonNull(terms, "terms");
 
-        this.includers.add(TermRule.of(words));
+        this.includers.add(TermRule.of(terms));
         return this;
     }
 
@@ -95,15 +95,15 @@ public class TermMatcher {
             return false;
         }
 
-        final Set<String> words = words(text);
-        if (CollectionKit.isEmpty(words)) {
+        final Set<String> terms = terms(text);
+        if (CollectionKit.isEmpty(terms)) {
             return false;
         }
 
-        if (doMatch(words, this.excluders)) {
+        if (doMatch(terms, this.excluders)) {
             return false;
         }
-        return doMatch(words, this.includers);
+        return doMatch(terms, this.includers);
     }
 
     public List<TermRule> getExcluders() {
@@ -129,7 +129,7 @@ public class TermMatcher {
      * @param text
      * @return
      */
-    public Set<String> words(String text) {
+    public Set<String> terms(String text) {
         // 只保留 英文,数字,汉字,空格
         text = prepare(text);
         if (StringKit.isEmpty(text)) {
@@ -139,11 +139,11 @@ public class TermMatcher {
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         for (String raw : raws) {
-            if (raw.length() < wordMinLength) {
+            if (raw.length() < termMinLength) {
                 continue;
             }
             TokenType type = tokenType(raw);
-            if (type == TokenType.WORD) {
+            if (type == TokenType.ALNUM) {
                 result.add(raw); // 英文、数字、英文数字, 直接使用
                 continue;
             }
@@ -192,7 +192,7 @@ public class TermMatcher {
             return TokenType.INVALID;
         }
         if (hasLetter || hasNumber) {
-            return TokenType.WORD;
+            return TokenType.ALNUM;
         }
         return TokenType.INVALID;
     }
@@ -200,7 +200,7 @@ public class TermMatcher {
     private void addChineseParts(String chinese, Set<String> result) {
         Set<String> parts = TextSlicer.slice(chinese, chineseMaxLength);
         for (String part : parts) {
-            if (part.length() < wordMinLength) {
+            if (part.length() < termMinLength) {
                 continue;
             }
             result.add(part);
@@ -248,13 +248,13 @@ public class TermMatcher {
         return PatternKit.isChineseChar(last) != PatternKit.isChineseChar(now);
     }
 
-    private static boolean doMatch(Set<String> words, List<TermRule> filters) {
-        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(filters)) {
+    private static boolean doMatch(Set<String> terms, List<TermRule> rules) {
+        if (CollectionKit.isEmpty(terms) || CollectionKit.isEmpty(rules)) {
             return false;
         }
 
-        for (TermRule filter : filters) {
-            if (filter.match(words)) {
+        for (TermRule rule : rules) {
+            if (rule.match(terms)) {
                 return true;
             }
         }

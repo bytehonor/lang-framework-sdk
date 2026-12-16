@@ -74,7 +74,7 @@ public class TermRule {
         return true;
     }
 
-    public Set<String> getWords() {
+    public Set<String> getTerms() {
         return targets;
     }
 

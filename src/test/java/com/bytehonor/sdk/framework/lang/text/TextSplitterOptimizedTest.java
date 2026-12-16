@@ -17,15 +17,15 @@ public class TextSplitterOptimizedTest {
     @Test
     public void split_shouldNormalizeChineseCommaAndSkipEmptyParts() {
         String src = "aaa,bbb ，c cc,ddd，d，，   ，，,,,x";
-        List<String> words = TextSplitter.split(src);
-        assertEquals(Arrays.asList("aaa", "bbb ", "c cc", "ddd", "d", "   ", "x"), words);
+        List<String> parts = TextSplitter.split(src);
+        assertEquals(Arrays.asList("aaa", "bbb ", "c cc", "ddd", "d", "   ", "x"), parts);
     }
 
     @Test
     public void splitWithBlank_shouldSkipRepeatedAndBoundaryBlanks() {
         String text = " 1 a bc def       adsfasdfasdf ";
-        List<String> words = TextSplitter.splitWithBlank(text);
-        assertEquals(Arrays.asList("1", "a", "bc", "def", "adsfasdfasdf"), words);
+        List<String> parts = TextSplitter.splitWithBlank(text);
+        assertEquals(Arrays.asList("1", "a", "bc", "def", "adsfasdfasdf"), parts);
     }
 
     @Test
@@ -41,7 +41,7 @@ public class TextSplitterOptimizedTest {
 
     @Test
     public void toSet_shouldUseSameDelimiterRulesAsSplit() {
-        Set<String> words = TextSplitter.toSet("a  b a ", CharConstants.BLANK);
-        assertEquals(new HashSet<>(Arrays.asList("a", "b")), words);
+        Set<String> parts = TextSplitter.toSet("a  b a ", CharConstants.BLANK);
+        assertEquals(new HashSet<>(Arrays.asList("a", "b")), parts);
     }
 }
