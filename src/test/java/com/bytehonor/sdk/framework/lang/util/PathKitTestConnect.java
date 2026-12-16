@@ -1,46 +1,72 @@
 package com.bytehonor.sdk.framework.lang.util;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-@Tag("network")
+/**
+ * {@link PathKit#connect(String...)} 单元测试（等价于原 ResourceKit.pathWith）。
+ */
 public class PathKitTestConnect {
-
-    private static final Logger LOG = LoggerFactory.getLogger(PathKitTestConnect.class);
-
-    @Test
-    public void testConnectDirWhitEnd() {
-        String rootDir = "/dir/";
-        String sub1 = "name";
-        String sub2 = "name";
-        String sub3 = "/name";
-        String sub4 = "/name/";
-        String target = "/dir/name/";
-        boolean res1 = target.equals(PathKit.connectWithEnd(rootDir, sub1));
-        boolean res2 = target.equals(PathKit.connectWithEnd(rootDir, sub2));
-        boolean res3 = target.equals(PathKit.connectWithEnd(rootDir, sub3));
-        boolean res4 = target.equals(PathKit.connectWithEnd(rootDir, sub4));
-        boolean res = res1 && res2 && res3 && res4;
-        assertTrue(res, "*testConnectDirWhitEnd*");
-    }
 
     @Test
     public void testConnectPath() {
-        String rootDir = "/dir/";
-        String sub1 = "name";
-        String sub2 = "name";
-        String sub3 = "/name";
-        String target = "/dir/name";
-        boolean res1 = target.equals(PathKit.connect(rootDir, sub1));
-        boolean res2 = target.equals(PathKit.connect(rootDir, sub2));
-        boolean res3 = target.equals(PathKit.connect(rootDir, sub3));
+        assertEquals("/dir/name", PathKit.connect("/dir/", "name"));
+        assertEquals("/dir/name", PathKit.connect("/dir/", "/name"));
+    }
 
-        LOG.info("{}, {}, {}", res1, res2, res3);
-        boolean res = res1 && res2 && res3;
-        assertTrue(res, "*testConnectPath*");
+    @Test
+    public void testConnectNormal() {
+        assertEquals("/a/b", PathKit.connect("a", "b"));
+        assertEquals("/images/2026/a.png", PathKit.connect("images", "2026", "a.png"));
+    }
+
+    @Test
+    public void testConnectNormalizeSlashes() {
+        // 每段仅保留一个前导斜杠，去除尾部斜杠
+        assertEquals("/a/b", PathKit.connect("/a/", "/b/"));
+        assertEquals("/a/b", PathKit.connect("/a", "b/"));
+        assertEquals("/a/b", PathKit.connect("a/", "/b"));
+        assertEquals("/a/b/c", PathKit.connect("a", "/b", "c/"));
+        assertEquals("/a/b", PathKit.connect("//a//", "//b//"));
+    }
+
+    @Test
+    public void testConnectSinglePath() {
+        assertEquals("/a", PathKit.connect("a"));
+        assertEquals("/a", PathKit.connect("a/"));
+        assertEquals("/a", PathKit.connect("/a"));
+        assertEquals("/a", PathKit.connect("//a"));
+        assertEquals("/a/b/c", PathKit.connect("a/b/c"));
+    }
+
+    @Test
+    public void testConnectSkipsNullAndBlank() {
+        assertEquals("/a/b", PathKit.connect(null, "a", null, "b", null));
+        assertEquals("/a/b", PathKit.connect("a", "", "  ", "b"));
+        assertEquals("/a/b", PathKit.connect("", "a", "\t", "b", ""));
+    }
+
+    @Test
+    public void testConnectEmptyOrAllBlank() {
+        assertEquals("", PathKit.connect());
+        assertEquals("", PathKit.connect(""));
+        assertEquals("", PathKit.connect("  "));
+        assertEquals("", PathKit.connect(null, "", "   "));
+    }
+
+    @Test
+    public void testConnectRootOnly() {
+        // 与 format("/") 语义一致：纯斜杠段视为空路径
+        assertEquals("", PathKit.connect("/"));
+        assertEquals("", PathKit.connect("///"));
+    }
+
+    @Test
+    public void testConnectNullArrayThrows() {
+        NullPointerException ex = assertThrows(NullPointerException.class,
+                () -> PathKit.connect((String[]) null));
+        assertEquals("paths", ex.getMessage());
     }
 }

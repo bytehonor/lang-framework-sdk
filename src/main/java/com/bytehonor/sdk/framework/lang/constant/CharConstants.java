@@ -27,4 +27,12 @@ public class CharConstants {
      * 中文逗号
      */
     public static final char COMMA_CN = '，';
+    
+    public static final char DOT = '.';
+
+    public static final char SLASH = '/';
+
+    public static final char QUT = '?';
+
+    public static final char HASH = '#';
 }
