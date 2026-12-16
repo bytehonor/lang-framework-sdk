@@ -66,10 +66,11 @@ public final class CollectionKit {
 
     @SafeVarargs
     public static <T extends @Nullable Object> ArrayList<T> listOf(T... items) {
-        ArrayList<T> list = new ArrayList<T>();
-        if (items == null) {
-            return list;
+        if (items == null || items.length == 0) {
+            return new ArrayList<T>();
         }
+        // 按入参长度预分配容量，避免首次 add 时分配默认容量 10 及后续扩容
+        ArrayList<T> list = new ArrayList<T>(items.length);
         for (T item : items) {
             if (item != null) {
                 list.add(item);
@@ -80,15 +81,17 @@ public final class CollectionKit {
 
     @SafeVarargs
     public static <T extends @Nullable Object> HashSet<T> setOf(T... items) {
-        HashSet<T> list = new HashSet<T>();
-        if (items == null) {
-            return list;
+        if (items == null || items.length == 0) {
+            return new HashSet<T>();
         }
+        // 按 0.75 负载因子预留容量，避免 add 过程中多次扩容
+        int initialCapacity = (int) (items.length / 0.75f) + 1;
+        HashSet<T> set = new HashSet<T>(initialCapacity);
         for (T item : items) {
             if (item != null) {
-                list.add(item);
+                set.add(item);
             }
         }
-        return list;
+        return set;
     }
 }
