@@ -6,6 +6,7 @@ import java.util.HashSet;
 
 import org.jspecify.annotations.Nullable;
 
+import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.constant.StringConstants;
 
 public final class CollectionKit {
@@ -51,10 +52,10 @@ public final class CollectionKit {
             if (quoted) {
                 sb.append('\'');
             }
-            sb.append(StringConstants.COM);
+            sb.append(CharConstants.COMMA);
         }
         // 去掉末尾多拼接的一个分隔符，避免 toString 后再 substring 产生额外字符串拷贝
-        sb.setLength(sb.length() - StringConstants.COM.length());
+        sb.setLength(sb.length() - 1);
         return sb.toString();
     }
 

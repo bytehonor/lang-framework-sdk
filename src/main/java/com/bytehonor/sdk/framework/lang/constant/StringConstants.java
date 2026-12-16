@@ -1,7 +1,7 @@
 package com.bytehonor.sdk.framework.lang.constant;
 
 /**
- * 业务中常用的字符串片段常量（分隔符、空串等）。
+ * 字符串常量（单字符常量统一见 {@link CharConstants}）。
  *
  * @author lijianqiang
  *
@@ -9,19 +9,7 @@ package com.bytehonor.sdk.framework.lang.constant;
 public class StringConstants {
 
     /**
-     * 英文逗号
+     * 空串
      */
-    public static final String COM = ",";
-
-    /**
-     * 中文逗号
-     */
-    public static final String COMMA_CN = "，";
-
-    /**
-     * 一个空格
-     */
-    public static final String BLANK = " ";
-
     public static final String EMPTY = "";
 }
