@@ -10,13 +10,13 @@ public class DoubleMathUtilsTest {
 
     private static final Logger LOG = LoggerFactory.getLogger(DoubleMathUtilsTest.class);
 
-    private static Double DOU1 = 9.87654321;
+    private static final double DOU1 = 9.87654321;
 
-    private static Double DOU2 = 6.78912345;
+    private static final double DOU2 = 6.78912345;
 
     @Test
     public void testAdd() {
-        Double res = DoubleMathUtils.add(DOU1, DOU2);
+        double res = DoubleMathUtils.add(DOU1, DOU2);
         LOG.info("testAdd {} + {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
         assertTrue(isOk, "*testAdd*");
@@ -24,7 +24,7 @@ public class DoubleMathUtilsTest {
 
     @Test
     public void testSub() {
-        Double res = DoubleMathUtils.sub(DOU1, DOU2);
+        double res = DoubleMathUtils.sub(DOU1, DOU2);
         LOG.info("testSub {} - {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
         assertTrue(isOk, "*testSub*");
@@ -32,7 +32,7 @@ public class DoubleMathUtilsTest {
 
     @Test
     public void testMul() {
-        Double res = DoubleMathUtils.mul(DOU1, DOU2);
+        double res = DoubleMathUtils.mul(DOU1, DOU2);
         LOG.info("testMul {} * {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
         assertTrue(isOk, "*testMul*");
@@ -40,7 +40,7 @@ public class DoubleMathUtilsTest {
 
     @Test
     public void testDivideDoubleDouble() {
-        Double res = DoubleMathUtils.divide(DOU1, DOU2);
+        double res = DoubleMathUtils.divide(DOU1, DOU2);
         LOG.info("testDivide {} / {} = {}", DOU1, DOU2, res);
         boolean isOk = true;
         assertTrue(isOk, "*testDivideDoubleDouble*");
@@ -49,7 +49,7 @@ public class DoubleMathUtilsTest {
     @Test
     public void testDivideDoubleDoubleInteger() {
         int scale = 2;
-        Double res = DoubleMathUtils.divide(DOU1, DOU2, scale);
+        double res = DoubleMathUtils.divide(DOU1, DOU2, scale);
         LOG.info("testDivide {} / {} = {}, scale:{}", DOU1, DOU2, res, scale);
         boolean isOk = true;
         assertTrue(isOk, "*testDivideDoubleDoubleInteger*");

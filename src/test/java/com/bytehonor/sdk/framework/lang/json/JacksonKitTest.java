@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.framework.lang.util;
+package com.bytehonor.sdk.framework.lang.json;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
