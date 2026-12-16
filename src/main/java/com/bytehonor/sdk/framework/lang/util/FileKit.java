@@ -222,38 +222,4 @@ public final class FileKit {
             }
         }
     }
-
-    /**
-     * 有/结尾
-     * 
-     * @param path1
-     * @param path2
-     * @return
-     */
-    @Deprecated
-    public static String connectWithEnd(String path1, String path2) {
-        return PathKit.connectWithEnd(path1, path2);
-    }
-
-    /**
-     * 简单连接
-     * 
-     * @param path1
-     * @param path2
-     * @return
-     */
-    @Deprecated
-    public static String connect(String path1, String path2) {
-        return PathKit.connect(path1, path2);
-    }
-
-    @Deprecated
-    public static String subfixNoDot(String path) {
-        return PathKit.subfixNoDot(path);
-    }
-
-    @Deprecated
-    public static String subfixWithDot(String path) {
-        return PathKit.subfixWithDot(path);
-    }
 }
