@@ -146,7 +146,7 @@ public final class FileKit {
     public static void write(String filePath, String content) {
         RandomAccessFile raf = null;
         try {
-            pathExistOrMake(filePath);
+            ensurePath(filePath);
             raf = new RandomAccessFile(filePath, "rw");
             raf.write(content.getBytes());// 写入txt文件
         } catch (Exception e) {
@@ -168,7 +168,7 @@ public final class FileKit {
      * 
      * @param filePath 支持带文件名的Path：如：D:\news\2014\12\abc.text，和不带文件名的Path：如：D:\news\2014\12
      */
-    public static void pathExistOrMake(String filePath) {
+    public static void ensurePath(String filePath) {
         Objects.requireNonNull(filePath, "filePath");
 
         String paths[] = { "" };

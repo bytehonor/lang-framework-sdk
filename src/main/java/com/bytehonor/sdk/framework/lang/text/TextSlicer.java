@@ -70,8 +70,8 @@ public class TextSlicer {
      * @param text
      * @return
      */
-    public static List<String> sliceOrderd(String text) {
-        return sliceOrderd(text, 2);
+    public static List<String> sliceOrdered(String text) {
+        return sliceOrdered(text, 2);
     }
 
     /**
@@ -81,7 +81,7 @@ public class TextSlicer {
      * @param limit
      * @return
      */
-    public static List<String> sliceOrderd(String text, int limit) {
+    public static List<String> sliceOrdered(String text, int limit) {
         List<String> list = new ArrayList<String>();
         if (StringKit.isEmpty(text)) {
             return list;

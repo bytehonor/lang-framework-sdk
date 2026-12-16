@@ -23,7 +23,7 @@ public class FileKitTestDir {
 
     // @Test
     public void testIsExistDir() {
-        FileKit.pathExistOrMake("\\testfile\\2018\\");
+        FileKit.ensurePath("\\testfile\\2018\\");
 
         assertTrue(true, "*testIsExistDir*");
     }

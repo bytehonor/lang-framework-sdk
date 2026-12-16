@@ -25,7 +25,7 @@ public final class CollectionKit {
      * @param collection 待拼接集合
      * @return 拼接结果
      */
-    public static String joinSafe(Collection<?> collection) {
+    public static String joinQuoted(Collection<?> collection) {
         return join(collection, true);
     }
 
@@ -71,8 +71,8 @@ public final class CollectionKit {
         return join(collection);
     }
 
-    public static String stringsSafe(Collection<String> collection) {
-        return joinSafe(collection);
+    public static String stringsQuoted(Collection<String> collection) {
+        return joinQuoted(collection);
     }
 
     @SafeVarargs

@@ -159,7 +159,7 @@ public class StringKit {
         return src;
     }
 
-    public static String optionals(String src) {
+    public static String optional(String src) {
         return optional(src, "");
     }
 

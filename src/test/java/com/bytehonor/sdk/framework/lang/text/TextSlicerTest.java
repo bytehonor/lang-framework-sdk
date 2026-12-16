@@ -46,7 +46,7 @@ public class TextSlicerTest {
     @Test
     public void testSliceOrderd() {
         String text = "昨日全天上海无新增新型冠状病毒肺炎确诊病例";
-        List<String> list = TextSlicer.sliceOrderd(text, 3);
+        List<String> list = TextSlicer.sliceOrdered(text, 3);
         for (String s : list) {
             LOG.info("order:{}", s);
         }

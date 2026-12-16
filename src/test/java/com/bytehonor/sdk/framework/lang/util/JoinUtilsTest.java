@@ -20,7 +20,7 @@ public class JoinUtilsTest {
         List<String> list = new ArrayList<String>();
         list.add("xxx");
         list.add("yyy");
-        LOG.info("testJoinString:{}", CollectionKit.joinSafe(list));
+        LOG.info("testJoinString:{}", CollectionKit.joinQuoted(list));
         assertTrue(true, "testJoinString");
     }
 

@@ -317,7 +317,7 @@ public class TextRemover {
         int at = 0;
         boolean hasInsertBlank = false;
         for (int i = 0; i < length; i++) {
-            if (regChars[0] == src.charAt(i) && isEquals(source, i, length, regChars, regLen)) {
+            if (regChars[0] == src.charAt(i) && regionEquals(source, i, length, regChars, regLen)) {
                 if (hasInsertBlank) {
                     continue;
                 }
@@ -358,7 +358,7 @@ public class TextRemover {
         char[] result = new char[length];
         int at = 0;
         for (int i = 0; i < length; i++) {
-            if (regChars[0] == src.charAt(i) && isEquals(source, i, length, regChars, regLen)) {
+            if (regChars[0] == src.charAt(i) && regionEquals(source, i, length, regChars, regLen)) {
                 i += (regLen - 1);
             } else {
                 result[at++] = src.charAt(i);
@@ -370,7 +370,7 @@ public class TextRemover {
         return "";
     }
 
-    public static boolean isEquals(char[] source, int from, int end, char[] target, int length) {
+    public static boolean regionEquals(char[] source, int from, int end, char[] target, int length) {
         if (end - from < length) {
             return false;
         }

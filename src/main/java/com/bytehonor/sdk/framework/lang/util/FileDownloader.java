@@ -33,7 +33,7 @@ public class FileDownloader {
      * @param filePath 文件绝对路径
      * @return
      */
-    public static byte[] file2Byte(String filePath) {
+    public static byte[] readBytes(String filePath) {
         ByteArrayOutputStream bos = null;
         BufferedInputStream in = null;
         try {
@@ -51,7 +51,7 @@ public class FileDownloader {
             }
             return bos.toByteArray();
         } catch (Exception e) {
-            LOG.error("file2Byte error", e);
+            LOG.error("readBytes error", e);
             return null;
         } finally {
             try {
@@ -74,11 +74,11 @@ public class FileDownloader {
      * @param fileDir  文件存放路径
      * @param fileName 文件名称
      */
-    public static File byte2File(byte[] bfile, String fileDir, String fileName) {
+    public static File writeBytes(byte[] bytes, String fileDir, String fileName) {
         if (StringKit.isEmpty(fileDir) || StringKit.isEmpty(fileName)) {
-            throw new RuntimeException("byte2File param is invalid");
+            throw new RuntimeException("writeBytes param is invalid");
         }
-        FileKit.pathExistOrMake(fileDir);// 判断文件目录是否存在
+        FileKit.ensurePath(fileDir);// 判断文件目录是否存在
         String filePath = PathKit.connect(fileDir, fileName);
         File file = new File(filePath);
         BufferedOutputStream bos = null;
@@ -86,9 +86,9 @@ public class FileDownloader {
         try {
             fos = new FileOutputStream(file);
             bos = new BufferedOutputStream(fos);
-            bos.write(bfile);
+            bos.write(bytes);
         } catch (Exception e) {
-            LOG.error("byte2File error", e);
+            LOG.error("writeBytes error", e);
         } finally {
             try {
                 if (bos != null) {
@@ -98,7 +98,7 @@ public class FileDownloader {
                     fos.close();
                 }
             } catch (Exception e) {
-                LOG.error("byte2File finally error", e);
+                LOG.error("writeBytes finally error", e);
             }
         }
         return file;
@@ -108,7 +108,7 @@ public class FileDownloader {
         if (StringKit.isEmpty(fileUrl) || StringKit.isEmpty(fileDir) || StringKit.isEmpty(fileName)) {
             throw new RuntimeException("download file param is invalid");
         }
-        FileKit.pathExistOrMake(fileDir);
+        FileKit.ensurePath(fileDir);
         LOG.debug("download fileDir:{}, fileName:{}", fileDir, fileName);
         String filePath = PathKit.connect(fileDir, fileName);
         File file = new File(filePath);
@@ -131,7 +131,7 @@ public class FileDownloader {
                 out.write(bytes, 0, len);
             }
         } catch (Exception e) {
-            LOG.error("byte2File error", e);
+            LOG.error("writeBytes error", e);
             throw new RuntimeException("下载文件失败");
         } finally {
             try {
@@ -142,7 +142,7 @@ public class FileDownloader {
                     in.close();
                 }
             } catch (Exception e) {
-                LOG.error("byte2File finally error", e);
+                LOG.error("writeBytes finally error", e);
             }
         }
 

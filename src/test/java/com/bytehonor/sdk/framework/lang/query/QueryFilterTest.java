@@ -55,7 +55,7 @@ public class QueryFilterTest {
 
     @Test
     public void unique_shouldBeStable() {
-        assertEquals(QueryFilterSet.unique("name", "eq"), QueryFilterSet.unique("name", "eq"));
+        assertEquals(QueryFilterSet.uniqueKey("name", "eq"), QueryFilterSet.uniqueKey("name", "eq"));
     }
 
     @Test

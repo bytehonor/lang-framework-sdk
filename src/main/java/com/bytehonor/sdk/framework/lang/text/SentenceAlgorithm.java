@@ -24,7 +24,7 @@ public class SentenceAlgorithm {
      * @param maxCount 最大相同子串个数
      * @return
      */
-    public static boolean isSemanticSimalar(String src1, String src2, int maxCount) {
+    public static boolean isSemanticSimilar(String src1, String src2, int maxCount) {
         if (StringKit.isEmpty(src1) || StringKit.isEmpty(src2)) {
             return false;
         }

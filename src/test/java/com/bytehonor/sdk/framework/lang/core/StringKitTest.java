@@ -36,10 +36,10 @@ public class StringKitTest {
     }
 
     @Test
-    public void optionalsFallsBackToEmptyString() {
-        assertEquals(StringKit.optionals(null), "");
-        assertEquals(StringKit.optionals(""), "");
-        assertEquals(StringKit.optionals("v"), "v");
+    public void optionalFallsBackToEmptyString() {
+        assertEquals(StringKit.optional(null), "");
+        assertEquals(StringKit.optional(""), "");
+        assertEquals(StringKit.optional("v"), "v");
     }
 
     @Test

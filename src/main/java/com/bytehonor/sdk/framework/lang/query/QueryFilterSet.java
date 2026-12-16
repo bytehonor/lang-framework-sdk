@@ -46,7 +46,7 @@ public final class QueryFilterSet {
         if (QueryFilter.accept(filter)) {
             this.columns.add(filter.getColumn());
             this.filters.add(filter);
-            this.uniqueFilters.putIfAbsent(filter.unique(), filter);
+            this.uniqueFilters.putIfAbsent(filter.uniqueKey(), filter);
         }
         return this;
     }
@@ -73,7 +73,7 @@ public final class QueryFilterSet {
         if (!contains(column) || StringKit.isEmpty(operator)) {
             return "";
         }
-        QueryFilter filter = uniqueFilters.get(unique(column, operator));
+        QueryFilter filter = uniqueFilters.get(uniqueKey(column, operator));
         if (filter == null || filter.getValue() == null) {
             return "";
         }
@@ -87,7 +87,7 @@ public final class QueryFilterSet {
      * @param operator 操作符 key
      * @return 唯一键
      */
-    public static String unique(String column, String operator) {
+    public static String uniqueKey(String column, String operator) {
         return column + "-" + operator;
     }
 }

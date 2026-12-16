@@ -119,7 +119,7 @@ public final class JacksonKit {
         return node.has(key) ? node.get(key).asString() : null;
     }
     
-    public static String gets(JsonNode node, String key, String defValue) {
+    public static String getOr(JsonNode node, String key, String defValue) {
         if (node == null) {
             LOG.warn("node null, get key:{}", key);
             return null;
@@ -135,7 +135,7 @@ public final class JacksonKit {
         return node.has(index) ? node.get(index).asString() : null;
     }
     
-    public static String gets(JsonNode node, int index, String defValue) {
+    public static String getOr(JsonNode node, int index, String defValue) {
         if (node == null) {
             LOG.warn("node null, get index:{}", index);
             return null;

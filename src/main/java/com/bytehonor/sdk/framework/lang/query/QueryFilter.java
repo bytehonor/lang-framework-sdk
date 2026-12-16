@@ -248,7 +248,7 @@ public final class QueryFilter {
         return operator;
     }
 
-    public String unique() {
-        return QueryFilterSet.unique(column, operator.code());
+    public String uniqueKey() {
+        return QueryFilterSet.uniqueKey(column, operator.code());
     }
 }
