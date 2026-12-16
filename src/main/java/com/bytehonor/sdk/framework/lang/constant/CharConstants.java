@@ -10,4 +10,9 @@ public class CharConstants {
     public static final char BLANK = ' ';
 
     public static final char UNDERLINE = '_';
+    
+    /**
+     * 英文逗号
+     */
+    public static final char COM = ',';
 }

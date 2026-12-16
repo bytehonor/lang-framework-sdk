@@ -26,6 +26,84 @@ public class CollectionKitTest {
     }
 
     @Test
+    public void isNotEmptyHandlesNullAndEmpty() {
+        assertFalse(CollectionKit.isNotEmpty(null));
+        assertFalse(CollectionKit.isNotEmpty(new ArrayList<String>()));
+
+        List<String> items = new ArrayList<String>();
+        items.add("a");
+        assertTrue(CollectionKit.isNotEmpty(items));
+    }
+
+    @Test
+    public void joinReturnsEmptyForNullOrEmptyCollection() {
+        assertEquals("", CollectionKit.join(null));
+        assertEquals("", CollectionKit.join(new ArrayList<String>()));
+    }
+
+    @Test
+    public void joinJoinsElementsWithComma() {
+        assertEquals("a", CollectionKit.join(Arrays.asList("a")));
+        assertEquals("a,b,c", CollectionKit.join(Arrays.asList("a", "b", "c")));
+        assertEquals(",a,", CollectionKit.join(Arrays.asList("", "a", "")));
+        assertEquals("a,a", CollectionKit.join(Arrays.asList("a", "a")));
+    }
+
+    @Test
+    public void joinHandlesNullElementAsNullText() {
+        assertEquals("a,null,b", CollectionKit.join(Arrays.asList("a", null, "b")));
+        assertEquals("null", CollectionKit.join(Arrays.asList((String) null)));
+    }
+
+    @Test
+    public void joinHandlesLargeCollectionWithoutTrailingSeparator() {
+        List<Integer> values = new ArrayList<Integer>();
+        StringBuilder expected = new StringBuilder();
+        for (int i = 0; i < 100; i++) {
+            values.add(i);
+            if (i > 0) {
+                expected.append(',');
+            }
+            expected.append(i);
+        }
+
+        assertEquals(expected.toString(), CollectionKit.join(values));
+    }
+
+    @Test
+    public void joinSafeReturnsEmptyForNullOrEmptyCollection() {
+        assertEquals("", CollectionKit.joinSafe(null));
+        assertEquals("", CollectionKit.joinSafe(new ArrayList<String>()));
+    }
+
+    @Test
+    public void joinSafeWrapsEachElementWithSingleQuote() {
+        assertEquals("'a'", CollectionKit.joinSafe(Arrays.asList("a")));
+        assertEquals("'a','b','c'", CollectionKit.joinSafe(Arrays.asList("a", "b", "c")));
+        assertEquals("''", CollectionKit.joinSafe(Arrays.asList("")));
+        // 当前实现仅加单引号包裹，不处理元素内部的单引号转义
+        assertEquals("'o'b'", CollectionKit.joinSafe(Arrays.asList("o'b")));
+    }
+
+    @Test
+    public void joinSafeHandlesNullElementAsNullText() {
+        assertEquals("'a','null','b'", CollectionKit.joinSafe(Arrays.asList("a", null, "b")));
+    }
+
+    @Test
+    public void typedJoinHelpersDelegateToJoin() {
+        assertEquals("1,2,3", CollectionKit.longs(Arrays.asList(1L, 2L, 3L)));
+        assertEquals("1,2", CollectionKit.integers(Arrays.asList(1, 2)));
+        assertEquals("a,null,b", CollectionKit.strings(Arrays.asList("a", null, "b")));
+        assertEquals("'a','b'", CollectionKit.stringsSafe(Arrays.asList("a", "b")));
+
+        assertEquals("", CollectionKit.longs(null));
+        assertEquals("", CollectionKit.integers(null));
+        assertEquals("", CollectionKit.strings(null));
+        assertEquals("", CollectionKit.stringsSafe(null));
+    }
+
+    @Test
     public void listOfReturnsEmptyForNoArgsAndNullInput() {
         ArrayList<String> empty = CollectionKit.<String>listOf();
         assertInstanceOf(ArrayList.class, empty);

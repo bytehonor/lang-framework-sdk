@@ -19,33 +19,43 @@ public final class CollectionKit {
     }
 
     /**
-     * with quote ''
-     * 
-     * @param list
-     * @return
+     * 拼接集合元素，每个元素用单引号包裹、英文逗号分隔；空集合或 null 返回空串。
+     *
+     * @param collection 待拼接集合
+     * @return 拼接结果
      */
     public static String joinSafe(Collection<?> collection) {
-        if (isEmpty(collection)) {
-            return StringConstants.EMPTY;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (Object val : collection) {
-            sb.append("'").append(val).append("'").append(StringConstants.COM);
-        }
-        String str = sb.toString();
-        return str.substring(0, str.length() - 1);
+        return join(collection, true);
     }
 
+    /**
+     * 拼接集合元素，英文逗号分隔；空集合或 null 返回空串。
+     *
+     * @param collection 待拼接集合
+     * @return 拼接结果
+     */
     public static String join(Collection<?> collection) {
+        return join(collection, false);
+    }
+
+    private static String join(Collection<?> collection, boolean quoted) {
         if (isEmpty(collection)) {
             return StringConstants.EMPTY;
         }
         StringBuilder sb = new StringBuilder();
         for (Object val : collection) {
-            sb.append(val).append(StringConstants.COM);
+            if (quoted) {
+                sb.append('\'');
+            }
+            sb.append(val);
+            if (quoted) {
+                sb.append('\'');
+            }
+            sb.append(StringConstants.COM);
         }
-        String str = sb.toString();
-        return str.substring(0, str.length() - 1);
+        // 去掉末尾多拼接的一个分隔符，避免 toString 后再 substring 产生额外字符串拷贝
+        sb.setLength(sb.length() - StringConstants.COM.length());
+        return sb.toString();
     }
 
     public static String longs(Collection<Long> collection) {
