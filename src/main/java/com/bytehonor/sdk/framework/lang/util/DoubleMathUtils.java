@@ -20,7 +20,7 @@ public class DoubleMathUtils {
     /**
      * 默认除法运算精度
      */
-    public static final Integer DEF_DIV_SCALE = 7;
+    public static final int SCALE_DEFAULT = 7;
 
     /**
      * 提供精确的加法运算。
@@ -29,7 +29,7 @@ public class DoubleMathUtils {
      * @param value2 加数
      * @return 两个参数的和
      */
-    public static double add(Double value1, Double value2) {
+    public static double add(double value1, double value2) {
         BigDecimal b1 = BigDecimal.valueOf(value1);
         BigDecimal b2 = BigDecimal.valueOf(value2);
         return b1.add(b2).doubleValue();
@@ -42,7 +42,7 @@ public class DoubleMathUtils {
      * @param value2 减数
      * @return 两个参数的差
      */
-    public static double sub(Double value1, Double value2) {
+    public static double sub(double value1, double value2) {
         BigDecimal b1 = BigDecimal.valueOf(value1);
         BigDecimal b2 = BigDecimal.valueOf(value2);
         return b1.subtract(b2).doubleValue();
@@ -55,7 +55,7 @@ public class DoubleMathUtils {
      * @param value2 乘数
      * @return 两个参数的积
      */
-    public static double mul(Double value1, Double value2) {
+    public static double mul(double value1, double value2) {
         BigDecimal b1 = BigDecimal.valueOf(value1);
         BigDecimal b2 = BigDecimal.valueOf(value2);
         return b1.multiply(b2).doubleValue();
@@ -68,8 +68,8 @@ public class DoubleMathUtils {
      * @param divisor  除数
      * @return 两个参数的商
      */
-    public static double divide(Double dividend, Double divisor) {
-        return divide(dividend, divisor, DEF_DIV_SCALE);
+    public static double divide(double dividend, double divisor) {
+        return divide(dividend, divisor, SCALE_DEFAULT);
     }
 
     /**
@@ -80,7 +80,7 @@ public class DoubleMathUtils {
      * @param scale    表示表示需要精确到小数点以后几位。
      * @return 两个参数的商
      */
-    public static double divide(Double dividend, Double divisor, int scale) {
+    public static double divide(double dividend, double divisor, int scale) {
         if (scale < 0) {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
@@ -96,7 +96,7 @@ public class DoubleMathUtils {
      * @param scale 小数点后保留几位
      * @return 四舍五入后的结果
      */
-    public static double round(Double value, int scale) {
+    public static double round(double value, int scale) {
         if (scale < 0) {
             throw new IllegalArgumentException("The scale must be a positive integer or zero");
         }
@@ -108,9 +108,9 @@ public class DoubleMathUtils {
 
     public static double round(String value, int scale) {
         if (StringKit.isEmpty(value)) {
-            return 0.00;
+            return 0.0;
         }
-        Double dou = Double.valueOf(value);
+        double dou = Double.valueOf(value);
         return round(dou, scale);
     }
 }
