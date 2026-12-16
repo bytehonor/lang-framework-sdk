@@ -14,9 +14,9 @@ import com.bytehonor.sdk.framework.lang.constant.CharConstants;
  */
 @Tag("benchmark")
 @Disabled("Manual benchmark, run locally when needed")
-public class StringSplitUtilsBenchmarkTest {
+public class TextSplitterBenchmarkTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(StringSplitUtilsBenchmarkTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextSplitterBenchmarkTest.class);
 
     @Test
     public void benchmarkSplitWithBlank() {
@@ -25,13 +25,13 @@ public class StringSplitUtilsBenchmarkTest {
         int rounds = 1_000_000;
 
         for (int i = 0; i < warmup; i++) {
-            TextSpliter.split(text, CharConstants.BLANK);
+            TextSplitter.split(text, CharConstants.BLANK);
             text.split(" ");
         }
 
         long start1 = System.nanoTime();
         for (int i = 0; i < rounds; i++) {
-            TextSpliter.split(text, CharConstants.BLANK);
+            TextSplitter.split(text, CharConstants.BLANK);
         }
         long cost1 = System.nanoTime() - start1;
 

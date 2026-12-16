@@ -12,11 +12,11 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.text.TextRemover;
 import com.bytehonor.sdk.framework.lang.text.TextSlicer;
-import com.bytehonor.sdk.framework.lang.text.TextSpliter;
+import com.bytehonor.sdk.framework.lang.text.TextSplitter;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 /**
- * 文本关键词匹配：将输入拆成“词”集合后，与多组 {@link WordFilter} 比较。
+ * 文本关键词匹配：将输入拆成“词”集合后，与多组 {@link TermRule} 比较。
  *
  * <p>
  * 支持的字符类别见 {@link #prepare(String)} / {@link #words(String)}：英文、数字、汉字及空格；
@@ -25,7 +25,7 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
  * </p>
  *
  * <p>
- * 规则（组间均为 OR，组内为 AND，与 {@link WordFilter} 一致）：
+ * 规则（组间均为 OR，组内为 AND，与 {@link TermRule} 一致）：
  * </p>
  * <ol>
  * <li>先判断排除：任一排除组的词全部出现在拆分结果中 → 整体不匹配；</li>
@@ -34,7 +34,7 @@ import com.bytehonor.sdk.framework.lang.util.PatternKit;
  *
  * @author lijianqiang
  */
-public class TextMatcher {
+public class TermMatcher {
 
     private enum TokenType {
         WORD,
@@ -50,39 +50,39 @@ public class TextMatcher {
     /**
      * 排除的条件, 满足一组就排除 or
      */
-    private final List<WordFilter> excluders;
+    private final List<TermRule> excluders;
 
     /**
      * 满足的条件, 满足一组就可以 or
      */
-    private final List<WordFilter> includers;
+    private final List<TermRule> includers;
     
-    private TextMatcher(int wordMinLength, int chineseMaxLength) {
+    private TermMatcher(int wordMinLength, int chineseMaxLength) {
         this.wordMinLength = wordMinLength;
         this.chineseMaxLength = chineseMaxLength;
-        this.excluders = new ArrayList<WordFilter>();
-        this.includers = new ArrayList<WordFilter>();
+        this.excluders = new ArrayList<TermRule>();
+        this.includers = new ArrayList<TermRule>();
     }
 
-    public static TextMatcher plain() {
+    public static TermMatcher plain() {
         return plain(WORD_MIN_LENGTH, CHINESE_MAX_LENGTH);
     }
     
-    public static TextMatcher plain(int wordMinLength, int chineseMaxLength) {
-        return new TextMatcher(wordMinLength, chineseMaxLength);
+    public static TermMatcher plain(int wordMinLength, int chineseMaxLength) {
+        return new TermMatcher(wordMinLength, chineseMaxLength);
     }
     
-    public TextMatcher exclude(String... words) {
+    public TermMatcher exclude(String... words) {
         Objects.requireNonNull(words, "words");
 
-        this.excluders.add(WordFilter.of(words));
+        this.excluders.add(TermRule.of(words));
         return this;
     }
 
-    public TextMatcher include(String... words) {
+    public TermMatcher include(String... words) {
         Objects.requireNonNull(words, "words");
 
-        this.includers.add(WordFilter.of(words));
+        this.includers.add(TermRule.of(words));
         return this;
     }
 
@@ -106,11 +106,11 @@ public class TextMatcher {
         return doMatch(words, this.includers);
     }
 
-    public List<WordFilter> getExcluders() {
+    public List<TermRule> getExcluders() {
         return excluders;
     }
 
-    public List<WordFilter> getIncluders() {
+    public List<TermRule> getIncluders() {
         return includers;
     }
 
@@ -135,7 +135,7 @@ public class TextMatcher {
         if (StringKit.isEmpty(text)) {
             return new HashSet<String>();
         }
-        Set<String> raws = TextSpliter.toSet(text, CharConstants.BLANK);
+        Set<String> raws = TextSplitter.toSet(text, CharConstants.BLANK);
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         for (String raw : raws) {
@@ -248,12 +248,12 @@ public class TextMatcher {
         return PatternKit.isChineseChar(last) != PatternKit.isChineseChar(now);
     }
 
-    private static boolean doMatch(Set<String> words, List<WordFilter> filters) {
+    private static boolean doMatch(Set<String> words, List<TermRule> filters) {
         if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(filters)) {
             return false;
         }
 
-        for (WordFilter filter : filters) {
+        for (TermRule filter : filters) {
             if (filter.match(words)) {
                 return true;
             }

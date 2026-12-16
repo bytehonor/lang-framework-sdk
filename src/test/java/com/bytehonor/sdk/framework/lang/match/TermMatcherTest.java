@@ -10,13 +10,13 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class TextMatcherTest {
+public class TermMatcherTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(TextMatcherTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TermMatcherTest.class);
 
     @Test
     public void test1() {
-        TextMatcher matcher = TextMatcher.plain().exclude("one").exclude("two").include("three")
+        TermMatcher matcher = TermMatcher.plain().exclude("one").exclude("two").include("three")
                 .include("four", "five");
         LOG.info("test1 matcher:{}", matcher);
 
@@ -40,7 +40,7 @@ public class TextMatcherTest {
 
     @Test
     public void test2() {
-        TextMatcher matcher = TextMatcher.plain().exclude("one").exclude("two").exclude("three", "four")
+        TermMatcher matcher = TermMatcher.plain().exclude("one").exclude("two").exclude("three", "four")
                 .include("five");
         LOG.info("test2 matcher:{}", matcher);
 
@@ -66,7 +66,7 @@ public class TextMatcherTest {
     @Test
     public void test3() {
 
-        TextMatcher matcher = TextMatcher.plain().exclude("拒绝").exclude("双否", "双拒").include("满足");
+        TermMatcher matcher = TermMatcher.plain().exclude("拒绝").exclude("双否", "双拒").include("满足");
         LOG.info("test3 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -86,7 +86,7 @@ public class TextMatcherTest {
     @Test
     public void test4() {
         String text = "这是中文english夹杂 在一起的text";
-        String prepare = TextMatcher.prepare(text);
+        String prepare = TermMatcher.prepare(text);
         LOG.info("test4 prepare:({})", prepare);
 
         assertTrue("这是中文 english 夹杂 在一起的 text".equals(prepare), "test4");
@@ -95,7 +95,7 @@ public class TextMatcherTest {
     @Test
     public void test5() {
         String text = "这是中文english夹杂 在一起的text";
-        Set<String> words = TextMatcher.plain().words(text);
+        Set<String> words = TermMatcher.plain().words(text);
         LOG.info("test5 words:({})", words);
         assertTrue(words.contains("english") && words.contains("中文"), "test5");
     }
@@ -103,7 +103,7 @@ public class TextMatcherTest {
     @Test
     public void test6() {
         String text = "这是中文english还有123456789夹杂 在一起的text";
-        String prepare = TextMatcher.prepare(text);
+        String prepare = TermMatcher.prepare(text);
         LOG.info("test6 prepare:({})", prepare);
 
         assertTrue("这是中文 english 还有 123456789 夹杂 在一起的 text".equals(prepare), "test6");
@@ -112,7 +112,7 @@ public class TextMatcherTest {
     @Test
     public void test7() {
         String text = "这是中文English还有123456789夹杂 在一起的tEXt";
-        Set<String> words = TextMatcher.plain(2, 3).words(text);
+        Set<String> words = TermMatcher.plain(2, 3).words(text);
         LOG.info("test7 words:({})", words);
         assertTrue(words.contains("english") && words.contains("123456789"), "test7");
     }
@@ -120,7 +120,7 @@ public class TextMatcherTest {
     @Test
     public void test8() {
         String text = "🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨 🚨4,500,000,00 #USDT transferred from Tether Treasury to #Bitfinex";
-        String prepare = TextMatcher.prepare(text);
+        String prepare = TermMatcher.prepare(text);
         LOG.info("test8 prepare:({})", prepare);
 
         assertTrue("4 500 000 00 usdt transferred from tether treasury to bitfinex".equals(prepare), "test8");
@@ -128,7 +128,7 @@ public class TextMatcherTest {
 
     @Test
     public void test9() {
-        TextMatcher matcher = TextMatcher.plain().include("web3");
+        TermMatcher matcher = TermMatcher.plain().include("web3");
         LOG.info("test9 matcher:{}", matcher);
 
         List<Boolean> list = new ArrayList<Boolean>();
@@ -150,14 +150,14 @@ public class TextMatcherTest {
     @Test
     public void test10() {
         String text = "中a";
-        String prepare = TextMatcher.prepare(text);
+        String prepare = TermMatcher.prepare(text);
         LOG.info("test10 prepare:({})", prepare);
         assertTrue("中 a".equals(prepare), "test10");
     }
 
     @Test
     public void test11() {
-        TextMatcher matcher = TextMatcher.plain().exclude("one");
+        TermMatcher matcher = TermMatcher.plain().exclude("one");
         LOG.info("test11 matcher:{}", matcher);
         assertTrue(matcher.match("one two three") == false, "test11");
     }
@@ -165,7 +165,7 @@ public class TextMatcherTest {
     @Test
     public void test12() {
         String text = "这是中文English还有123456789夹杂 在一起的tEXt";
-        Set<String> words = TextMatcher.plain(1, 1).words(text);
+        Set<String> words = TermMatcher.plain(1, 1).words(text);
         LOG.info("test12 words:({})", words);
         assertTrue(words.contains("english") && words.contains("123456789"), "test12");
         assertTrue(words.contains("这"));

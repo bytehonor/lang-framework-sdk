@@ -14,7 +14,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
  *
  * @author lijianqiang
  */
-public class TextSpliter {
+public class TextSplitter {
 
     private static final char SPL = ',';
 

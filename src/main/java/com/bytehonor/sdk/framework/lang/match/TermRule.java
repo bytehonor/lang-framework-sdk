@@ -20,15 +20,15 @@ import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
  * @author lijianqiang
  *
  */
-public class WordFilter {
+public class TermRule {
 
     private final Set<String> targets;
 
-    private WordFilter() {
+    private TermRule() {
         this.targets = new HashSet<String>();
     }
 
-    public static WordFilter of(String... terms) {
+    public static TermRule of(String... terms) {
         return of(Arrays.asList(terms));
     }
 
@@ -38,12 +38,12 @@ public class WordFilter {
      * @param terms
      * @return
      */
-    public static WordFilter of(List<String> terms) {
+    public static TermRule of(List<String> terms) {
         if (CollectionKit.isEmpty(terms)) {
             throw new LangFrameworkException("terms cannt be empty");
         }
 
-        WordFilter filter = new WordFilter();
+        TermRule filter = new TermRule();
         for (String term : terms) {
             filter.add(term);
         }

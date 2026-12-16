@@ -12,13 +12,13 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 
-public class WordFilterTest {
+public class TermRuleTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(WordFilterTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TermRuleTest.class);
 
     @Test
     public void test1() {
-        WordFilter filter = WordFilter.of("one    ", "     two");
+        TermRule filter = TermRule.of("one    ", "     two");
         LOG.info("filter:{}", filter);
 
         boolean isOk1 = filter.match(Set.of("one", "two"));
@@ -35,7 +35,7 @@ public class WordFilterTest {
     public void test2() {
         boolean isOk = true;
         try {
-            WordFilter filter = WordFilter.of("", "asdfasf");
+            TermRule filter = TermRule.of("", "asdfasf");
             LOG.info("test2 filter:{}", filter);
         } catch (Exception e) {
             isOk = false;
@@ -46,11 +46,11 @@ public class WordFilterTest {
 
     @Test
     public void test3() {
-        assertThrows(LangFrameworkException.class, () -> WordFilter.of("  ", ""));
+        assertThrows(LangFrameworkException.class, () -> TermRule.of("  ", ""));
     }
 
     @Test
     public void test4() {
-        assertEquals(WordFilter.format(" WeB3 "), "web3");
+        assertEquals(TermRule.format(" WeB3 "), "web3");
     }
 }

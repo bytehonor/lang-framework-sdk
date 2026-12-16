@@ -10,14 +10,14 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 
-public class TextSpliterTest {
+public class TextSplitterTest {
 
-    private static final Logger LOG = LoggerFactory.getLogger(TextSpliterTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TextSplitterTest.class);
 
     @Test
     public void test() {
         String src = "aaa,bbb ，c cc,ddd，d，，   ，，,,,x";
-        List<String> words = TextSpliter.split(src);
+        List<String> words = TextSplitter.split(src);
         for (String s : words) {
             LOG.info("0:({})", s);
         }
@@ -28,7 +28,7 @@ public class TextSpliterTest {
     @Test
     public void testSplitString() {
         String src = " 1 a bc def       adsfasdfasdf ";
-        List<String> list = TextSpliter.splitWithBlank(src);
+        List<String> list = TextSplitter.splitWithBlank(src);
         for (String s : list) {
             LOG.info("1.({})", s);
         }
@@ -40,7 +40,7 @@ public class TextSpliterTest {
         int total = 1000000;
         long start1 = System.nanoTime();
         for (int i = 0; i < total; i++) {
-            TextSpliter.split(src, CharConstants.BLANK);
+            TextSplitter.split(src, CharConstants.BLANK);
         }
         long cost1 = System.nanoTime() - start1;
 
@@ -57,7 +57,7 @@ public class TextSpliterTest {
     @Test
     public void test3() {
         String src = "aaaaa";
-        List<String> words = TextSpliter.split(src);
+        List<String> words = TextSplitter.split(src);
         for (String s : words) {
             LOG.info("test3:({})", s);
         }
