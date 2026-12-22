@@ -23,8 +23,9 @@ public class StringKit {
      * @param value 待校验文本
      * @param name  字段名，只用于拼消息
      */
-    public static void requireText(String value, String name) {
+    public static String requireText(String value, String name) {
         Tools.require(isBlank(value) == false, name + " required");
+        return value;
     }
 
     public static boolean isEmpty(String str) {
