@@ -7,38 +7,37 @@ group = 'com.bytehonor.sdk'
 version = '0.9.1'
 
 java {
-    sourceCompatibility = 17
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
     withSourcesJar()
 }
 
 repositories {
     mavenCentral()
-    maven { url "https://maven.huajietaojin.cn/repository/bytehonor/" }
+    maven { url = uri("https://maven.huajietaojin.cn/repository/bytehonor/") }
 }
 
 dependencies {
-    api('com.google.guava:guava:33.8.0-jre')
-    api('org.springframework:spring-core:7.1.1')
-    api('org.springframework:spring-context:7.1.1')
-    api('com.fasterxml.jackson.core:jackson-annotations:2.21')
-    api('tools.jackson.core:jackson-databind:3.1.9')
-    api('tools.jackson.core:jackson-core:3.1.9')
-    implementation('org.slf4j:slf4j-api:2.0.20')
-    implementation('ch.qos.logback:logback-classic:1.6.8')
-    testImplementation('org.junit.jupiter:junit-jupiter:6.1.3')
-    testRuntimeOnly('org.junit.platform:junit-platform-launcher:6.1.3')
+    api 'com.google.guava:guava:33.8.0-jre'
+    api 'org.springframework:spring-context:7.1.1'
+    api 'com.fasterxml.jackson.core:jackson-annotations:2.21'
+    api 'tools.jackson.core:jackson-databind:3.1.9'
+    implementation 'org.slf4j:slf4j-api:2.0.20'
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.6.8'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
 }
 
-test {
+tasks.named('test') {
     useJUnitPlatform {
-        // 默认只跑纯逻辑用例；加 -PallTests 才跑 network / benchmark / slow
-        if (project.hasProperty('allTests') == false) {
+        if (!project.hasProperty('allTests')) {
             excludeTags 'network', 'benchmark', 'slow'
         }
     }
 }
 
-jar {
+tasks.named('jar') {
     manifest {
         attributes('Implementation-Title': project.name,
                    'Implementation-Version': project.version)
@@ -53,15 +52,16 @@ publishing {
     }
     repositories {
         maven {
-            url = "https://maven.huajietaojin.cn/repository/bytehonor/"
+            name = 'bytehonor'
+            url = uri("https://maven.huajietaojin.cn/repository/bytehonor/")
             credentials {
-                username 'bytehonor'
-                password 'permit'
+                username = providers.gradleProperty('bytehonorRepoUsername').get()
+                password = providers.gradleProperty('bytehonorRepoPassword').get()
             }
         }
     }
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
