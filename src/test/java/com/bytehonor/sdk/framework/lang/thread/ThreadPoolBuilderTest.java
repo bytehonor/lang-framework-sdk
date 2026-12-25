@@ -51,6 +51,24 @@ public class ThreadPoolBuilderTest {
     public void testInvalidThreads() {
         assertThrows(IllegalArgumentException.class, () -> ThreadPoolBuilder.build(0, "test-"));
         assertThrows(NullPointerException.class, () -> ThreadPoolBuilder.build(1, null));
+        assertThrows(IllegalArgumentException.class, () -> ThreadPoolBuilder.build(1, ""));
+    }
+
+    @Test
+    public void testThreadNamePrefixNormalized() throws Exception {
+        ExecutorService normalized = ThreadPoolBuilder.single("test-normalize");
+        try {
+            assertTrue(probe(normalized).startsWith("test-normalize-"));
+        } finally {
+            normalized.shutdownNow();
+        }
+        ExecutorService dashed = ThreadPoolBuilder.single("test-dashed-");
+        try {
+            assertTrue(probe(dashed).startsWith("test-dashed-"));
+            assertFalse(probe(dashed).startsWith("test-dashed--"));
+        } finally {
+            dashed.shutdownNow();
+        }
     }
 
     @Test
