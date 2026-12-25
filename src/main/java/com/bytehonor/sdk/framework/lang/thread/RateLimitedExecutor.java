@@ -2,13 +2,15 @@ package com.bytehonor.sdk.framework.lang.thread;
 
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 单线程 {@link ExecutorService} 封装，用于对提交任务做串行/限流执行（单例懒加载）。
+ * 单线程 {@link ExecutorService} 封装，用于对提交任务做串行/限流执行（单例懒加载），
+ * 线程为 daemon。
  *
  * @author lijianqiang
  *
@@ -16,6 +18,8 @@ import org.slf4j.LoggerFactory;
 public final class RateLimitedExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RateLimitedExecutor.class);
+
+    private static final long SHUTDOWN_TIMEOUT_SECONDS = 10L;
 
     private final ExecutorService service;
 
@@ -67,6 +71,23 @@ public final class RateLimitedExecutor {
             LOG.error("type:{} error", model.getClass().getSimpleName(), e);
         }
         sleep(begin, intervals);
+    }
+
+    /**
+     * 优雅关闭线程池，超时后强制中断。
+     */
+    public static void shutdown() {
+        ExecutorService service = self().service;
+        service.shutdown();
+        try {
+            if (service.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS) == false) {
+                LOG.warn("rate limited pool not terminated in {}s, force shutdown", SHUTDOWN_TIMEOUT_SECONDS);
+                service.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            service.shutdownNow();
+        }
     }
 
     private static void sleep(long begin, long intervals) {
