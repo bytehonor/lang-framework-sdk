@@ -14,10 +14,12 @@ import java.util.concurrent.TimeUnit;
  */
 public final class ScheduleTaskPoolExecutor {
 
-    private final ScheduledExecutorService service;
+    private static final String NAME = "schedule-task-thread";
+
+    private final ScheduledExecutorService executor;
 
     private ScheduleTaskPoolExecutor() {
-        this.service = ThreadPoolBuilder.schedule("schedule-task-thread-");
+        this.executor = ThreadPoolBuilder.schedule(NAME);
     }
 
     private static class LazyHolder {
@@ -42,7 +44,7 @@ public final class ScheduleTaskPoolExecutor {
             throw new IllegalArgumentException(
                     "invalid schedule delay:" + delayMillis + ", interval:" + intervalMillis);
         }
-        return self().service.scheduleAtFixedRate(task, delayMillis, intervalMillis, TimeUnit.MILLISECONDS);
+        return self().executor.scheduleAtFixedRate(task, delayMillis, intervalMillis, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -57,14 +59,13 @@ public final class ScheduleTaskPoolExecutor {
         if (delayMillis < 0) {
             throw new IllegalArgumentException("invalid schedule delay:" + delayMillis);
         }
-        return self().service.schedule(task, delayMillis, TimeUnit.MILLISECONDS);
+        return self().executor.schedule(task, delayMillis, TimeUnit.MILLISECONDS);
     }
 
     /**
      * 优雅关闭调度线程池，超时后强制中断。
      */
     public static void shutdown() {
-        ThreadPoolBuilder.shutdown(self().service, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS,
-                "schedule-task-pool");
+        ThreadPoolBuilder.shutdown(self().executor, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS, NAME);
     }
 }

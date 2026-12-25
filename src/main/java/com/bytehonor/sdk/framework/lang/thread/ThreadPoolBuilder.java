@@ -17,6 +17,11 @@ import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
  * 默认创建 daemon 线程，避免后台线程池阻塞应用或测试 JVM 退出；确有需要时可通过
  * {@code daemon=false} 重载显式关闭。
  * </p>
+ * <p>
+ * 线程名称参数统一归一化为以 {@code -} 结尾的前缀（未带后缀时自动补齐），便于调用方
+ * 复用同一个常量同时作为线程名前缀与 {@link #shutdown(ExecutorService, long, String)} 的
+ * 线程池名称。
+ * </p>
  *
  * @author lijianqiang
  *
@@ -34,9 +39,23 @@ public final class ThreadPoolBuilder {
     }
 
     private static CustomizableThreadFactory threadFactory(String name, boolean daemon) {
-        CustomizableThreadFactory factory = new CustomizableThreadFactory(name);
+        CustomizableThreadFactory factory = new CustomizableThreadFactory(poolName(name));
         factory.setDaemon(daemon);
         return factory;
+    }
+
+    /**
+     * 归一化线程名前缀：未以 {@code -} 结尾时自动补齐，非空校验。
+     *
+     * @param name 线程名称或线程池名称
+     * @return 以 {@code -} 结尾的线程名前缀
+     */
+    private static String poolName(String name) {
+        Objects.requireNonNull(name, "name");
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("thread name must not be empty");
+        }
+        return name.endsWith("-") ? name : name + "-";
     }
 
     public static ExecutorService build(int nThreads, String name) {

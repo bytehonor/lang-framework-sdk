@@ -16,10 +16,12 @@ public final class SingleTaskExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(SingleTaskExecutor.class);
 
-    private final ExecutorService service;
+    private static final String NAME = "single-task-thread";
+
+    private final ExecutorService executor;
 
     private SingleTaskExecutor() {
-        this.service = ThreadPoolBuilder.single("single-task-thread-");
+        this.executor = ThreadPoolBuilder.single(NAME);
     }
 
     private static class LazyHolder {
@@ -33,7 +35,7 @@ public final class SingleTaskExecutor {
     public static void put(Runnable runnable) {
         Objects.requireNonNull(runnable, "runnable");
         try {
-            self().service.execute(runnable);
+            self().executor.execute(runnable);
         } catch (Exception e) {
             LOG.error("execute({}) error:{}", runnable.getClass().getSimpleName(), e);
         }
@@ -43,7 +45,6 @@ public final class SingleTaskExecutor {
      * 优雅关闭线程池，超时后强制中断。
      */
     public static void shutdown() {
-        ThreadPoolBuilder.shutdown(self().service, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS,
-                "single-task-pool");
+        ThreadPoolBuilder.shutdown(self().executor, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS, NAME);
     }
 }

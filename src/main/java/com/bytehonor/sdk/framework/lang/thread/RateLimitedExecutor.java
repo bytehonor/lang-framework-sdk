@@ -8,8 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 单线程 {@link ExecutorService} 封装，用于对提交任务做串行/限流执行（单例懒加载），
- * 线程为 daemon。
+ * 单线程 {@link ExecutorService} 封装，用于对提交任务做串行/限流执行（单例懒加载）， 线程为 daemon。
  *
  * @author lijianqiang
  *
@@ -18,10 +17,12 @@ public final class RateLimitedExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RateLimitedExecutor.class);
 
-    private final ExecutorService service;
+    private static final String NAME = "rate-limited-thread";
+
+    private final ExecutorService executor;
 
     private RateLimitedExecutor() {
-        this.service = ThreadPoolBuilder.single("rate-limited-thread-");
+        this.executor = ThreadPoolBuilder.single(NAME);
     }
 
     private static class LazyHolder {
@@ -54,7 +55,7 @@ public final class RateLimitedExecutor {
         Objects.requireNonNull(model, "model");
         Objects.requireNonNull(consumer, "consumer");
 
-        self().service.execute(new RateLimitTask<T>(intervals, model, consumer));
+        self().executor.execute(new RateLimitTask<T>(intervals, model, consumer));
     }
 
     public static <T> void apply(long intervals, T model, Consumer<T> consumer) {
@@ -74,8 +75,7 @@ public final class RateLimitedExecutor {
      * 优雅关闭线程池，超时后强制中断。
      */
     public static void shutdown() {
-        ThreadPoolBuilder.shutdown(self().service, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS,
-                "rate-limited-pool");
+        ThreadPoolBuilder.shutdown(self().executor, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS, NAME);
     }
 
     private static void sleep(long begin, long intervals) {
