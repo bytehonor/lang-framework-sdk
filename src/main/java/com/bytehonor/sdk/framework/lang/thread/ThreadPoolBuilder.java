@@ -4,7 +4,10 @@ import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
 
 /**
@@ -19,6 +22,13 @@ import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
  *
  */
 public final class ThreadPoolBuilder {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ThreadPoolBuilder.class);
+
+    /**
+     * 线程池优雅关闭默认等待时间，单位：秒。
+     */
+    public static final long DEFAULT_SHUTDOWN_TIMEOUT_SECONDS = 10L;
 
     private ThreadPoolBuilder() {
     }
@@ -105,5 +115,39 @@ public final class ThreadPoolBuilder {
     public static ScheduledExecutorService scheduleSingle(String name, boolean daemon) {
         Objects.requireNonNull(name, "name");
         return Executors.newSingleThreadScheduledExecutor(threadFactory(name, daemon));
+    }
+
+    /**
+     * 优雅关闭线程池：先发起 shutdown 并等待在途任务完成，超时后记录告警并强制中断。
+     * <p>
+     * 重复调用安全；已关闭的线程池会继续等待其终止状态。
+     * </p>
+     *
+     * @param executor       待关闭线程池
+     * @param timeoutSeconds 等待终止的超时时间，单位：秒，必须大于等于 0
+     * @param poolName       线程池名称，仅用于告警日志
+     * @return true 表示在超时前正常终止，false 表示超时被强制中断
+     */
+    public static boolean shutdown(ExecutorService executor, long timeoutSeconds, String poolName) {
+        Objects.requireNonNull(executor, "executor");
+        Objects.requireNonNull(poolName, "poolName");
+        if (timeoutSeconds < 0) {
+            throw new IllegalArgumentException("timeoutSeconds must be >= 0");
+        }
+        if (executor.isShutdown() == false) {
+            executor.shutdown();
+        }
+        try {
+            if (executor.awaitTermination(timeoutSeconds, TimeUnit.SECONDS)) {
+                return true;
+            }
+            LOG.warn("{} not terminated in {}s, force shutdown", poolName, timeoutSeconds);
+            executor.shutdownNow();
+            return false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            executor.shutdownNow();
+            return false;
+        }
     }
 }

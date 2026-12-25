@@ -5,9 +5,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 /**
  * 基于 CPU 核数的 {@link java.util.concurrent.ScheduledExecutorService}
  * 单例，用于定时/延迟任务调度，线程为 daemon。
@@ -16,10 +13,6 @@ import org.slf4j.LoggerFactory;
  *
  */
 public final class ScheduleTaskPoolExecutor {
-
-    private static final Logger LOG = LoggerFactory.getLogger(ScheduleTaskPoolExecutor.class);
-
-    private static final long SHUTDOWN_TIMEOUT_SECONDS = 10L;
 
     private final ScheduledExecutorService service;
 
@@ -71,16 +64,7 @@ public final class ScheduleTaskPoolExecutor {
      * 优雅关闭调度线程池，超时后强制中断。
      */
     public static void shutdown() {
-        ScheduledExecutorService service = self().service;
-        service.shutdown();
-        try {
-            if (service.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS) == false) {
-                LOG.warn("schedule task pool not terminated in {}s, force shutdown", SHUTDOWN_TIMEOUT_SECONDS);
-                service.shutdownNow();
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            service.shutdownNow();
-        }
+        ThreadPoolBuilder.shutdown(self().service, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS,
+                "schedule-task-pool");
     }
 }

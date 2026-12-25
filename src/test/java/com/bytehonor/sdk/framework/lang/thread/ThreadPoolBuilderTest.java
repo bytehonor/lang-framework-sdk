@@ -87,4 +87,43 @@ public class ThreadPoolBuilderTest {
         assertTrue(periodic.cancel(false));
         assertTrue(periodic.isCancelled());
     }
+
+    @Test
+    public void testShutdownGraceful() {
+        ExecutorService executor = ThreadPoolBuilder.single("test-shutdown-");
+        executor.execute(() -> Sleep.millis(50L));
+        assertTrue(ThreadPoolBuilder.shutdown(executor, 5L, "test-shutdown-pool"));
+        assertTrue(executor.isTerminated());
+        // 重复调用安全
+        assertTrue(ThreadPoolBuilder.shutdown(executor, 0L, "test-shutdown-pool"));
+    }
+
+    @Test
+    public void testShutdownTimeoutForce() throws Exception {
+        CountDownLatch started = new CountDownLatch(1);
+        ExecutorService executor = ThreadPoolBuilder.single("test-timeout-");
+        executor.execute(() -> {
+            started.countDown();
+            try {
+                new CountDownLatch(1).await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        assertTrue(started.await(5, TimeUnit.SECONDS));
+        assertFalse(ThreadPoolBuilder.shutdown(executor, 0L, "test-timeout-pool"));
+        assertTrue(executor.isShutdown());
+    }
+
+    @Test
+    public void testShutdownValidation() {
+        ExecutorService executor = ThreadPoolBuilder.single("test-validation-");
+        try {
+            assertThrows(NullPointerException.class, () -> ThreadPoolBuilder.shutdown(null, 1L, "p"));
+            assertThrows(NullPointerException.class, () -> ThreadPoolBuilder.shutdown(executor, 1L, null));
+            assertThrows(IllegalArgumentException.class, () -> ThreadPoolBuilder.shutdown(executor, -1L, "p"));
+        } finally {
+            executor.shutdownNow();
+        }
+    }
 }

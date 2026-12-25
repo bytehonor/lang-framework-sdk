@@ -2,7 +2,6 @@ package com.bytehonor.sdk.framework.lang.thread;
 
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 import org.slf4j.Logger;
@@ -18,8 +17,6 @@ import org.slf4j.LoggerFactory;
 public final class RateLimitedExecutor {
 
     private static final Logger LOG = LoggerFactory.getLogger(RateLimitedExecutor.class);
-
-    private static final long SHUTDOWN_TIMEOUT_SECONDS = 10L;
 
     private final ExecutorService service;
 
@@ -77,17 +74,8 @@ public final class RateLimitedExecutor {
      * 优雅关闭线程池，超时后强制中断。
      */
     public static void shutdown() {
-        ExecutorService service = self().service;
-        service.shutdown();
-        try {
-            if (service.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS) == false) {
-                LOG.warn("rate limited pool not terminated in {}s, force shutdown", SHUTDOWN_TIMEOUT_SECONDS);
-                service.shutdownNow();
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            service.shutdownNow();
-        }
+        ThreadPoolBuilder.shutdown(self().service, ThreadPoolBuilder.DEFAULT_SHUTDOWN_TIMEOUT_SECONDS,
+                "rate-limited-pool");
     }
 
     private static void sleep(long begin, long intervals) {
