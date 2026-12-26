@@ -1,29 +1,38 @@
 package com.bytehonor.sdk.framework.lang.cache;
 
-import java.time.Duration;
+import java.util.Objects;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 
 public final class CacheCreator {
 
     private CacheCreator() {
     }
-    
-    public static <K, V> Cache<K, V> build(int size, Duration duration) {
-        return CacheBuilder.newBuilder().initialCapacity(size).maximumSize(200 * size).expireAfterWrite(duration)
-                .concurrencyLevel(4).build();
+
+    public static <K, V> Cache<K, V> build(CacheRule rule) {
+        CacheBuilder<Object, Object> builder = builderOf(rule);
+        return builder.build();
     }
-    
-    public static <K, V> Cache<K, V> minute(int size, int minutes) {
-        return build(size, Duration.ofMinutes(minutes));
+
+    public static <K, V> LoadingCache<K, V> buildLoading(CacheRule rule, CacheLoader<K, V> loader) {
+        Objects.requireNonNull(loader, "loader");
+        CacheBuilder<Object, Object> builder = builderOf(rule);
+        return builder.build(loader);
     }
-    
-    public static <K, V> Cache<K, V> hour(int size, int hours) {
-        return build(size, Duration.ofHours(hours));
-    }
-    
-    public static <K, V> Cache<K, V> day(int size, int days) {
-        return build(size, Duration.ofDays(days));
+
+    private static CacheBuilder<Object, Object> builderOf(CacheRule rule) {
+        Objects.requireNonNull(rule, "rule");
+        CacheBuilder<Object, Object> builder = CacheBuilder.newBuilder();
+        builder.initialCapacity(rule.getInitialCapacity());
+        builder.maximumSize(rule.getMaximumSize());
+        if (CacheRule.EXPIRE_AFTER_WRTIRE.equals(rule.getExpireType())) {
+            builder.expireAfterWrite(rule.getExpireDuration());
+        } else {
+            builder.expireAfterAccess(rule.getExpireDuration());
+        }
+        return builder;
     }
 }

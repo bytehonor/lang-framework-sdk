@@ -19,7 +19,7 @@ public class SpringLocker {
      * @param duration 写入后经过多久条目过期
      */
     public SpringLocker(int size, Duration duration) {
-        cache = CacheCreator.build(size, duration);
+        cache = CacheCreator.build(CacheRule.afterWrite(size, duration));
     }
 
     /**
