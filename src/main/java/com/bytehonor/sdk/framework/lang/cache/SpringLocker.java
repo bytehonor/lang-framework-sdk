@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.google.common.cache.Cache;
+import com.github.benmanes.caffeine.cache.Cache;
 
 /**
  * 基于 {@link CacheCreator} 的进程内互斥标记：同一 key 在过期前仅允许首次 {@link #lock(String)} 成功。

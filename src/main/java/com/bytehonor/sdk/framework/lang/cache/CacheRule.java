@@ -3,6 +3,9 @@ package com.bytehonor.sdk.framework.lang.cache;
 import java.time.Duration;
 import java.util.Objects;
 
+/**
+ * @author lijianqiang
+ */
 public final class CacheRule {
 
     public enum ExpireType {

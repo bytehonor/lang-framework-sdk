@@ -17,7 +17,7 @@ import com.bytehonor.sdk.framework.lang.cache.CacheCreator;
 import com.bytehonor.sdk.framework.lang.cache.CacheRule;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
-import com.google.common.cache.Cache;
+import com.github.benmanes.caffeine.cache.Cache;
 
 /**
  * 20211130
@@ -34,7 +34,7 @@ public final class FileKit {
     private final Cache<String, Boolean> cache;
 
     private FileKit() {
-        this.cache = CacheCreator.build(CacheRule.afterWrite(1024, 1024L * 1024, Duration.ofDays(3L)));
+        this.cache = CacheCreator.build(CacheRule.afterWrite(1024, Duration.ofDays(2L)));
     }
 
     private static class LazyHolder {

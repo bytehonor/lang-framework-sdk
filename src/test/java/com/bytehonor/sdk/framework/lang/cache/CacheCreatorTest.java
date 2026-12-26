@@ -6,9 +6,9 @@ import java.time.Duration;
 
 import org.junit.jupiter.api.Test;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.CacheLoader;
+import com.github.benmanes.caffeine.cache.LoadingCache;
 
 public class CacheCreatorTest {
 
@@ -48,8 +48,8 @@ public class CacheCreatorTest {
         LoadingCache<String, String> cache = CacheCreator.buildLoading(
                 CacheRule.afterWrite(4, 16L, Duration.ofMinutes(10)), loader);
 
-        assertEquals("v-a", cache.getUnchecked("a"));
-        assertEquals("v-a", cache.getUnchecked("a"));
+        assertEquals("v-a", cache.get("a"));
+        assertEquals("v-a", cache.get("a"));
         assertEquals(1, cache.asMap().size());
     }
 
