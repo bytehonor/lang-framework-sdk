@@ -25,13 +25,23 @@ public final class CacheCreator {
 
     private static CacheBuilder<Object, Object> builderOf(CacheRule rule) {
         Objects.requireNonNull(rule, "rule");
-        CacheBuilder<Object, Object> builder = CacheBuilder.newBuilder();
-        builder.initialCapacity(rule.getInitialCapacity());
-        builder.maximumSize(rule.getMaximumSize());
-        if (CacheRule.EXPIRE_AFTER_WRTIRE.equals(rule.getExpireType())) {
-            builder.expireAfterWrite(rule.getExpireDuration());
-        } else {
-            builder.expireAfterAccess(rule.getExpireDuration());
+        CacheBuilder<Object, Object> builder = CacheBuilder.newBuilder()
+                .initialCapacity(rule.getInitialCapacity())
+                .maximumSize(rule.getMaximumSize());
+
+        switch (rule.getExpireType()) {
+            case AFTER_WRITE:
+                builder.expireAfterWrite(rule.getExpireDuration());
+                break;
+            case AFTER_ACCESS:
+                builder.expireAfterAccess(rule.getExpireDuration());
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported expireType: " + rule.getExpireType());
+        }
+
+        if (rule.isRecordStats()) {
+            builder.recordStats();
         }
         return builder;
     }

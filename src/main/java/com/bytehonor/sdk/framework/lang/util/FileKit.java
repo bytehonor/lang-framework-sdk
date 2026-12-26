@@ -13,10 +13,11 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.framework.lang.cache.CacheCreator;
+import com.bytehonor.sdk.framework.lang.cache.CacheRule;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 
 /**
  * 20211130
@@ -33,11 +34,7 @@ public final class FileKit {
     private final Cache<String, Boolean> cache;
 
     private FileKit() {
-        this.cache = CacheBuilder.newBuilder().initialCapacity(1024) // 设置初始容量为100
-                .maximumSize(1024 * 1024) // 设置缓存的最大容量
-                .expireAfterWrite(Duration.ofDays(3L)) // 设置缓存在写入一分钟后失效
-                .concurrencyLevel(20) // 设置并发级别为10
-                .build(); // .recordStats() // 开启缓存统计
+        this.cache = CacheCreator.build(CacheRule.afterWrite(1024, 1024L * 1024, Duration.ofDays(3L)));
     }
 
     private static class LazyHolder {

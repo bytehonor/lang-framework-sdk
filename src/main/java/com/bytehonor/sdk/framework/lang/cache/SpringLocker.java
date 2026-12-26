@@ -7,6 +7,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.google.common.cache.Cache;
 
 /**
+ * 基于 {@link CacheCreator} 的进程内互斥标记：同一 key 在过期前仅允许首次 {@link #lock(String)} 成功。
  *
  * @author lijianqiang
  */
@@ -34,11 +35,7 @@ public class SpringLocker {
         if (StringKit.isEmpty(key)) {
             return false;
         }
-        if (cache.getIfPresent(key) != null) {
-            return false;
-        }
-        cache.put(key, true);
-        return true;
+        return cache.asMap().putIfAbsent(key, Boolean.TRUE) == null;
     }
 
     /**

@@ -5,57 +5,88 @@ import java.util.Objects;
 
 public final class CacheRule {
 
-    public static final String EXPIRE_AFTER_WRTIRE = "EXPIRE_AFTER_WRTIRE";
-    public static final String EXPIRE_AFTER_ACCESS = "EXPIRE_AFTER_ACCESS";
+    public enum ExpireType {
+        AFTER_WRITE, AFTER_ACCESS
+    }
+
+    private static final long DEFAULT_MAXIMUM_FACTOR = 200L;
 
     private final int initialCapacity;
 
-    private final int maximumSize;
+    private final long maximumSize;
 
-    private final String expireType;
+    private final ExpireType expireType;
 
     private final Duration expireDuration;
 
-    private CacheRule(int initialCapacity, int maximumSize, String expireType, Duration expireDuration) {
+    private final boolean recordStats;
+
+    private CacheRule(int initialCapacity, long maximumSize, ExpireType expireType, Duration expireDuration,
+            boolean recordStats) {
+        if (initialCapacity < 0) {
+            throw new IllegalArgumentException("initialCapacity must be >= 0");
+        }
+        if (maximumSize < 1L) {
+            throw new IllegalArgumentException("maximumSize must be >= 1");
+        }
         Objects.requireNonNull(expireType, "expireType");
         Objects.requireNonNull(expireDuration, "expireDuration");
+        if (expireDuration.isZero() || expireDuration.isNegative()) {
+            throw new IllegalArgumentException("expireDuration must be positive");
+        }
 
         this.initialCapacity = initialCapacity;
         this.maximumSize = maximumSize;
         this.expireType = expireType;
         this.expireDuration = expireDuration;
+        this.recordStats = recordStats;
     }
 
-    public static CacheRule afterWrite(int initialCapacity, int maximumSize, Duration expireDuration) {
-        return new CacheRule(initialCapacity, maximumSize, EXPIRE_AFTER_WRTIRE, expireDuration);
+    public static CacheRule afterWrite(int initialCapacity, long maximumSize, Duration expireDuration) {
+        return new CacheRule(initialCapacity, maximumSize, ExpireType.AFTER_WRITE, expireDuration, false);
     }
 
     public static CacheRule afterWrite(int initialCapacity, Duration expireDuration) {
-        return new CacheRule(initialCapacity, initialCapacity * 200, EXPIRE_AFTER_WRTIRE, expireDuration);
+        return afterWrite(initialCapacity, defaultMaximumSize(initialCapacity), expireDuration);
     }
 
-    public static CacheRule afterAccess(int initialCapacity, int maximumSize, Duration expireDuration) {
-        return new CacheRule(initialCapacity, maximumSize, EXPIRE_AFTER_ACCESS, expireDuration);
+    public static CacheRule afterAccess(int initialCapacity, long maximumSize, Duration expireDuration) {
+        return new CacheRule(initialCapacity, maximumSize, ExpireType.AFTER_ACCESS, expireDuration, false);
     }
 
     public static CacheRule afterAccess(int initialCapacity, Duration expireDuration) {
-        return new CacheRule(initialCapacity, initialCapacity * 200, EXPIRE_AFTER_ACCESS, expireDuration);
+        return afterAccess(initialCapacity, defaultMaximumSize(initialCapacity), expireDuration);
+    }
+
+    private static long defaultMaximumSize(int initialCapacity) {
+        return Math.multiplyExact((long) initialCapacity, DEFAULT_MAXIMUM_FACTOR);
+    }
+
+    /**
+     * @return 开启/关闭缓存统计后的新规则（当前实例不可变）
+     */
+    public CacheRule withRecordStats(boolean recordStats) {
+        return new CacheRule(initialCapacity, maximumSize, expireType, expireDuration, recordStats);
     }
 
     public int getInitialCapacity() {
         return initialCapacity;
     }
 
-    public int getMaximumSize() {
+    public long getMaximumSize() {
         return maximumSize;
     }
 
-    public String getExpireType() {
+    public ExpireType getExpireType() {
         return expireType;
     }
 
     public Duration getExpireDuration() {
         return expireDuration;
+    }
+
+    public boolean isRecordStats() {
+        return recordStats;
     }
 
 }
