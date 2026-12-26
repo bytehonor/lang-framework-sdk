@@ -15,7 +15,7 @@ public class SpringLocker {
     private final Cache<String, Boolean> cache;
 
     /**
-     * @param size     初始容量（同时影响最大条目数上限为 100 * size）
+     * @param size     初始容量（同时影响最大条目数上限为 200 * size）
      * @param duration 写入后经过多久条目过期
      */
     public SpringLocker(int size, Duration duration) {
