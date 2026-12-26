@@ -7,6 +7,9 @@ import com.google.common.cache.CacheBuilder;
 
 public final class CacheCreator {
 
+    private CacheCreator() {
+    }
+    
     public static <K, V> Cache<K, V> build(int size, Duration duration) {
         return CacheBuilder.newBuilder().initialCapacity(size).maximumSize(100 * size).expireAfterWrite(duration)
                 .concurrencyLevel(4).build();
