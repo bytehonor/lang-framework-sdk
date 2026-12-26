@@ -2,6 +2,8 @@ package com.bytehonor.sdk.framework.lang.cache;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -25,6 +27,27 @@ public class SpringLockerTest {
 
         locker.invalidate("k");
         assertTrue(locker.lock("k"));
+    }
+
+    @Test
+    public void unlockOnlyReleasesOwnToken() {
+        SpringLocker locker = new SpringLocker(16, Duration.ofMinutes(1));
+
+        String tokenA = locker.tryLock("k");
+        assertNotNull(tokenA);
+        assertNull(locker.tryLock("k"));
+
+        // 模拟锁过期/被强制失效后由新的持有者获取
+        locker.invalidate("k");
+        String tokenB = locker.tryLock("k");
+        assertNotNull(tokenB);
+
+        // 旧持有者不能释放新持有者的锁
+        assertFalse(locker.unlock("k", tokenA));
+        assertNull(locker.tryLock("k"));
+
+        assertTrue(locker.unlock("k", tokenB));
+        assertNotNull(locker.tryLock("k"));
     }
 
     @Test
