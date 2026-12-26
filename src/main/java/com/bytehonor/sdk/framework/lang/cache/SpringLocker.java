@@ -5,10 +5,8 @@ import java.util.Objects;
 
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 
 /**
- * 基于 Guava {@link Cache} 的进程内互斥标记：同一 key 在过期前仅允许首次 {@link #lock(String)} 成功。
  *
  * @author lijianqiang
  */
@@ -17,15 +15,11 @@ public class SpringLocker {
     private final Cache<String, Boolean> cache;
 
     /**
-     * @param size     初始容量（同时影响最大条目数上限为 1024 * size）
+     * @param size     初始容量（同时影响最大条目数上限为 100 * size）
      * @param duration 写入后经过多久条目过期
      */
     public SpringLocker(int size, Duration duration) {
-        cache = CacheBuilder.newBuilder().initialCapacity(size) // 设置初始容量为100
-                .maximumSize(1024 * size) // 设置缓存的最大容量
-                .expireAfterWrite(duration) // 设置缓存在写入一分钟后失效
-                .concurrencyLevel(10) // 设置并发级别为10
-                .build(); // .recordStats() // 开启缓存统计
+        cache = CacheCreator.build(size, duration);
     }
 
     /**
